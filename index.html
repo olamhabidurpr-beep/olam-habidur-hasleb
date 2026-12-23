@@ -1986,10 +1986,13 @@
           followWideHtml() +
           "</div>";
       }
-      function articleActionsHtml() {
+      function articleUrl(id) { return location.origin + location.pathname + "?article=" + id; }
+      function articleActionsHtml(a) {
         return '<div class="article-actions">' +
           '<button type="button" class="comments-btn" data-action="scroll-comments" aria-label="מעבר לתגובות הכתבה">' + commentSvg() + "תגובות</button>" +
           viewsCounterHtml("views-counter") +
+          '<button type="button" class="comments-btn" data-share="' + a.id + '" aria-label="שיתוף הכתבה">🔗 שתפו</button>' +
+          '<button type="button" class="comments-btn" data-copy="' + a.id + '" aria-label="העתקת קישור לכתבה">העתק קישור</button>' +
           '<a class="talk-btn" href="' + WHATSAPP_URL + '" target="_blank" rel="noopener">' + whatsappSvg() + "דברו איתנו</a>" +
           "</div>";
       }
@@ -2135,7 +2138,7 @@
           articleHeadHtml(a) +
           '<figure><img src="' + a.image + '" alt="' + esc(a.imageAlt) + '" />' +
           "<figcaption>" + mainCaptionHtml(a) + "</figcaption></figure>" +
-          articleActionsHtml() +
+          articleActionsHtml(a) +
           '<div class="body">' + a.body.map(function (p) {
             if ((p === "@@gallery@@" && a.gallery) || (p === "@@gallery2@@" && a.gallery2)) {
               var list = p === "@@gallery@@" ? a.gallery : a.gallery2;
@@ -2549,10 +2552,22 @@
         state.view = "home";
         state.category = cat || null;
         if (cat) state.query = "";
+        try { history.pushState({}, "", location.pathname); document.title = "עולם הבידור של הסלב | חדשות בידור וסלבס"; } catch (e) {}
         render();
       }
-      function openArticle(id) { state.view = "article"; state.articleId = id; render(); }
-      function openPage(page) { state.view = "page"; state.page = page; render(); }
+      function openArticle(id) {
+        state.view = "article"; state.articleId = id;
+        var art = ARTICLES.filter(function (x) { return x.id === id; })[0];
+        try { history.pushState({ article: id }, "", "?article=" + id); if (art) document.title = art.title + " | עולם הבידור של הסלב"; } catch (e) {}
+        render();
+      }
+      function openPage(page) { state.view = "page"; state.page = page; try { history.pushState({}, "", location.pathname); } catch (e) {} render(); }
+      window.addEventListener("popstate", function () {
+        var id = Number(new URLSearchParams(location.search).get("article"));
+        if (id && ARTICLES.some(function (x) { return x.id === id; })) { state.view = "article"; state.articleId = id; }
+        else { state.view = "home"; state.category = null; }
+        render();
+      });
 
       /* ---------- Menu ---------- */
       var MENU_SECTIONS = [
@@ -2752,6 +2767,19 @@
       });
 
       document.addEventListener("click", function (e) {
+        var shareEl = e.target.closest("[data-share],[data-copy]");
+        if (shareEl) {
+          var sid = shareEl.getAttribute("data-share") || shareEl.getAttribute("data-copy");
+          var surl = articleUrl(sid);
+          var sart = ARTICLES.filter(function (x) { return String(x.id) === String(sid); })[0];
+          var stitle = sart ? sart.title : "עולם הבידור של הסלב";
+          if (shareEl.hasAttribute("data-share") && navigator.share) {
+            navigator.share({ title: stitle, text: stitle, url: surl }).catch(function () {});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(surl).then(function () { shareEl.textContent = "הקישור הועתק ✓"; setTimeout(function () { shareEl.textContent = shareEl.hasAttribute("data-share") ? "🔗 שתפו" : "העתק קישור"; }, 2000); });
+          } else { prompt("העתיקו את הקישור:", surl); }
+          return;
+        }
         var el = e.target.closest("[data-article],[data-category],[data-page],[data-action],[data-section]");
         if (!el) return;
         if (el.hasAttribute("data-section")) {
@@ -2784,6 +2812,10 @@
       });
 
       try { renderFooter(); } catch (e) { /* static footer stays */ }
+      try {
+        var _aid = Number(new URLSearchParams(location.search).get("article") || (location.hash.match(/article-(\d+)/) || [])[1]);
+        if (_aid && ARTICLES.some(function (x) { return x.id === _aid; })) { state.view = "article"; state.articleId = _aid; var _a = ARTICLES.filter(function (x) { return x.id === _aid; })[0]; if (_a) document.title = _a.title + " | עולם הבידור של הסלב"; }
+      } catch (e) {}
       try { render(); } catch (e) { /* static home content stays — never an empty page */ }
       loadWeather();
     </script>
