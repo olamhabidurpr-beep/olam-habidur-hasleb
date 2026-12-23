@@ -1991,8 +1991,6 @@
         return '<div class="article-actions">' +
           '<button type="button" class="comments-btn" data-action="scroll-comments" aria-label="מעבר לתגובות הכתבה">' + commentSvg() + "תגובות</button>" +
           viewsCounterHtml("views-counter") +
-          '<button type="button" class="comments-btn" data-share="' + a.id + '" aria-label="שיתוף הכתבה">🔗 שתפו</button>' +
-          '<button type="button" class="comments-btn" data-copy="' + a.id + '" aria-label="העתקת קישור לכתבה">העתק קישור</button>' +
           '<a class="talk-btn" href="' + WHATSAPP_URL + '" target="_blank" rel="noopener">' + whatsappSvg() + "דברו איתנו</a>" +
           "</div>";
       }
@@ -2767,19 +2765,6 @@
       });
 
       document.addEventListener("click", function (e) {
-        var shareEl = e.target.closest("[data-share],[data-copy]");
-        if (shareEl) {
-          var sid = shareEl.getAttribute("data-share") || shareEl.getAttribute("data-copy");
-          var surl = articleUrl(sid);
-          var sart = ARTICLES.filter(function (x) { return String(x.id) === String(sid); })[0];
-          var stitle = sart ? sart.title : "עולם הבידור של הסלב";
-          if (shareEl.hasAttribute("data-share") && navigator.share) {
-            navigator.share({ title: stitle, text: stitle, url: surl }).catch(function () {});
-          } else if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(surl).then(function () { shareEl.textContent = "הקישור הועתק ✓"; setTimeout(function () { shareEl.textContent = shareEl.hasAttribute("data-share") ? "🔗 שתפו" : "העתק קישור"; }, 2000); });
-          } else { prompt("העתיקו את הקישור:", surl); }
-          return;
-        }
         var el = e.target.closest("[data-article],[data-category],[data-page],[data-action],[data-section]");
         if (!el) return;
         if (el.hasAttribute("data-section")) {
