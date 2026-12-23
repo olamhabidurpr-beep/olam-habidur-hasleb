@@ -2772,5 +2772,42 @@
       try { render(); } catch (e) { /* static home content stays — never an empty page */ }
       loadWeather();
     </script>
-  </body>
+  <style>
+#a11yBtn{position:fixed;bottom:18px;left:18px;z-index:99999;width:58px;height:58px;border-radius:50%;background:#0b4ea2;color:#fff;border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.4);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#a11yBtn:focus-visible{outline:4px solid #ffd700;outline-offset:2px}
+#a11yMenu{position:fixed;bottom:86px;left:18px;z-index:99999;background:#fff;color:#111;border:2px solid #0b4ea2;border-radius:14px;padding:14px;width:240px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-family:inherit;display:none}
+#a11yMenu.open{display:block}
+#a11yMenu h2{font-size:18px;margin:0 0 10px}
+#a11yMenu button{display:block;width:100%;text-align:right;padding:10px;margin:6px 0;border:1px solid #0b4ea2;border-radius:10px;background:#eef5ff;color:#0b2a52;font-size:16px;cursor:pointer}
+#a11yMenu button[aria-pressed="true"]{background:#0b4ea2;color:#fff}
+html.a11y-contrast body{background:#000!important;color:#fff!important}
+html.a11y-contrast body *{background-color:transparent!important;color:#fff!important;border-color:#ffd700!important}
+html.a11y-contrast a{color:#ffd700!important}
+html.a11y-gray body{filter:grayscale(1)}
+html.a11y-links a{text-decoration:underline!important;outline:2px solid #d40000;outline-offset:1px}
+html.a11y-noanim *,html.a11y-noanim *::before,html.a11y-noanim *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+</style>
+<button id="a11yBtn" aria-label="פתיחת תפריט נגישות" aria-haspopup="true" aria-expanded="false" title="נגישות">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M20.5 8.5c-2.8-.7-5.6-1-8.5-1s-5.7.3-8.5 1l.4 1.8c2.2-.5 4.4-.8 6.6-.9v4l-2.6 6.4 1.8.7L12 15l2.3 5.5 1.8-.7L13.5 13.4v-4c2.2.1 4.4.4 6.6.9z"/></svg>
+</button>
+<div id="a11yMenu" role="dialog" aria-label="תפריט נגישות">
+<h2>נגישות</h2>
+<button data-a="text" aria-pressed="false">הגדלת טקסט</button>
+<button data-a="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+<button data-a="gray" aria-pressed="false">צבעים: גווני אפור</button>
+<button data-a="links" aria-pressed="false">הדגשת קישורים</button>
+<button data-a="noanim" aria-pressed="false">עצירת אנימציות</button>
+<button data-a="reset">איפוס נגישות</button>
+</div>
+<script>
+(function(){var btn=document.getElementById('a11yBtn'),menu=document.getElementById('a11yMenu'),root=document.documentElement;
+var saved={};try{saved=JSON.parse(localStorage.getItem('a11y')||'{}')}catch(e){}
+function apply(){root.classList.toggle('a11y-contrast',!!saved.contrast);root.classList.toggle('a11y-gray',!!saved.gray);root.classList.toggle('a11y-links',!!saved.links);root.classList.toggle('a11y-noanim',!!saved.noanim);root.style.fontSize=saved.text?'125%':'';
+menu.querySelectorAll('button[data-a]').forEach(function(b){var k=b.getAttribute('data-a');if(k!=='reset')b.setAttribute('aria-pressed',saved[k]?'true':'false')});}
+btn.addEventListener('click',function(){var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false')});
+menu.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-a');if(k==='reset')saved={};else saved[k]=!saved[k];try{localStorage.setItem('a11y',JSON.stringify(saved))}catch(e){}apply()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+apply();})();
+</script>
+</body>
 </html>
