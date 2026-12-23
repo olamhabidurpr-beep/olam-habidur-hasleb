@@ -304,7 +304,7 @@
       .article figure { margin: 1.5rem 0 0; }
       .article figure img { width: 100%; border-radius: var(--radius); display: block; }
       .article figcaption { margin-top: .5rem; font-size: .8rem; color: var(--dim); }
-      .article .body .gallery { display: grid; gap: 1.1rem; margin: 2rem 0; }
+      .article .body .gallery { display: flex; flex-direction: column; gap: 1.1rem; margin: 2rem 0; } .article .body .gallery figure{width:100%} .article .body .gallery img{height:auto}
       @media (min-width: 640px) { .article .body .gallery { grid-template-columns: repeat(3, 1fr); gap: 1rem; } .article .body .gallery.gallery-2 { grid-template-columns: repeat(2, 1fr); max-width: 36rem; margin-inline: auto; } .article .body .gallery.gallery-1 { grid-template-columns: 1fr; max-width: 32rem; margin-inline: auto; } .article .body .gallery.gallery-1 img { aspect-ratio: auto; height: auto; object-fit: contain; } }
       .article .body .gallery figure { margin: 0; }
       .article .body .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: 0 4px 18px rgba(0,0,0,.1); display: block; }
@@ -2145,8 +2145,8 @@
             if ((p === "@@gallery@@" && a.gallery) || (p === "@@gallery2@@" && a.gallery2)) {
               var list = p === "@@gallery@@" ? a.gallery : a.gallery2;
               return '<div class="gallery' + (list.length === 1 ? " gallery-1" : list.length === 2 ? " gallery-2 gallery-wide" : "") + '" role="group" aria-label="תמונות הכתבה">' + list.map(function (g) {
-                return '<figure><img src="' + g.src + '" alt="' + esc(g.name) + '" loading="lazy" style="object-position:' + esc(g.pos || "center") + (g.ratio ? ";aspect-ratio:" + esc(g.ratio) : "") + '" />' +
-                  "<figcaption>" + esc(g.name) + personRoleHtml(g) +
+                return '<figure><img src="' + g.src + '" alt="' + esc(g.name||g.caption||'') + '" loading="lazy" style="object-position:' + esc(g.pos || "center") + (g.ratio ? ";aspect-ratio:" + esc(g.ratio) : "") + '" />' +
+                  "<figcaption>" + esc(g.name||g.caption||"") + personRoleHtml(g) +
                   "</figcaption></figure>";
               }).join("") + "</div>";
             }
