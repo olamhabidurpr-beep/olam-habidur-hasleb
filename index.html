@@ -355,7 +355,7 @@
       .back-row { margin-top: 2.5rem; }
 
       /* ---------- Comments bar + GraphComment (like the big portals) ---------- */
-      .article-actions { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; margin-top: 1rem; }
+      .article-actions { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; margin-top: 1rem; margin-bottom: 1.2rem; }
       .comments-btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.9rem; padding: .55rem 1.35rem; border-radius: .45rem; background: #232B3E; color: #FFFFFF; font-weight: 900; font-size: 1.05rem; box-shadow: none; }
       .comments-btn svg { width: 1.45rem; height: 1.45rem; }
       .comments-btn:hover { filter: brightness(1.05); }
@@ -2141,7 +2141,6 @@
           articleHeadHtml(a) +
           '<figure><img src="' + a.image + '" alt="' + esc(a.imageAlt) + '" />' +
           "<figcaption>" + mainCaptionHtml(a) + "</figcaption></figure>" +
-          articleActionsHtml(a) +
           '<div class="body">' + a.body.map(function (p) {
             if ((p === "@@gallery@@" && a.gallery) || (p === "@@gallery2@@" && a.gallery2)) {
               var list = p === "@@gallery@@" ? a.gallery : a.gallery2;
@@ -2177,6 +2176,7 @@
           }).join("") + "</div>" +
           igEmbedHtml(a) +
           articlePollHtml(a) +
+          articleActionsHtml(a) +
           '<section class="comments-section" id="comments" aria-label="תגובות לכתבה">' +
           '<div class="section-head"><h2>תגובות</h2><span class="rule"></span></div>' +
           '<div id="graphcomment"></div></section>' +
