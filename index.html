@@ -355,6 +355,7 @@
       .back-row { margin-top: 2.5rem; }
 
       /* ---------- Comments bar + GraphComment (like the big portals) ---------- */
+      .article-views-top { display: flex; align-items: center; margin: .6rem 0 .8rem; }
       .article-actions { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; margin-top: 1rem; margin-bottom: 1.2rem; }
       .comments-btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.9rem; padding: .55rem 1.35rem; border-radius: .45rem; background: #232B3E; color: #FFFFFF; font-weight: 900; font-size: 1.05rem; box-shadow: none; }
       .comments-btn svg { width: 1.45rem; height: 1.45rem; }
@@ -1995,7 +1996,6 @@
       function articleActionsHtml(a) {
         return '<div class="article-actions">' +
           '<button type="button" class="comments-btn" data-action="scroll-comments" aria-label="מעבר לתגובות הכתבה">' + commentSvg() + "תגובות</button>" +
-          viewsCounterHtml("views-counter") +
           '<a class="talk-btn" href="' + WHATSAPP_URL + '" target="_blank" rel="noopener">' + whatsappSvg() + "דברו איתנו</a>" +
           "</div>";
       }
@@ -2135,6 +2135,7 @@
           "<h1>" + esc(a.title) + "</h1>" +
           '<p class="lede">' + esc(a.lede) + "</p>" +
           articleHeadHtml(a) +
+          '<div class="article-views-top">' + viewsCounterHtml("views-counter") + "</div>" +
           '<figure><img src="' + a.image + '" alt="' + esc(a.imageAlt) + '" />' +
           "<figcaption>" + mainCaptionHtml(a) + "</figcaption></figure>" +
           '<div class="body">' + a.body.map(function (p) {
