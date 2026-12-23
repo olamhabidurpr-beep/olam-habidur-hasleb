@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://olam-habidur-hasleb.vercel.app/sitemap.xml
