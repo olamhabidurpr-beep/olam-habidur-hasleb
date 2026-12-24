@@ -771,6 +771,9 @@
       .menu-secondary button { display: flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: right; padding-block: .85rem; font-size: 1.02rem; font-weight: 700; color: rgba(255,255,255,.88); border-bottom: 1px solid rgba(255,255,255,.08); }
       .menu-secondary button::after { content: "‹"; font-size: 1.3rem; line-height: 1; color: #E6C87A; }
       .menu-secondary button:hover, .menu-secondary button:focus-visible { color: #FFFFFF; }
+      .menu-secondary a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: right; padding-block: .85rem; font-size: 1.02rem; font-weight: 700; color: rgba(255,255,255,.88); border-bottom: 1px solid rgba(255,255,255,.08); text-decoration: none; }
+      .menu-secondary a::after { content: "‹"; font-size: 1.3rem; line-height: 1; color: #E6C87A; }
+      .menu-secondary a:hover, .menu-secondary a:focus-visible { color: #FFFFFF; }
 
       /* ---------- Footer ---------- */
       footer.site { background: #000000; color: #FFFFFF; }
@@ -842,6 +845,7 @@
       }
       footer.site nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.1rem; }
       footer.site nav button { color: rgba(255,255,255,.78); font-size: .92rem; padding: .4rem 0; }
+      footer.site nav a { color: rgba(255,255,255,.78); font-size: .92rem; padding: .4rem 0; text-decoration: none; }
       footer.site .copy { margin: 0; font-size: .85rem; color: rgba(255,255,255,.6); }
       /* מרווח תחתון נקי אחרי שורת ההסבר על הוספה למסך הבית */
       .install-note { margin: .25rem 0 .6rem; padding-bottom: .35rem; font-size: .88rem; color: rgba(255,255,255,.72); max-width: 30rem; line-height: 1.65; }
@@ -3122,6 +3126,7 @@
       ];
       var MENU_LINKS = [
         { label: "מי חוגג היום?", page: "birthdays" },
+        { label: "לוח שנה", href: "calendar.html" },
         { label: "רכלו לנו", page: "gossip" },
         { label: "צרו קשר", page: "contact" },
         { label: "תנאי השימוש", page: "terms" },
@@ -3162,6 +3167,7 @@
           '<nav class="menu-secondary" aria-label="קישורים נוספים">' +
           [
             { label: "אודות האתר", page: "about" },
+            { label: "לוח שנה", href: "calendar.html" },
             { label: "צרו קשר", page: "contact" },
             { label: "פרסמו אצלנו", page: "advertise" },
             { label: "פרסום ממומן באתר", page: "sponsored" },
@@ -3170,7 +3176,7 @@
             { label: "תנאי השימוש", page: "terms" },
             { label: "מדיניות הפרטיות", page: "privacy" }
           ].map(function (link) {
-            return '<button type="button" data-page="' + link.page + '">' + esc(link.label) + "</button>";
+            return link.href ? '<a href="' + link.href + '">' + esc(link.label) + "</a>" : '<button type="button" data-page="' + link.page + '">' + esc(link.label) + "</button>";
           }).join("") + "</nav>" +
           '<div class="menu-follow"><p>עקבו אחרינו: olam_habidur_hasleb@</p>' + followRow(true) + "</div>" +
           '<div class="menu-team">' +
@@ -3242,6 +3248,7 @@
           '<p class="install-note">אפשר להוסיף את האתר למסך הבית בטלפון: פתחו את תפריט הדפדפן ובחרו ״הוספה למסך הבית״ — ואז עולם הבידור של הסלב אצלכם כמו אפליקציה.</p>' +
           "<nav aria-label=\"קישורי האתר\">" +
           MENU_LINKS.map(function (link) {
+            if (link.href) return '<a href="' + link.href + '">' + esc(link.label) + "</a>";
             var attr = link.page ? 'data-page="' + link.page + '"' + (link.page === "birthdays" ? ' data-cat="ימי הולדת"' : "") : 'data-category="' + esc(link.cat || "") + '"';
             return '<button type="button" ' + attr + ">" + esc(link.label) + "</button>";
           }).join("") + "</nav>" +
