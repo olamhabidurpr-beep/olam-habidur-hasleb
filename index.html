@@ -2254,11 +2254,14 @@
          the article, each leading to more coverage on the site. */
       function topicChipsHtml(a) {
         var names = [];
+        function addName(raw) {
+          var n = (raw || "").split("·")[0].split(",")[0].split(":")[0].trim();
+          if (n && n.length >= 3 && n.length <= 32 && n.indexOf("צילום") === -1 &&
+              n !== "עולם הבידור של הסלב" && names.indexOf(n) === -1) names.push(n);
+        }
+        addName(a.imageCaption);
         [a.gallery, a.gallery2, a.photos].forEach(function (list) {
-          (list || []).forEach(function (g) {
-            var n = (g && g.name || "").trim();
-            if (n && n.length <= 40 && names.indexOf(n) === -1) names.push(n);
-          });
+          (list || []).forEach(function (g) { if (g) { addName(g.name); addName(g.caption); } });
         });
         var chips = '<button type="button" data-category="' + esc(a.category) + '">' + esc(a.category) + '</button>' +
           names.slice(0, 4).map(function (n) {
