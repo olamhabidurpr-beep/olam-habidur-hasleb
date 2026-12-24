@@ -3396,5 +3396,39 @@ html.site-dark .article h1,html.site-dark .article .body h2,html.site-dark .sect
   document.addEventListener('scroll',hideQuote,{passive:true});
 })();
 </script>
+<script>
+(function(){
+  function addButtons(){
+    var row=document.querySelector('.article .share-row');if(!row||row.querySelector('[data-listen-btn]'))return;
+    var listen=document.createElement('button');listen.type='button';listen.className='share-btn';
+    listen.setAttribute('data-listen-btn','1');listen.setAttribute('aria-label','האזנה לכתבה בקול');
+    listen.innerHTML='<span data-listen-label>האזנה לכתבה</span>';
+    listen.addEventListener('click',function(){
+      var label=listen.querySelector('[data-listen-label]');
+      if(!('speechSynthesis' in window)){label.textContent='האזנה לא נתמכת';return;}
+      if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();label.textContent='האזנה לכתבה';return;}
+      var title=document.querySelector('.article h1');
+      var body=document.querySelector('.article .body');
+      var text=((title?title.textContent+'. ':'')+(body?body.textContent:'')).replace(/\s+/g,' ').trim();
+      if(!text)return;
+      var u=new SpeechSynthesisUtterance(text);u.lang='he-IL';u.rate=0.98;
+      var voices=window.speechSynthesis.getVoices();
+      for(var i=0;i<voices.length;i++){if(voices[i].lang&&voices[i].lang.toLowerCase().indexOf('he')===0){u.voice=voices[i];break;}}
+      u.onend=function(){label.textContent='האזנה לכתבה';};
+      u.onerror=function(){label.textContent='האזנה לכתבה';};
+      label.textContent='עצירת האזנה';
+      window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
+    });
+    var print=document.createElement('button');print.type='button';print.className='share-btn';
+    print.setAttribute('aria-label','הדפסת הכתבה');print.innerHTML='<span>הדפסה</span>';
+    print.addEventListener('click',function(){window.print();});
+    row.appendChild(listen);row.appendChild(print);
+  }
+  var app=document.getElementById('app');
+  if(app&&window.MutationObserver){var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(addButtons,60);}).observe(app,{childList:true,subtree:false});}
+  addButtons();
+  window.addEventListener('beforeunload',function(){if('speechSynthesis' in window)window.speechSynthesis.cancel();});
+})();
+</script>
 </body>
 </html>
