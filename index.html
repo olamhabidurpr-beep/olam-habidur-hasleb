@@ -871,6 +871,22 @@
       .footer-weather .fw-temp { color:#ffffff; text-shadow:0 1px 3px rgba(0,0,0,.35); }
       .footer-weather .fw-desc, .footer-weather .fw-msg { color:rgba(255,255,255,.92); }
       .footer-weather .fw-more { color:#fef08a; }
+      /* ריווח בתפריט 24.12.2026 לבקשת רוני: כפתור הנגישות היה צמוד לשם
+         "עולם הבידור של הסלב" בתפריט. הלוגו בתפריט מוקטן מעט במובייל,
+         נוסף רווח בין העמודות, והכפתורים נצמדים לקצוות — אוויר נקי משני
+         הצדדים של השם, בלי לגעת בלוגו שבהדר העליון */
+      .menu-top { column-gap:.9rem; }
+      .menu-top .actions-start { justify-self:start; }
+      .menu-top .actions-end { justify-self:end; }
+      .menu-top .logo-btn { padding-inline:.35rem; min-width:0; }
+      @media (max-width:560px){
+        .menu .in { padding-inline:.9rem; }
+        .menu-top { column-gap:.65rem; }
+        .menu .logo { width:auto; max-width:100%; }
+        .menu .logo-name { font-size:clamp(1.18rem,5.4vw,1.6rem); }
+        .menu .logo .logo-tagline { font-size:.62rem; letter-spacing:.06em; }
+        .menu .logo-rule { width:min(15rem,90%); margin:.32rem auto .24rem; }
+      }
     </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
