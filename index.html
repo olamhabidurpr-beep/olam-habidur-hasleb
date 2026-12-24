@@ -348,7 +348,7 @@
       .mini-card .pad { padding: 1rem; }
       .mini-card h3 { margin: .5rem 0 0; font-size: 1.1rem; font-weight: 800; line-height: 1.4; }
       .mini-card .lede { margin: .5rem 0 0; font-size: .9rem; line-height: 1.6; color: var(--dim); }
-      .card-meta { margin: .6rem 0 0; font-size: .8rem; font-weight: 700; color: var(--dim); display: flex; align-items: center; gap: .35rem; }
+      .card-meta { margin: .6rem 0 0; font-size: .8rem; font-weight: 700; color: var(--dim); display: flex; align-items: center; gap: .35rem; } .card-meta{flex-wrap:wrap} .card-author{color:var(--text);font-weight:800}
       .card-meta svg { width: .95rem; height: .95rem; flex-shrink: 0; }
       .fresh-badge { background: #232B3E; color: #F2C14E; border-radius: 999px; padding: .12rem .55rem; font-size: .75rem; font-weight: 900; white-space: nowrap; }
       .fresh-badge.old { background: transparent; color: var(--dim); border: 1px solid var(--border); }
@@ -1828,7 +1828,7 @@
         return '<span class="fresh-badge' + (diff > 1 ? " old" : "") + '">' + label + "</span>";
       }
       function cardMetaHtml(article) {
-        return '<p class="card-meta">' + freshnessBadge(article) + '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>זמן קריאה: ' + readingMinutes(article) + ' דקות</p>';
+        return '<p class="card-meta"><span class="card-author">' + esc(authorFor(article.category).name) + '</span><span aria-hidden="true">|</span>' + freshnessBadge(article) + '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>זמן קריאה: ' + readingMinutes(article) + ' דקות</p>';
       }
       function readMoreHtml(article) {
         return '<div class="read-more-row"><button type="button" class="read-more-btn" data-article="' + article.id +
