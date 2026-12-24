@@ -2418,7 +2418,8 @@
         var names = [];
         function addName(raw) {
           var n = (raw || "").split("·")[0].split(",")[0].split(":")[0].trim();
-          if (n && n.length >= 3 && n.length <= 28 && n.indexOf("צילום") === -1 &&
+          var notName = /^(במת|במה|הפוסטר|פוסטר|כרזת|כרזה|לוגו|עטיפת|שער|תמונת|צילום|הכרזה|הבמה)/;
+          if (n && n.length >= 3 && n.length <= 28 && !notName.test(n) &&
               n !== "עולם הבידור של הסלב" && names.indexOf(n) === -1) names.push(n);
         }
         ARTICLES.slice().sort(function (x, y) { return articleDateValue(y) - articleDateValue(x) || y.id - x.id; })
@@ -2430,7 +2431,7 @@
           });
         if (names.length < 3) return "";
         return '<nav class="hot-searches" aria-label="מחפשים עכשיו"><span class="hs-label">מחפשים עכשיו:</span>' +
-          names.slice(0, 6).map(function (n) {
+          names.slice(0, 5).map(function (n) {
             return '<button type="button" data-action="topic-search" data-q="' + esc(n) + '" aria-label="חיפוש כתבות על ' + esc(n) + '">' + esc(n) + '</button>';
           }).join("") + "</nav>";
       }
