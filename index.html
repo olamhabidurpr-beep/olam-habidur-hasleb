@@ -887,6 +887,13 @@
         .menu .logo .logo-tagline { font-size:.62rem; letter-spacing:.06em; }
         .menu .logo-rule { width:min(15rem,90%); margin:.32rem auto .24rem; }
       }
+
+      /* מרכוז לוגו וסלוגן בתפריט 24.12.2026 לבקשת רוני: השם והסלוגן
+         ממורכזים בדיוק במרכז התפריט, הסלוגן במרכז מתחת לשם */
+      .menu-top .logo-btn { justify-self:center; text-align:center; }
+      .menu .logo { display:flex; flex-direction:column; align-items:center; text-align:center; margin-inline:auto; }
+      .menu .logo-name, .menu .logo .logo-tagline { display:block; width:100%; margin-inline:auto; text-align:center; }
+      .menu .logo .logo-tagline { letter-spacing:normal; }
     </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
