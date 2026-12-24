@@ -2133,7 +2133,7 @@
         if (w.lead) {
           html += '<div class="section-head"><h2>כתבת השער</h2><span class="rule"></span></div>' +
             '<article class="card featured"' + catAttr(w.lead.category) + '><button type="button" data-article="' + w.lead.id + '" aria-label="לקריאת כתבת השער: ' + esc(w.lead.title) + '">' +
-            '<img class="hero" src="' + w.lead.image + '" alt="' + esc(w.lead.imageAlt) + '" style="object-position:' + esc(w.lead.imagePos || "center") + '" />' +
+            '<img class="hero" src="' + w.lead.image + '" alt="' + esc(w.lead.imageAlt) + '" loading="eager" fetchpriority="high" decoding="async" style="object-position:' + esc(w.lead.imagePos || "center") + '" />' +
             '<div class="pad">' + tagHtml(w.lead.category) + "<h2>" + esc(w.lead.title) + "</h2>" +
             '<p class="lede">' + esc(w.lead.lede) + "</p>" + cardMetaHtml(w.lead) + "</div></button>" +
             readMoreHtml(w.lead) + "</article>";
@@ -2199,7 +2199,7 @@
 
         if (featured) {
           html += '<article class="card featured"' + catAttr(featured.category) + '><button type="button" data-article="' + featured.id + '" aria-label="לקריאת הכתבה: ' + esc(featured.title) + '">' +
-            '<img class="hero" src="' + featured.image + '" alt="' + esc(featured.imageAlt) + '" style="object-position:' + esc(featured.imagePos || "center") + '" />' +
+            '<img class="hero" src="' + featured.image + '" alt="' + esc(featured.imageAlt) + '" loading="eager" fetchpriority="high" decoding="async" style="object-position:' + esc(featured.imagePos || "center") + '" />' +
             '<div class="pad">' + tagHtml(featured.category) +
             "<h2>" + esc(featured.title) + "</h2>" +
             '<p class="lede">' + esc(featured.lede) + "</p>" + cardMetaHtml(featured) + "</div></button>"  + readMoreHtml(featured) + "</article>";
@@ -2214,7 +2214,7 @@
           html += '<div class="section-head"><h2>' + (featured ? "עוד כתבות" : "כתבות") + '</h2><span class="rule"></span></div><div class="cards-grid">';
           rest.forEach(function (a) {
             html += '<article class="card mini-card"' + catAttr(a.category) + '><button type="button" data-article="' + a.id + '" aria-label="לקריאת הכתבה: ' + esc(a.title) + '">' +
-              '<img src="' + a.image + '" alt="' + esc(a.imageAlt) + '" style="object-position:' + esc(a.imagePos || "center") + '" />' +
+              '<img src="' + a.image + '" alt="' + esc(a.imageAlt) + '" loading="lazy" decoding="async" style="object-position:' + esc(a.imagePos || "center") + '" />' +
               '<div class="pad">' + tagHtml(a.category) + "<h3>" + esc(a.title) + "</h3>" +
               '<p class="lede">' + esc(a.lede) + "</p>" + cardMetaHtml(a) + "</div></button>"  + readMoreHtml(a) + "</article>";
           });
@@ -2936,25 +2936,25 @@
           '<div class="section-head"><h2>נבחרת המהדורות — עולם הבידור של הסלב</h2><span class="rule"></span></div>' +
           '<p class="team-lede">לכל מחלקה באתר יש כתב או כתבת משלה, והם מלווים את התחום מקרוב ומביאים את הסיפורים הכי חמים.</p>' +
           '<div class="team-grid">' +
-          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[0] + '" alt="ליאן שחר" />' +
+          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[0] + '" alt="ליאן שחר" loading="lazy" decoding="async" />' +
           '<div class="pad"><h2>ליאן שחר</h2><p class="person-badge role-badge">כתבת מחלקת המוזיקה</p>' +
           '<p class="bio">אחראית על סיקור המוזיקה הישראלית: סינגלים חדשים, אלבומים, הופעות ומצעדים — מהאולפן ועד הבמה הגדולה.</p></div></section>' +
-          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[1] + '" alt="שירה שחר" />' +
+          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[1] + '" alt="שירה שחר" loading="lazy" decoding="async" />' +
           '<div class="pad"><h2>שירה שחר</h2><p class="person-badge role-badge">כתבת מחלקת הסטייל</p>' +
           '<p class="bio">אחראית על אופנה וביוטי: לוקים מהשטיח האדום, השקות, קמפיינים וכל מה שחם בעולם הסטייל.</p></div></section>' +
-          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[2] + '" alt="איתי שחר" />' +
+          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[2] + '" alt="איתי שחר" loading="lazy" decoding="async" />' +
           '<div class="pad"><h2>איתי שחר</h2><p class="person-badge role-badge">כתב מחלקת הטלוויזיה</p>' +
           '<p class="bio">אחראי על טלוויזיה וריאליטי: תוכניות חדשות, הדחות, רגעים ויראליים ומה שקורה מאחורי המסך.</p></div></section>' +
-          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[3] + '" alt="מאיה שחר" />' +
+          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[3] + '" alt="מאיה שחר" loading="lazy" decoding="async" />' +
           '<div class="pad"><h2>מאיה שחר</h2><p class="person-badge role-badge">כתבת מחלקת הקולנוע</p>' +
           '<p class="bio">אחראית על קולנוע ותיאטרון: סרטים, פרמיירות, הצגות והכוכבים שמאירים את המסך הגדול.</p></div></section>' +
-          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[4] + '" alt="עומר שחר" />' +
+          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[4] + '" alt="עומר שחר" loading="lazy" decoding="async" />' +
           '<div class="pad"><h2>עומר שחר</h2><p class="person-badge role-badge">כתב מחלקת הדיגיטל</p>' +
           '<p class="bio">אחראי על דיגיטל וטרנדים: רשתות חברתיות, יוצרי תוכן וכל מה שמתפוצץ ברשת.</p></div></section>' +
-          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[5] + '" alt="רותם שחר" />' +
+          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[5] + '" alt="רותם שחר" loading="lazy" decoding="async" />' +
           '<div class="pad"><h2>רותם שחר</h2><p class="person-badge role-badge">כתבת מחלקת האוכל</p>' +
           '<p class="bio">אחראית על אוכל וקינוחים: מסעדות, שפים, השקות קולינריות והטעמים שכולם מדברים עליהם.</p></div></section>' +
-          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[6] + '" alt="ניב שחר" />' +
+          '<section class="person-card"><img src="' + TEAM_DEPT_IMGS[6] + '" alt="ניב שחר" loading="lazy" decoding="async" />' +
           '<div class="pad"><h2>ניב שחר</h2><p class="person-badge role-badge">כתב מחלקת החדשות</p>' +
           '<p class="bio">אחראי על החדשות החמות של עולם הבידור: עדכונים מהשטח, אירועים וכל מה שקורה עכשיו.</p></div></section>' +
           "</div>" +
