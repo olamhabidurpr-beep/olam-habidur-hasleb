@@ -977,6 +977,33 @@
       .skip-link{position:absolute;inset-inline-start:1rem;top:-4rem;z-index:999;background:#14213d;color:#f2d98c;padding:.7rem 1.1rem;border-radius:0 0 .8rem .8rem;font-weight:800;transition:top .2s}
       .skip-link:focus{top:0}
       ::selection{background:#f2d98c;color:#14213d}
+
+      /* מגזין סופשבוע — עמוד מגזין שבועי ורצועת דף בית, 24.12.2026 */
+      .weekend-strip{margin-top:1rem;border-radius:1.125rem;overflow:hidden;border:1px solid #C9A44C;background:linear-gradient(135deg,#16264c,#0a1329);color:#fff;box-shadow:0 6px 22px rgba(10,19,41,.25)}
+      .weekend-strip .ws-head{display:flex;align-items:center;gap:.7rem;padding:1rem 1.1rem .4rem;flex-wrap:wrap}
+      .weekend-strip .ws-ico{width:2.6rem;height:2.6rem;border-radius:999px;background:rgba(212,164,55,.18);border:1px solid rgba(232,200,122,.7);display:flex;align-items:center;justify-content:center;color:#f2d98c;flex-shrink:0}
+      .weekend-strip .ws-ico svg{width:1.5rem;height:1.5rem}
+      .weekend-strip h2{margin:0;font-size:1.45rem;font-weight:900}
+      .weekend-strip .ws-dates{color:#f2d98c;font-weight:700;font-size:.92rem}
+      .weekend-strip .ws-sub{margin:0;padding:0 1.1rem .8rem;color:#dbe3f2;line-height:1.55}
+      .weekend-strip .ws-picks{display:grid;gap:.6rem;padding:0 1.1rem 1rem}
+      @media(min-width:700px){.weekend-strip .ws-picks{grid-template-columns:repeat(3,1fr)}}
+      .weekend-strip .ws-pick{display:block;width:100%;text-align:right;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:.9rem;padding:.65rem;color:#fff}
+      .weekend-strip .ws-pick img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.6rem;display:block}
+      .weekend-strip .ws-pick .ws-cat{display:block;color:#f2d98c;font-weight:800;font-size:.8rem;margin-top:.55rem}
+      .weekend-strip .ws-pick .ws-title{display:block;font-weight:800;line-height:1.4;margin-top:.15rem}
+      .weekend-strip .ws-cta{display:block;width:calc(100% - 2.2rem);margin:0 1.1rem 1.1rem;padding:.85rem;border-radius:.9rem;background:linear-gradient(135deg,#f2d98c,#d4a437);color:#14213d;font-weight:900;font-size:1.05rem;text-align:center}
+      .weekend-hero{margin-top:1rem;border-radius:1.125rem;overflow:hidden;border:1px solid #C9A44C;background:linear-gradient(135deg,#16264c,#0a1329);color:#fff;padding:1.6rem 1.2rem;text-align:center;box-shadow:0 6px 22px rgba(10,19,41,.25)}
+      .weekend-hero .ws-ico{width:3.4rem;height:3.4rem;margin:0 auto .7rem;border-radius:999px;background:rgba(212,164,55,.18);border:1px solid rgba(232,200,122,.7);display:flex;align-items:center;justify-content:center;color:#f2d98c}
+      .weekend-hero .ws-ico svg{width:1.9rem;height:1.9rem}
+      .weekend-hero h1{margin:0;font-size:2rem;font-weight:900}
+      .weekend-hero .ws-dates{color:#f2d98c;font-weight:800;margin:.45rem 0 0}
+      .weekend-hero .ws-sub{color:#dbe3f2;line-height:1.6;margin:.6rem auto 0;max-width:38rem}
+      .weekend-note{margin-top:1rem;border:1px solid #DCCB9E;border-radius:1.125rem;background:var(--surface);color:var(--text);padding:1rem 1.1rem;line-height:1.65;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+      .weekend-note h2{margin:0 0 .4rem;font-size:1.2rem}
+      .weekend-note p{margin:0}
+      .weekend-note button{margin-top:.7rem;font-weight:900;color:var(--accent);text-decoration:underline}
+      @media print{.weekend-strip{display:none!important}}
       @media print{.utility-bar,.ticker,.cats,.masthead-actions,.gold-strip,.share-row,.backtop,.a11y-btn,.progress-bar,footer,.related,.author-box,.nextprev{display:none!important}body{background:#fff!important}.wrap{max-width:100%!important}img{max-width:100%!important}}
         </style>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -1795,6 +1822,7 @@
           "סטייל ויופי": '<path d="M9.8 10.6V6.2l4.5-2.7v7.1H9.8Z"/><path d="M8.4 12h7.2v2.5H8.4z"/><path fill-rule="evenodd" d="M7.8 15.7h8.4V21a.8.8 0 0 1-.8.8H8.6a.8.8 0 0 1-.8-.8v-5.3Zm2.2 1.5h1.4v3.4H10v-3.4Z"/>',
           "אוכל": '<circle cx="12" cy="4.9" r="1.7"/><path d="M11.2 6.4h1.6v2.4h-1.6z"/><path d="M3.4 17.2a8.6 8.6 0 0 1 17.2 0H3.4Z"/><path d="M2.6 18.7h18.8a1.15 1.15 0 0 1 0 2.3H2.6a1.15 1.15 0 0 1 0-2.3Z"/>',
           "ימי הולדת": '<path d="M12 2.2c.9 1.1 1.4 2 1.4 2.9a1.4 1.4 0 1 1-2.8 0c0-.9.5-1.8 1.4-2.9Z"/><path d="M11.25 7.2h1.5v3.1h-1.5z"/><path fill-rule="evenodd" d="M7.6 10.9h8.8a1.2 1.2 0 0 1 1.2 1.2v2.7H6.4v-2.7a1.2 1.2 0 0 1 1.2-1.2Zm1.7 2a.75.75 0 1 0 .01 0Zm5.4 0a.75.75 0 1 0 .01 0Z"/><path fill-rule="evenodd" d="M5.2 16.2h13.6a1.2 1.2 0 0 1 1.2 1.2v3.4a1.2 1.2 0 0 1-1.2 1.2H5.2A1.2 1.2 0 0 1 4 20.8v-3.4a1.2 1.2 0 0 1 1.2-1.2Zm2.3 2.6a.8.8 0 1 0 .01 0Zm4.5 0a.8.8 0 1 0 .01 0Zm4.5 0a.8.8 0 1 0 .01 0Z"/>',
+          "מגזין סופשבוע": '<path fill-rule="evenodd" d="M4 5.2A1.2 1.2 0 0 1 5.2 4h13.6A1.2 1.2 0 0 1 20 5.2v13.6a1.2 1.2 0 0 1-1.2 1.2H5.2A1.2 1.2 0 0 1 4 18.8V5.2Zm2.2 1.6v2.4h11.6V6.8H6.2Zm0 4.2v1.7h7.4V11H6.2Zm0 3.5v1.7h11.6v-1.7H6.2Z"/><circle cx="16.6" cy="11.9" r="1.7"/>',
           "ספיישל": '<path d="M6.2 4.6H4.4a.9.9 0 0 0-.9 1c.3 3.2 1.8 5.3 4.3 6.2l-.7-2.4C5.7 8.8 4.9 7.6 4.8 6.1h1.4V4.6Z"/><path d="M17.8 4.6h1.8a.9.9 0 0 1 .9 1c-.3 3.2-1.8 5.3-4.3 6.2l.7-2.4c1.4-.6 2.2-1.8 2.3-3.3h-1.4V4.6Z"/><path fill-rule="evenodd" d="M6 3h12v5.2a6 6 0 0 1-12 0V3Zm6 2.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3 1-2Z"/><path d="M11 14.2h2v3.2h-2zM8.2 17.8h7.6a.7.7 0 0 1 .7.7v2.3a.7.7 0 0 1-.7.7H8.2a.7.7 0 0 1-.7-.7v-2.3a.7.7 0 0 1 .7-.7Z"/>'
         };
         return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">' + (paths[cat] || paths["בידור וסלבס"]) + "</svg>";
@@ -2006,6 +2034,122 @@
         updateWeatherBoxes();
       }
 
+
+      /* ---------- מגזין סופשבוע ----------
+         מהדורת סוף שבוע כמו באתרים הגדולים: כתבת שער, בחירת העורך
+         מכל המדורים, הכי נקראות, קריאה ארוכה ומי חוגג. הבחירה
+         אוטומטית מהכתבות האחרונות, כדי שכל שישי־שבת המהדורה תהיה
+         עדכנית בלי עבודה ידנית. */
+      function jerusalemWeekday() {
+        try {
+          return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", weekday: "short" }).format(new Date());
+        } catch (e) { return ""; }
+      }
+      function isWeekendNow() {
+        var d = jerusalemWeekday();
+        return d === "Fri" || d === "Sat";
+      }
+      function weekendDatesLabel() {
+        var t = jerusalemToday();
+        var order = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        var dow = order[jerusalemWeekday()];
+        if (dow === undefined) dow = 5;
+        var toFriday = dow === 6 ? -1 : (5 - dow);
+        var fri = new Date(Date.UTC(t.year, t.month - 1, t.day + toFriday));
+        var sat = new Date(Date.UTC(t.year, t.month - 1, t.day + toFriday + 1));
+        function fmt(d) { return d.getUTCDate() + " ב" + MONTH_NAMES[d.getUTCMonth()]; }
+        return "יום שישי, " + fmt(fri) + " — שבת, " + fmt(sat) + " " + sat.getUTCFullYear();
+      }
+      function weekendPicks() {
+        var sorted = ARTICLES.slice().sort(function (x, y) {
+          return articleDateValue(y) - articleDateValue(x) || y.id - x.id;
+        });
+        var lead = sorted[0] || null;
+        var picks = [], seenCats = {};
+        if (lead) seenCats[lead.category] = true;
+        sorted.forEach(function (a) {
+          if (picks.length >= 6 || (lead && a.id === lead.id)) return;
+          if (!seenCats[a.category]) { seenCats[a.category] = true; picks.push(a); }
+        });
+        sorted.forEach(function (a) {
+          if (picks.length >= 6 || (lead && a.id === lead.id)) return;
+          if (picks.indexOf(a) === -1) picks.push(a);
+        });
+        var used = {};
+        if (lead) used[lead.id] = true;
+        picks.forEach(function (a) { used[a.id] = true; });
+        var longReads = sorted.filter(function (a) { return !used[a.id]; })
+          .sort(function (x, y) { return readingMinutes(y) - readingMinutes(x) || y.id - x.id; })
+          .slice(0, 4);
+        return { lead: lead, picks: picks, longReads: longReads };
+      }
+      function weekendCardHtml(a) {
+        return '<article class="card mini-card"' + catAttr(a.category) + '><button type="button" data-article="' + a.id + '" aria-label="לקריאת הכתבה: ' + esc(a.title) + '">' +
+          '<img src="' + a.image + '" alt="' + esc(a.imageAlt) + '" loading="lazy" decoding="async" style="object-position:' + esc(a.imagePos || "center") + '" />' +
+          '<div class="pad">' + tagHtml(a.category) + "<h3>" + esc(a.title) + "</h3>" +
+          '<p class="lede">' + esc(a.lede) + "</p>" + cardMetaHtml(a) + "</div></button>" + readMoreHtml(a) + "</article>";
+      }
+      function weekendStripHtml() {
+        var w = weekendPicks();
+        if (!w.lead) return "";
+        var top = [w.lead].concat(w.picks.slice(0, 2));
+        return '<section class="weekend-strip" aria-label="מגזין סופשבוע">' +
+          '<div class="ws-head"><span class="ws-ico">' + catIcon("מגזין סופשבוע") + "</span>" +
+          "<h2>מגזין סופשבוע</h2>" +
+          '<span class="ws-dates">' + esc(weekendDatesLabel()) + "</span></div>" +
+          '<p class="ws-sub">' + (isWeekendNow()
+            ? "המהדורה של סוף השבוע כבר כאן: כתבת השער, בחירת העורך מכל המדורים והכתבות שהכי כדאי לקרוא בנחת."
+            : "לקראת סוף השבוע: כתבת השער, בחירת העורך מכל המדורים והכתבות שהכי כדאי לקרוא בנחת.") + "</p>" +
+          '<div class="ws-picks">' + top.map(function (a) {
+            return '<button type="button" class="ws-pick" data-article="' + a.id + '" aria-label="לקריאת הכתבה: ' + esc(a.title) + '">' +
+              '<img src="' + a.image + '" alt="" loading="lazy" decoding="async" style="object-position:' + esc(a.imagePos || "center") + '" />' +
+              '<span class="ws-cat">' + esc(a.category) + "</span>" +
+              '<span class="ws-title">' + esc(a.title) + "</span></button>";
+          }).join("") + "</div>" +
+          '<button type="button" class="ws-cta" data-page="weekend">למגזין סופשבוע המלא ←</button>' +
+          "</section>";
+      }
+      function renderWeekend() {
+        document.title = "מגזין סופשבוע | עולם הבידור של הסלב";
+        var w = weekendPicks();
+        var html = '<section class="weekend-hero"><span class="ws-ico">' + catIcon("מגזין סופשבוע") + "</span>" +
+          "<h1>מגזין סופשבוע</h1>" +
+          '<p class="ws-dates">' + esc(weekendDatesLabel()) + "</p>" +
+          '<p class="ws-sub">המהדורה השבועית של עולם הבידור של הסלב: כתבת השער של סוף השבוע, ' +
+          "בחירת העורך מכל המדורים, הכתבות הכי נקראות וקריאה ארוכה לשבת בבוקר — הכול במקום אחד.</p></section>";
+        if (w.lead) {
+          html += '<div class="section-head"><h2>כתבת השער</h2><span class="rule"></span></div>' +
+            '<article class="card featured"' + catAttr(w.lead.category) + '><button type="button" data-article="' + w.lead.id + '" aria-label="לקריאת כתבת השער: ' + esc(w.lead.title) + '">' +
+            '<img class="hero" src="' + w.lead.image + '" alt="' + esc(w.lead.imageAlt) + '" style="object-position:' + esc(w.lead.imagePos || "center") + '" />' +
+            '<div class="pad">' + tagHtml(w.lead.category) + "<h2>" + esc(w.lead.title) + "</h2>" +
+            '<p class="lede">' + esc(w.lead.lede) + "</p>" + cardMetaHtml(w.lead) + "</div></button>" +
+            readMoreHtml(w.lead) + "</article>";
+        }
+        if (w.picks.length) {
+          html += '<div class="section-head"><h2>בחירת העורך לסוף השבוע</h2><span class="rule"></span></div><div class="cards-grid">' +
+            w.picks.map(weekendCardHtml).join("") + "</div>";
+        }
+        html += '<div class="hot-duo">' +
+          rankSectionHtml("הכי נקראות השבוע", mostReadArticles()) +
+          rankSectionHtml("הכי חם עכשיו", hotArticles(w.lead ? w.lead.id : null)) +
+          "</div>";
+        if (w.longReads.length) {
+          html += '<div class="section-head"><h2>קריאה ארוכה לשבת בבוקר</h2><span class="rule"></span></div><div class="cards-grid">' +
+            w.longReads.map(weekendCardHtml).join("") + "</div>";
+        }
+        html += '<section class="weekend-note" aria-label="מי חוגג בסוף השבוע"><h2>מי חוגג?</h2>' +
+          "<p>" + bdayTodayText() + "</p>" +
+          '<button type="button" data-page="birthdays">למאגר ימי ההולדת המלא ←</button></section>';
+        html += '<div class="duo-grid">' +
+          '<button type="button" class="duo-card" data-page="gossip"><span class="duo-ico">' + gossipSvg() + "</span>" +
+          "<h3>רכלו לנו</h3><p>ראיתם סלב בסוף השבוע? יש לכם סקופ או תמונה מהשטח? שלחו לרוני — וניתן לכם קרדיט.</p>" +
+          '<span class="duo-cta">לשליחת סקופ ←</span></button>' +
+          '<button type="button" class="duo-card" data-action="home"><span class="duo-ico">' + catIcon("ראשי") + "</span>" +
+          "<h3>החדשות החמות</h3><p>כל הכותרות האחרונות מעולם הבידור, כפי שהן קורות — בעמוד הראשי.</p>" +
+          '<span class="duo-cta">לעמוד הראשי ←</span></button></div>';
+        app.innerHTML = html;
+      }
+
       function renderHome() {
         var list = filteredArticles();
         var browsing = !state.category && !state.query.trim();
@@ -2050,6 +2194,7 @@
         if (browsing) html += continueStripHtml();
         if (browsing) html += savedStripHtml();
         if (browsing) html += hotSectionsHtml(featured ? featured.id : null);
+        if (browsing) html += weekendStripHtml();
 
         if (rest.length > 0) {
           html += '<div class="section-head"><h2>' + (featured ? "עוד כתבות" : "כתבות") + '</h2><span class="rule"></span></div><div class="cards-grid">';
@@ -2077,6 +2222,9 @@
               '<span class="cat-name">' + esc(cat) + "</span>" +
               (CATEGORY_INFO[cat] ? '<span class="cat-sub">' + esc(CATEGORY_INFO[cat]) + "</span>" : "") + "</button>";
           });
+          html += '<button type="button" class="cat-card" data-page="weekend" data-cat="מגזין סופשבוע">' + catEmblem("מגזין סופשבוע") +
+            '<span class="cat-name">מגזין סופשבוע</span>' +
+            '<span class="cat-sub">כתבת השער, בחירת העורך והכי נקראות — מהדורת סוף השבוע של עולם הבידור של הסלב.</span></button>';
           html += '<button type="button" class="cat-card" data-page="birthdays" data-cat="ימי הולדת">' + catEmblem("ימי הולדת") +
             '<span class="cat-name">ימי הולדת</span>' +
             '<span class="cat-sub">' + esc(CATEGORY_INFO["ימי הולדת"]) + "</span></button>";
@@ -2778,6 +2926,7 @@
       }
 
       function renderPage() {
+        if (state.page === "weekend") { renderWeekend(); return; }
         if (state.page === "about") { renderAbout(); return; }
         if (state.page === "looks") { renderLooks(); return; }
         if (state.page === "birthdays") { renderBirthdays(); return; }
@@ -2805,6 +2954,7 @@
         CATEGORIES.forEach(function (cat) {
           html += '<button type="button" data-category="' + esc(cat) + '" class="' + (state.category === cat && state.view === "home" ? "active" : "") + '">' + catIcon(cat) + esc(cat) + "</button>";
         });
+        html += '<button type="button" data-page="weekend" data-cat="מגזין סופשבוע" class="nav-special' + (state.view === "page" && state.page === "weekend" ? " active" : "") + '">' + catIcon("מגזין סופשבוע") + "מגזין סופשבוע</button>";
         html += '<button type="button" data-page="birthdays" data-cat="ימי הולדת" class="nav-special' + (state.view === "page" && state.page === "birthdays" ? " active" : "") + '">' + catIcon("ימי הולדת") + "ימי הולדת</button>";
         nav.innerHTML = html;
         var active = nav.querySelector("button.active");
@@ -2942,10 +3092,11 @@
         if (art) updateSeo(art);
         render();
       }
-      function openPage(page) { state.view = "page"; state.page = page; try { history.pushState({}, "", location.pathname); } catch (e) {} setCanonical("https://olam-habidur-hasleb.vercel.app/"); updateSeo(null); render(); }
+      function openPage(page) { state.view = "page"; state.page = page; try { history.pushState({}, "", page === "weekend" ? "?page=weekend" : location.pathname); } catch (e) {} setCanonical("https://olam-habidur-hasleb.vercel.app/"); updateSeo(null); render(); }
       window.addEventListener("popstate", function () {
         var id = Number(new URLSearchParams(location.search).get("article"));
         if (id && ARTICLES.some(function (x) { return x.id === id; })) { state.view = "article"; state.articleId = id; updateSeo(ARTICLES.filter(function (x) { return x.id === id; })[0]); }
+        else if (new URLSearchParams(location.search).get("page") === "weekend") { state.view = "page"; state.page = "weekend"; updateSeo(null); }
         else { state.view = "home"; state.category = null; setCanonical("https://olam-habidur-hasleb.vercel.app/"); updateSeo(null); }
         render();
       });
@@ -2999,12 +3150,13 @@
           '<input id="menu-search" type="search" placeholder="חיפוש סלב או כתבה..." />' +
           '<button type="submit" aria-label="חיפוש"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>' +
           '<h2 class="menu-heading">מדורים</h2><div class="menu-section"><ul class="menu-cat-grid">' +
-          [{ label: "ראשי", cat: "" }].concat(CATEGORIES.map(function (c) { return { label: c, cat: c }; })).concat([{ label: "ימי הולדת", page: "birthdays" }]).map(function (item) {
-            var attr = item.page ? 'data-page="' + item.page + '" data-cat="ימי הולדת"' : 'data-category="' + esc(item.cat || "") + '"';
-            var iconCat = item.page === "birthdays" ? "ימי הולדת" : (item.cat || "ראשי");
+          [{ label: "ראשי", cat: "" }].concat(CATEGORIES.map(function (c) { return { label: c, cat: c }; })).concat([{ label: "מגזין סופשבוע", page: "weekend" }, { label: "ימי הולדת", page: "birthdays" }]).map(function (item) {
+            var attr = item.page ? 'data-page="' + item.page + '" data-cat="' + esc(item.label) + '"' : 'data-category="' + esc(item.cat || "") + '"';
+            var iconCat = item.page ? item.label : (item.cat || "ראשי");
             return "<li><button type=\"button\" " + attr + ">" + '<span class="menu-cat-ico">' + catIcon(iconCat) + "</span>" + esc(item.label) + "</button></li>";
           }).join("") + "</ul></div>" +
           '<div class="menu-special">' +
+          '<button type="button" class="ms-bday" style="grid-column:1/-1" data-page="weekend" data-cat="מגזין סופשבוע">' + catIcon("מגזין סופשבוע") + "מגזין סופשבוע</button>" +
           '<button type="button" class="ms-bday" data-page="birthdays" data-cat="ימי הולדת">' + catIcon("ימי הולדת") + "מי חוגג היום?</button>" +
           '<button type="button" class="ms-gossip" data-page="gossip">' + gossipSvg() + "רכלו לנו</button></div>" +
           '<nav class="menu-secondary" aria-label="קישורים נוספים">' +
@@ -3063,7 +3215,7 @@
       function renderFooter() {
         document.getElementById("footer-in").innerHTML =
           '<div class="footer-logo">' + logoHtml(true) + "</div>" +
-          '<p class="slogan">' + CATEGORIES.concat(["ימי הולדת"]).map(function (c) {
+          '<p class="slogan">' + CATEGORIES.concat(["מגזין סופשבוע", "ימי הולדת"]).map(function (c) {
             return '<span data-cat="' + esc(c) + '">' + catIcon(c) + esc(c) + "</span>";
           }).join("") + "</p>" +
           '<section class="footer-team" aria-label="צוות עולם הבידור של הסלב">' +
@@ -3201,6 +3353,7 @@
       try {
         var _aid = Number(new URLSearchParams(location.search).get("article") || (location.hash.match(/article-(\d+)/) || [])[1]);
         if (_aid && ARTICLES.some(function (x) { return x.id === _aid; })) { state.view = "article"; state.articleId = _aid; var _a = ARTICLES.filter(function (x) { return x.id === _aid; })[0]; if (_a) updateSeo(_a); }
+        else if (new URLSearchParams(location.search).get("page") === "weekend") { state.view = "page"; state.page = "weekend"; }
       } catch (e) {}
       try { render(); } catch (e) { /* static home content stays — never an empty page */ }
       loadWeather();
