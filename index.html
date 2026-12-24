@@ -3342,5 +3342,59 @@ html.site-dark .article h1,html.site-dark .article .body h2,html.site-dark .sect
   enhance();
 })();
 </script>
+<style>
+.article figure img{cursor:zoom-in}
+.img-lightbox{position:fixed;inset:0;z-index:200;background:rgba(5,10,22,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:1rem}
+.img-lightbox img{max-width:min(96vw,72rem);max-height:82vh;object-fit:contain;border-radius:.8rem;border:2px solid rgba(216,180,90,.7)}
+.img-lightbox-cap{color:#fff;margin:0;text-align:center;font-weight:700;max-width:44rem}
+.img-lightbox-close{position:absolute;top:1rem;inset-inline-end:1rem;width:2.8rem;height:2.8rem;border-radius:999px;border:1.5px solid #D8B45A;background:#0b1e3a;color:#fff;font-size:1.2rem;cursor:pointer}
+.quote-share{position:fixed;bottom:calc(6.2rem + env(safe-area-inset-bottom));inset-inline-start:50%;transform:translateX(50%);z-index:150;background:#0b1e3a;color:#fff;border:1.5px solid #D8B45A;border-radius:999px;padding:.55rem 1.2rem;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+@media print{.img-lightbox,.quote-share{display:none!important}}
+</style>
+<script>
+(function(){
+  // הגדלת תמונות בכתבה
+  var box=null,lastFocus=null;
+  function closeBox(){if(box){box.remove();box=null;document.body.style.overflow='';if(lastFocus)lastFocus.focus();}}
+  function openBox(img){
+    closeBox();lastFocus=document.activeElement;
+    box=document.createElement('div');box.className='img-lightbox';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','תמונה מוגדלת');
+    var fig=img.closest('figure');var cap=fig?fig.querySelector('figcaption'):null;
+    var big=document.createElement('img');big.src=img.currentSrc||img.src;big.alt=img.alt||'';
+    var close=document.createElement('button');close.type='button';close.className='img-lightbox-close';close.textContent='✕';close.setAttribute('aria-label','סגירת התמונה המוגדלת');
+    close.addEventListener('click',closeBox);
+    box.appendChild(close);box.appendChild(big);
+    if(cap&&cap.textContent.trim()){var c=document.createElement('p');c.className='img-lightbox-cap';c.textContent=cap.textContent.trim();box.appendChild(c);}
+    box.addEventListener('click',function(e){if(e.target===box)closeBox();});
+    document.body.appendChild(box);document.body.style.overflow='hidden';close.focus();
+  }
+  document.addEventListener('click',function(e){
+    var img=e.target.closest('.article figure img');if(!img)return;
+    if(img.closest('a'))return;openBox(img);
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBox();});
+  // שיתוף ציטוט מסומן מהכתבה
+  var qbtn=null;
+  function hideQuote(){if(qbtn){qbtn.remove();qbtn=null;}}
+  document.addEventListener('selectionchange',function(){
+    var sel=window.getSelection();var text=sel?sel.toString().trim():'';
+    if(!text||text.length<12||text.length>280){hideQuote();return;}
+    var node=sel.anchorNode;var el=node&&node.nodeType===1?node:(node?node.parentElement:null);
+    if(!el||!el.closest('.article .body')){hideQuote();return;}
+    if(qbtn)return;
+    qbtn=document.createElement('button');qbtn.type='button';qbtn.className='quote-share';qbtn.textContent='שתפו ציטוט';
+    qbtn.setAttribute('aria-label','שיתוף הציטוט המסומן בוואטסאפ');
+    qbtn.addEventListener('mousedown',function(ev){ev.preventDefault();});
+    qbtn.addEventListener('click',function(){
+      var t=window.getSelection().toString().trim();
+      var msg='"'+t+'" — עולם הבידור של הסלב\n'+location.href;
+      window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+      hideQuote();
+    });
+    document.body.appendChild(qbtn);
+  });
+  document.addEventListener('scroll',hideQuote,{passive:true});
+})();
+</script>
 </body>
 </html>
