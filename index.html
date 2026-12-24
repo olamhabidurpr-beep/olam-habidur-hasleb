@@ -3271,7 +3271,7 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 })();
 </script>
 <style>
-.dark-toggle{margin-inline-start:auto;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(216,180,90,.65);border-radius:999px;padding:.18rem .7rem;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;min-height:1.9rem}
+.dark-toggle{margin-inline-start:auto;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(216,180,90,.65);border-radius:999px;padding:.05rem .38rem;font:inherit;font-size:.72rem;line-height:1.5;font-weight:700;cursor:pointer;min-height:1.45rem;min-width:1.9rem}
 .dark-toggle:hover{background:rgba(216,180,90,.25)}
 .font-controls{display:inline-flex;gap:.35rem;align-items:center}
 .font-btn{font-weight:900;min-width:2.6rem;justify-content:center}
@@ -3299,7 +3299,7 @@ html.site-dark .article h1,html.site-dark .article .body h2,html.site-dark .sect
     var bar=document.querySelector('.utility-in');if(!bar||bar.querySelector('[data-dark-toggle]'))return;
     var b=document.createElement('button');b.type='button';b.setAttribute('data-dark-toggle','1');
     b.className='dark-toggle';
-    function label(){var d=root.classList.contains('site-dark');b.textContent=d?'☀ מצב בהיר':'🌙 מצב כהה';b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'מעבר למצב בהיר':'מעבר למצב כהה');}
+    function label(){var d=root.classList.contains('site-dark');b.textContent=d?'☀':'🌙';b.title=d?'מצב בהיר':'מצב כהה';b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'מעבר למצב בהיר':'מעבר למצב כהה');}
     b.addEventListener('click',function(){var d=root.classList.toggle('site-dark');store('site-theme',d?'dark':'light');label();});
     label();bar.appendChild(b);
   }
