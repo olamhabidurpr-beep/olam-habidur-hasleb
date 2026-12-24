@@ -3270,5 +3270,77 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   });
 })();
 </script>
+<style>
+.dark-toggle{margin-inline-start:auto;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(216,180,90,.65);border-radius:999px;padding:.18rem .7rem;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;min-height:1.9rem}
+.dark-toggle:hover{background:rgba(216,180,90,.25)}
+.font-controls{display:inline-flex;gap:.35rem;align-items:center}
+.font-btn{font-weight:900;min-width:2.6rem;justify-content:center}
+.article-toc{margin:1.4rem 0 0;padding:1rem 1.2rem;border:1px solid #DCCB9E;border-inline-start:4px solid #D8B45A;border-radius:1rem;background:#fffdf4;color:#232B3E}
+.article-toc strong{display:block;margin-bottom:.5rem;font-size:1.02rem}
+.article-toc ol{margin:0;padding-inline-start:1.3rem;line-height:1.9}
+.article-toc a{color:inherit;text-decoration:none;font-weight:700}
+.article-toc a:hover{text-decoration:underline}
+html.site-dark{color-scheme:dark;--bg:#0d1526;--surface:#16213a;--soft:#1b2947;--text:#f2f4f8;--dim:#b9c2d4;--border:#2c3c5e}
+html.site-dark body{background:#0d1526;color:#f2f4f8}
+html.site-dark .card,html.site-dark .continue-strip,html.site-dark .article-toc{background:#16213a;color:#f2f4f8;border-color:#2c3c5e}
+html.site-dark .continue-strip button{background:#1b2947;color:#f2f4f8}
+html.site-dark input,html.site-dark select,html.site-dark textarea{background:#16213a;color:#f2f4f8;border-color:#2c3c5e}
+html.site-dark .article h1,html.site-dark .article .body h2,html.site-dark .section-head h1,html.site-dark .section-head h2{color:#f2f4f8}
+@media print{.dark-toggle,.font-controls,.article-toc{display:none!important}}
+</style>
+<script>
+(function(){
+  var root=document.documentElement;
+  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  // מצב כהה — רק בבחירת הגולש, ברירת המחדל נשארת העיצוב המאושר
+  if(read('site-theme')==='dark')root.classList.add('site-dark');
+  function darkBtn(){
+    var bar=document.querySelector('.utility-in');if(!bar||bar.querySelector('[data-dark-toggle]'))return;
+    var b=document.createElement('button');b.type='button';b.setAttribute('data-dark-toggle','1');
+    b.className='dark-toggle';
+    function label(){var d=root.classList.contains('site-dark');b.textContent=d?'☀ מצב בהיר':'🌙 מצב כהה';b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'מעבר למצב בהיר':'מעבר למצב כהה');}
+    b.addEventListener('click',function(){var d=root.classList.toggle('site-dark');store('site-theme',d?'dark':'light');label();});
+    label();bar.appendChild(b);
+  }
+  // גודל גופן בכתבה
+  var scale=parseFloat(read('article-font-scale')||'1');if(!(scale>=0.9&&scale<=1.35))scale=1;
+  function applyFont(){
+    var body=document.querySelector('.article .body');if(body)body.style.fontSize=(1.13*scale).toFixed(3)+'rem';
+    var lede=document.querySelector('.article .lede');if(lede)lede.style.fontSize=(1.15*scale).toFixed(3)+'rem';
+  }
+  function fontControls(){
+    var row=document.querySelector('.article .share-row');if(!row||row.querySelector('[data-font-controls]')){applyFont();return;}
+    var wrap=document.createElement('span');wrap.setAttribute('data-font-controls','1');wrap.className='font-controls';
+    wrap.setAttribute('role','group');wrap.setAttribute('aria-label','גודל גופן הכתבה');
+    var minus=document.createElement('button');minus.type='button';minus.className='share-btn font-btn';minus.textContent='א−';minus.setAttribute('aria-label','הקטנת גופן הכתבה');
+    var plus=document.createElement('button');plus.type='button';plus.className='share-btn font-btn';plus.textContent='א+';plus.setAttribute('aria-label','הגדלת גופן הכתבה');
+    minus.addEventListener('click',function(){scale=Math.max(0.9,Math.round((scale-0.1)*10)/10);store('article-font-scale',String(scale));applyFont();});
+    plus.addEventListener('click',function(){scale=Math.min(1.35,Math.round((scale+0.1)*10)/10);store('article-font-scale',String(scale));applyFont();});
+    wrap.appendChild(minus);wrap.appendChild(plus);row.appendChild(wrap);applyFont();
+  }
+  // תוכן עניינים אוטומטי מכותרות המשנה
+  function toc(){
+    var body=document.querySelector('.article .body');if(!body)return;
+    if(document.querySelector('.article .article-toc'))return;
+    var heads=body.querySelectorAll('h2');if(heads.length<3)return;
+    var nav=document.createElement('nav');nav.className='article-toc';nav.setAttribute('aria-label','תוכן עניינים של הכתבה');
+    var title=document.createElement('strong');title.textContent='בכתבה זו:';nav.appendChild(title);
+    var list=document.createElement('ol');
+    heads.forEach(function(h,i){
+      if(!h.id)h.id='article-section-'+(i+1);
+      var li=document.createElement('li');var a=document.createElement('a');
+      a.href='#'+h.id;a.textContent=h.textContent.trim();
+      a.addEventListener('click',function(ev){ev.preventDefault();h.scrollIntoView({behavior:'smooth',block:'start'});});
+      li.appendChild(a);list.appendChild(li);
+    });
+    nav.appendChild(list);body.parentNode.insertBefore(nav,body);
+  }
+  function enhance(){darkBtn();fontControls();toc();}
+  var app=document.getElementById('app');
+  if(app&&window.MutationObserver){var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(enhance,60);}).observe(app,{childList:true,subtree:false});}
+  enhance();
+})();
+</script>
 </body>
 </html>
