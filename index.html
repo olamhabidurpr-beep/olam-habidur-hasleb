@@ -2991,5 +2991,22 @@ menu.addEventListener('click',function(e){var b=e.target.closest('button');if(!b
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
 apply();})();
 </script>
+<style>
+#read-progress{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,#D8B45A,#8a6d1f);z-index:90;pointer-events:none}
+#back-top{position:fixed;left:1rem;bottom:1rem;width:2.9rem;height:2.9rem;border-radius:999px;border:1.5px solid #D8B45A;background:#0b1e3a;color:#fff;font-size:1.25rem;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+#back-top.show{opacity:1;pointer-events:auto}
+#back-top:focus-visible{outline:3px solid #D8B45A;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#back-top{transition:none}}
+</style>
+<div id="read-progress" aria-hidden="true"></div>
+<button id="back-top" type="button" aria-label="חזרה למעלה" title="חזרה למעלה">&#8593;</button>
+<script>
+(function(){var b=document.getElementById('back-top'),bar=document.getElementById('read-progress');
+function upd(){var y=window.scrollY||0,h=document.documentElement.scrollHeight-window.innerHeight;
+b.classList.toggle('show',y>700);bar.style.width=(h>0?Math.min(100,y/h*100):0)+'%';}
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+b.addEventListener('click',function(){var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.scrollTo({top:0,behavior:rm?'auto':'smooth'});});})();
+</script>
 </body>
 </html>
