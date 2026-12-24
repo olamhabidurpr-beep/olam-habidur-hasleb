@@ -713,6 +713,15 @@
       .menu-editor p { margin: 0; font-size: .9rem; color: rgba(255,255,255,.86); }
       .menu-editor .sub { display: block; color: rgba(255,255,255,.6); }
       .menu-copy { border-top: 1px solid rgba(255,255,255,.15); padding-block: 1.25rem; text-align: center; font-size: .9rem; color: rgba(255,255,255,.62); margin: 0; }
+      /* תפריט מסודר כמו אתרי הבידור הגדולים: חיפוש, מדורים פתוחים, קישורים משניים פעם אחת */
+      .menu .menu-search { margin-top: 1rem; border-radius: .9rem; }
+      .menu .menu-search button { border-radius: .65rem; }
+      .menu-heading { margin: 1.6rem 0 .8rem; font-size: .95rem; font-weight: 900; letter-spacing: .04em; color: #E6C87A; }
+      .menu .menu-special { margin-top: .9rem; }
+      .menu-secondary { margin-top: 1.6rem; border-top: 1px solid rgba(255,255,255,.15); padding-top: .4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+      .menu-secondary button { display: flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: right; padding-block: .85rem; font-size: 1.02rem; font-weight: 700; color: rgba(255,255,255,.88); border-bottom: 1px solid rgba(255,255,255,.08); }
+      .menu-secondary button::after { content: "‹"; font-size: 1.3rem; line-height: 1; color: #E6C87A; }
+      .menu-secondary button:hover, .menu-secondary button:focus-visible { color: #FFFFFF; }
 
       /* ---------- Footer ---------- */
       footer.site { background: #000000; color: #FFFFFF; }
@@ -2607,36 +2616,31 @@
           '<button type="button" class="icon-btn" data-action="menu-close" aria-label="סגירת התפריט">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
           "</div></div>" +
-          '<div class="menu-quick">' +
-          '<button type="button" data-category="חדשות">' + catIcon("חדשות") + 'חדשות</button><span class="sep" aria-hidden="true"></span>' +
-          '<button type="button" data-category="בידור וסלבס">' + catIcon("בידור וסלבס") + 'בידור וסלבס</button><span class="sep" aria-hidden="true"></span>' +
-          '<button type="button" data-category="מוזיקה">' + catIcon("מוזיקה") + 'מוזיקה</button></div>' +
+          '<form class="menu-search" id="menu-search-form" role="search">' +
+          '<label class="sr-only" for="menu-search">חיפוש באתר</label>' +
+          '<input id="menu-search" type="search" placeholder="חיפוש סלב או כתבה..." />' +
+          '<button type="submit" aria-label="חיפוש"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>' +
+          '<h2 class="menu-heading">מדורים</h2><div class="menu-section"><ul class="menu-cat-grid">' +
+          [{ label: "ראשי", cat: "" }].concat(CATEGORIES.map(function (c) { return { label: c, cat: c }; })).concat([{ label: "ימי הולדת", page: "birthdays" }]).map(function (item) {
+            var attr = item.page ? 'data-page="' + item.page + '" data-cat="ימי הולדת"' : 'data-category="' + esc(item.cat || "") + '"';
+            var iconCat = item.page === "birthdays" ? "ימי הולדת" : (item.cat || "ראשי");
+            return "<li><button type=\"button\" " + attr + ">" + '<span class="menu-cat-ico">' + catIcon(iconCat) + "</span>" + esc(item.label) + "</button></li>";
+          }).join("") + "</ul></div>" +
           '<div class="menu-special">' +
           '<button type="button" class="ms-bday" data-page="birthdays" data-cat="ימי הולדת">' + catIcon("ימי הולדת") + "מי חוגג היום?</button>" +
           '<button type="button" class="ms-gossip" data-page="gossip">' + gossipSvg() + "רכלו לנו</button></div>" +
-          '<form class="menu-search" id="menu-search-form" role="search">' +
-          '<label class="sr-only" for="menu-search">חיפוש באתר</label>' +
-          '<input id="menu-search" type="search" placeholder="חפשו בעולם הבידור" />' +
-          '<button type="submit" aria-label="חיפוש"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>' +
-          '<div class="menu-sections">';
-        MENU_SECTIONS.forEach(function (section) {
-          var isOpen = openSection === section.title;
-          html += '<div class="menu-section"><button type="button" data-section="' + esc(section.title) + '" aria-expanded="' + isOpen + '">' +
-            '<span class="title">' + esc(section.title) + '</span><span class="plus" aria-hidden="true">' + (isOpen ? "−" : "+") + "</span></button>";
-          if (isOpen) {
-            html += '<ul' + (section.title === "מדורים" ? ' class="menu-cat-grid"' : "") + ">" + section.items.map(function (item) {
-              var attr = item.page ? 'data-page="' + item.page + '"' + (item.page === "birthdays" ? ' data-cat="ימי הולדת"' : "") : 'data-category="' + esc(item.cat || "") + '"';
-              var iconCat = item.page === "birthdays" ? "ימי הולדת" : (item.cat !== undefined ? (item.cat || "ראשי") : null);
-              return "<li><button type=\"button\" " + attr + ">" + (iconCat ? '<span class="menu-cat-ico">' + catIcon(iconCat) + "</span>" : "") + esc(item.label) + "</button></li>";
-            }).join("") + "</ul>";
-          }
-          html += "</div>";
-        });
-        html += '</div><nav class="menu-links" aria-label="קישורים נוספים">' +
-          MENU_LINKS.map(function (link) {
-            var attr = link.page ? 'data-page="' + link.page + '"' + (link.page === "birthdays" ? ' data-cat="ימי הולדת"' : "") : 'data-category="' + esc(link.cat || "") + '"';
-            var iconCat = link.page === "birthdays" ? "ימי הולדת" : (link.cat === "" ? "ראשי" : null);
-            return '<button type="button" ' + attr + ">" + (iconCat ? '<span class="menu-cat-ico">' + catIcon(iconCat) + "</span>" : "") + esc(link.label) + "</button>";
+          '<nav class="menu-secondary" aria-label="קישורים נוספים">' +
+          [
+            { label: "אודות האתר", page: "about" },
+            { label: "צרו קשר", page: "contact" },
+            { label: "פרסמו אצלנו", page: "advertise" },
+            { label: "פרסום ממומן באתר", page: "sponsored" },
+            { label: "לוקים של מפורסמים", page: "looks" },
+            { label: "הסדרי נגישות", page: "accessibility" },
+            { label: "תנאי השימוש", page: "terms" },
+            { label: "מדיניות הפרטיות", page: "privacy" }
+          ].map(function (link) {
+            return '<button type="button" data-page="' + link.page + '">' + esc(link.label) + "</button>";
           }).join("") + "</nav>" +
           '<div class="menu-follow"><p>עקבו אחרינו: olam_habidur_hasleb@</p>' + followRow(true) + "</div>" +
           '<div class="menu-team">' +
