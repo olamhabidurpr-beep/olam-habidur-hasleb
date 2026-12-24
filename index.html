@@ -1940,6 +1940,7 @@
           '<div class="article-views-top">' + viewsCounterHtml("views-counter") + "</div>" +
           '<figure><img src="' + a.image + '" alt="' + esc(a.imageAlt) + '" />' +
           "<figcaption>" + mainCaptionHtml(a) + "</figcaption></figure>" +
+          (a.category === "קולנוע ותיאטרון" && a.youtube ? youtubeHtml(a) : "") +
           '<div class="body">' + a.body.map(function (p) {
             if ((p === "@@gallery@@" && a.gallery) || (p === "@@gallery2@@" && a.gallery2)) {
               var list = p === "@@gallery@@" ? a.gallery : a.gallery2;
@@ -1964,7 +1965,7 @@
                 "<figcaption>" + esc(v.name || "") + personRoleHtml(v) +
                 "</figcaption></figure>";
             }
-            if (p === "@@youtube@@") return youtubeHtml(a);
+            if (p === "@@youtube@@") return a.category === "קולנוע ותיאטרון" ? "" : youtubeHtml(a);
             if (p.indexOf("## ") === 0) return "<h2>" + esc(p.slice(3)) + "</h2>";
             if (p.indexOf("> ") === 0) {
               var parts = p.slice(2).split("|");
@@ -1972,7 +1973,7 @@
                 (parts[1] ? "<cite>— " + esc(parts[1]) + "</cite>" : "") + "</blockquote>";
             }
             return "<p>" + esc(p) + "</p>";
-          }).join("") + ((a.youtube && (a.body||[]).indexOf("@@youtube@@") < 0) ? youtubeHtml(a) : "") + "</div>" +
+          }).join("") + ((a.youtube && a.category !== "קולנוע ותיאטרון" && (a.body||[]).indexOf("@@youtube@@") < 0) ? youtubeHtml(a) : "") + "</div>" +
           igEmbedHtml(a) +
           articlePollHtml(a) +
           articleActionsHtml(a) +
