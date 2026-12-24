@@ -435,6 +435,10 @@
       .topic-chips .tc-label { font-weight:900; color:var(--dim); font-size:.9rem; }
       .topic-chips button { font-family:inherit; cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:999px; padding:.38rem .95rem; font-weight:800; font-size:.9rem; }
       .topic-chips button:hover, .topic-chips button:focus-visible { border-color:var(--gold-bright,#d4af37); outline:3px solid var(--gold-bright,#d4af37); outline-offset:2px; }
+      .hot-searches { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; margin:.7rem 0 0; }
+      .hot-searches .hs-label { font-weight:900; color:var(--dim); font-size:.88rem; }
+      .hot-searches button { font-family:inherit; cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:999px; padding:.32rem .85rem; font-weight:800; font-size:.88rem; }
+      .hot-searches button:hover, .hot-searches button:focus-visible { border-color:var(--gold-bright,#d4af37); outline:3px solid var(--gold-bright,#d4af37); outline-offset:2px; }
       .prev-next { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 2.2rem; }
       .prev-next button { text-align: right; font-family: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 1rem; padding: .9rem 1rem; display: grid; gap: .35rem; align-content: start; }
       .prev-next button:hover, .prev-next button:focus-visible { border-color: var(--gold-bright); outline: 3px solid var(--gold-bright); outline-offset: 2px; }
@@ -2169,6 +2173,7 @@
           '<input class="search-input" id="site-search" type="search" placeholder="חיפוש סלב או כתבה..." value="' + esc(state.query) + '" /></div>';
 
         if (browsing) html += tickerHtml();
+        if (browsing) html += hotSearchesHtml();
         if (state.query.trim()) {
           html += '<p class="search-count" role="status">נמצאו ' + list.length + ' כתבות עבור "' + esc(state.query.trim()) + '"' +
             '<button type="button" data-action="clear-search">ניקוי חיפוש</button></p>';
@@ -2405,6 +2410,29 @@
         return '<aside class="author-box" aria-label="על הכותב"><img src="' + au.img + '" alt="' + au.name + '" loading="lazy" decoding="async" />' +
           '<div><p class="ab-name">' + au.name + '</p><p class="ab-role">' + role + '</p>' +
           '<button type="button" data-category="' + esc(a.category) + '">עוד כתבות ב' + esc(a.category) + '</button></div></aside>';
+      }
+      /* Hot searches strip like the big outlets (Walla/mako sub-topic
+         rails): names from the newest articles, one tap to site search.
+         Auto-updates as new articles land; no manual list to maintain. */
+      function hotSearchesHtml() {
+        var names = [];
+        function addName(raw) {
+          var n = (raw || "").split("·")[0].split(",")[0].split(":")[0].trim();
+          if (n && n.length >= 3 && n.length <= 28 && n.indexOf("צילום") === -1 &&
+              n !== "עולם הבידור של הסלב" && names.indexOf(n) === -1) names.push(n);
+        }
+        ARTICLES.slice().sort(function (x, y) { return articleDateValue(y) - articleDateValue(x) || y.id - x.id; })
+          .slice(0, 10).forEach(function (a) {
+            addName(a.imageCaption);
+            [a.gallery, a.gallery2, a.photos].forEach(function (list) {
+              (list || []).forEach(function (g) { if (g) addName(g.name); });
+            });
+          });
+        if (names.length < 3) return "";
+        return '<nav class="hot-searches" aria-label="מחפשים עכשיו"><span class="hs-label">מחפשים עכשיו:</span>' +
+          names.slice(0, 6).map(function (n) {
+            return '<button type="button" data-action="topic-search" data-q="' + esc(n) + '" aria-label="חיפוש כתבות על ' + esc(n) + '">' + esc(n) + '</button>';
+          }).join("") + "</nav>";
       }
       /* Topic chips like the big outlets: category + the people named in
          the article, each leading to more coverage on the site. */
