@@ -419,6 +419,12 @@
       .article .follow-block p { font-weight: 800; margin: 0 0 .8rem; }
       .article .follow-row { justify-content: center; }
       .back-row { margin-top: 2.5rem; }
+      .author-box { display:flex; gap:1rem; align-items:center; margin-top:2.2rem; padding:1.1rem 1.2rem; border-radius:1.1rem; background:linear-gradient(135deg,#16264c,#0a1329); border:1px solid rgba(212,175,55,.55); color:#fff; }
+      .author-box img { width:4.2rem; height:4.2rem; border-radius:50%; object-fit:cover; border:2px solid var(--gold-bright,#d4af37); flex:none; }
+      .author-box .ab-name { font-weight:900; font-size:1.08rem; margin:0; }
+      .author-box .ab-role { margin:.2rem 0 .55rem; color:#e8dcc0; font-size:.92rem; line-height:1.5; }
+      .author-box button { font-family:inherit; cursor:pointer; border:1px solid var(--gold-bright,#d4af37); background:transparent; color:#f3d27a; border-radius:999px; padding:.35rem .9rem; font-weight:800; }
+      .author-box button:hover, .author-box button:focus-visible { background:rgba(212,175,55,.16); outline:3px solid var(--gold-bright,#d4af37); outline-offset:2px; }
       .prev-next { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 2.2rem; }
       .prev-next button { text-align: right; font-family: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 1rem; padding: .9rem 1rem; display: grid; gap: .35rem; align-content: start; }
       .prev-next button:hover, .prev-next button:focus-visible { border-color: var(--gold-bright); outline: 3px solid var(--gold-bright); outline-offset: 2px; }
@@ -2178,6 +2184,14 @@
           'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>' + "</section>";
       }
 
+      function authorBoxHtml(a) {
+        var au = authorFor(a.category);
+        var roles = { "מוזיקה":"כתבת המוזיקה של עולם הבידור של הסלב — שירים, הופעות והסיפורים שמאחורי הבמה.", "סטייל ויופי":"כתבת הסטייל של עולם הבידור של הסלב — לוקים, אופנה ויופי מהשטיח האדום.", "טלוויזיה וריאליטי":"כתב הטלוויזיה של עולם הבידור של הסלב — ריאליטי, סדרות ומה שקורה על המסך.", "קולנוע ותיאטרון":"כתבת הקולנוע של עולם הבידור של הסלב — סרטים, תיאטרון והבכורות החמות.", "דיגיטל וטרנדים":"כתב הדיגיטל של עולם הבידור של הסלב — טרנדים, רשתות ומה שכולם מדברים עליו.", "אוכל":"כתבת האוכל של עולם הבידור של הסלב — מסעדות, שפים וטעמים מהשטח.", "חדשות":"כתב החדשות של עולם הבידור של הסלב — מבזקים ועדכונים בזמן אמת." };
+        var role = roles[a.category] || "עורך וצוות טכני בעולם הבידור של הסלב — כתבות עומק, תחקירים וכל מה שחם בבידור הישראלי.";
+        return '<aside class="author-box" aria-label="על הכותב"><img src="' + au.img + '" alt="' + au.name + '" loading="lazy" decoding="async" />' +
+          '<div><p class="ab-name">' + au.name + '</p><p class="ab-role">' + role + '</p>' +
+          '<button type="button" data-category="' + esc(a.category) + '">עוד כתבות ב' + esc(a.category) + '</button></div></aside>';
+      }
       function prevNextHtml(a) {
         var idx = ARTICLES.findIndex(function (x) { return x.id === a.id; });
         if (idx < 0) return "";
@@ -2330,6 +2344,7 @@
             return "<p>" + esc(p) + "</p>";
           }).join("") + ((a.youtube && a.category !== "קולנוע ותיאטרון" && (a.body||[]).indexOf("@@youtube@@") < 0) ? youtubeHtml(a) : "") + "</div>" +
           igEmbedHtml(a) +
+          authorBoxHtml(a) +
           articlePollHtml(a) +
           articleActionsHtml(a) +
           '<section class="comments-section" id="comments" aria-label="תגובות לכתבה">' +
