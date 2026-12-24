@@ -894,6 +894,27 @@
       .menu .logo { display:flex; flex-direction:column; align-items:center; text-align:center; margin-inline:auto; }
       .menu .logo-name, .menu .logo .logo-tagline { display:block; width:100%; margin-inline:auto; text-align:center; }
       .menu .logo .logo-tagline { letter-spacing:normal; }
+
+      /* מרכוז מדויק בתפריט 24.12.2026 לבקשת רוני: השם והסלוגן בדיוק
+         במרכז בין כפתור הסגירה (X) לכפתור הנגישות, מוקטנים כדי שלא
+         ייגעו בכפתורים ולא יגלשו לקצוות. עמודות צד שוות בגריד מבטיחות
+         שהמרכז הוא מרכז המסך האמיתי, והלוגו מוגבל לרוחב העמודה. */
+      .menu-top { grid-template-columns:2.75rem minmax(0,1fr) 2.75rem; column-gap:.5rem; }
+      .menu-top .actions-start { justify-self:center; }
+      .menu-top .actions-end { justify-self:center; }
+      .menu-top .a11y-btn, .menu-top .icon-btn { width:2.75rem; height:2.75rem; flex-shrink:0; }
+      .menu-top .logo-btn { grid-column:2; justify-self:stretch; width:100%; min-width:0; padding-inline:0; }
+      .menu .logo { width:100%; max-width:16rem; margin-inline:auto; }
+      .menu .logo-name { font-size:clamp(1.15rem,5vw,1.55rem); white-space:nowrap; }
+      .menu .logo .logo-tagline { font-size:clamp(.58rem,2.4vw,.72rem); letter-spacing:.04em; white-space:nowrap; }
+      .menu .logo-rule { width:min(13rem,88%); }
+      @media (max-width:560px){
+        .menu-top { grid-template-columns:2.5rem minmax(0,1fr) 2.5rem; column-gap:.4rem; }
+        .menu-top .a11y-btn, .menu-top .icon-btn { width:2.5rem; height:2.5rem; }
+        .menu .logo { max-width:14rem; }
+        .menu .logo-name { font-size:clamp(1.02rem,4.9vw,1.3rem); }
+        .menu .logo .logo-tagline { font-size:.58rem; letter-spacing:.02em; }
+      }
     </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
