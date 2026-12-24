@@ -456,6 +456,12 @@
       .saved-strip ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
       .saved-strip button { width: 100%; text-align: right; background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(216,180,90,.45); border-radius: .7rem; padding: .55rem .8rem; font: inherit; font-weight: 700; cursor: pointer; }
       .read-time { white-space: nowrap; }
+      .continue-strip { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid #D8B45A; border-radius: 1rem; background: #fffdf4; color: #232B3E; }
+      .continue-strip h2 { margin: 0 0 .55rem; font-size: 1.05rem; color: #8a6d1f; }
+      .continue-strip button { width: 100%; text-align: right; background: #fff; color: #232B3E; border: 1px solid rgba(216,180,90,.65); border-radius: .7rem; padding: .6rem .8rem; font: inherit; font-weight: 800; cursor: pointer; }
+      .continue-bar { height: .45rem; border-radius: 999px; background: rgba(35,43,62,.12); margin-top: .55rem; overflow: hidden; }
+      .continue-bar i { display: block; height: 100%; background: linear-gradient(90deg,#D8B45A,#8a6d1f); }
+      .continue-meta { display: block; margin-top: .4rem; font-size: .85rem; font-weight: 700; color: #6b7280; }
       .article-actions { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; margin-top: 1rem; margin-bottom: 1.2rem; }
       .comments-btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.9rem; padding: .55rem 1.35rem; border-radius: .45rem; background: #232B3E; color: #FFFFFF; font-weight: 900; font-size: 1.05rem; box-shadow: none; }
       .comments-btn svg { width: 1.45rem; height: 1.45rem; }
@@ -2035,6 +2041,7 @@
             '<div class="byline-row">' + bylineHtml(featured, true) + "</div>" + readMoreHtml(featured) + "</article>";
         }
 
+        if (browsing) html += continueStripHtml();
         if (browsing) html += savedStripHtml();
         if (browsing) html += hotSectionsHtml(featured ? featured.id : null);
 
@@ -2159,6 +2166,18 @@
           items.map(function (a) { return '<li><button type="button" data-article="' + a.id + '">' + esc(a.title) + "</button></li>"; }).join("") +
           "</ul></section>";
       }
+      function lastRead() { try { return JSON.parse(localStorage.getItem("last-read") || "null"); } catch (e) { return null; } }
+      function continueStripHtml() {
+        var lr = lastRead(); if (!lr || !lr.id) return "";
+        if (Date.now() - (lr.ts || 0) > 7 * 24 * 3600 * 1000) return "";
+        var a = ARTICLES.filter(function (x) { return x.id === lr.id; })[0]; if (!a) return "";
+        var pct = Math.min(100, Math.max(0, Math.round(lr.pct || 0)));
+        if (pct >= 95) return "";
+        return '<section class="continue-strip" aria-label="המשך קריאה"><h2>המשיכו מהמקום שעצרתם</h2>' +
+          '<button type="button" data-article="' + a.id + '">' + esc(a.title) +
+          '<span class="continue-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+          '<span class="continue-meta">קראתם ' + pct + '% מהכתבה</span></button></section>';
+      }
       function shareRowHtml(a) {
         var url = articleUrl(a.id);
         var wa = "https://wa.me/?text=" + encodeURIComponent(a.title + " — עולם הבידור של הסלב\n" + url);
@@ -2167,6 +2186,7 @@
           '<a class="share-btn wa" href="' + wa + '" target="_blank" rel="noopener" aria-label="שיתוף הכתבה בוואטסאפ">' + whatsappSvg() + "וואטסאפ</a>" +
           '<a class="share-btn fb" href="' + fb + '" target="_blank" rel="noopener" aria-label="שיתוף הכתבה בפייסבוק">' + fbSvg() + "פייסבוק</a>" +
           '<button type="button" class="share-btn save" data-action="toggle-save" data-id="' + a.id + '" aria-pressed="' + (savedIds().indexOf(a.id) !== -1) + '" aria-label="שמירת הכתבה לקריאה מאוחרת">' + bookmarkSvg() + '<span data-save-label>' + (savedIds().indexOf(a.id) !== -1 ? "נשמרה" : "שמירת כתבה") + "</span></button>" +
+          '<button type="button" class="share-btn" data-action="native-share" data-title="' + esc(a.title) + '" data-url="' + esc(url) + '" aria-label="שיתוף הכתבה מהטלפון">' + linkSvg() + '<span>שיתוף</span></button>' +
           '<button type="button" class="share-btn" data-action="copy-link" data-url="' + esc(url) + '" aria-label="העתקת קישור לכתבה">' + linkSvg() + '<span data-copy-label>העתקת קישור</span></button>' +
           "</div>";
       }
@@ -2893,6 +2913,7 @@
         var art = ARTICLES.filter(function (x) { return x.id === id; })[0];
         try { history.pushState({ article: id }, "", "?article=" + id); if (art) document.title = art.title + " | עולם הבידור של הסלב"; } catch (e) {}
         setCanonical("https://olam-habidur-hasleb.vercel.app/?article=" + id);
+        try { var _lr = JSON.parse(localStorage.getItem("last-read") || "null"); localStorage.setItem("last-read", JSON.stringify({ id: id, pct: (_lr && _lr.id === id) ? (_lr.pct || 0) : 0, ts: Date.now() })); } catch (e) {}
         if (art) updateSeo(art);
         render();
       }
@@ -3220,5 +3241,34 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #back-top{bottom:calc(5.6rem + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+<script>
+(function(){
+  var ticking=false;
+  function saveProgress(){
+    ticking=false;
+    var m=/[?&]article=(\d+)/.exec(location.search); if(!m) return;
+    var h=document.documentElement, max=h.scrollHeight-innerHeight; if(max<=0) return;
+    var pct=Math.min(100,Math.max(0,Math.round((scrollY/max)*100)));
+    try{var lr=JSON.parse(localStorage.getItem('last-read')||'null')||{};
+      if(lr.id!==Number(m[1])||Math.abs((lr.pct||0)-pct)>=2){
+        localStorage.setItem('last-read',JSON.stringify({id:Number(m[1]),pct:pct,ts:Date.now()}));}}catch(e){}
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(saveProgress);}},{passive:true});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-action="native-share"]'); if(!b) return;
+    var data={title:b.getAttribute('data-title')||document.title,
+      text:(b.getAttribute('data-title')||'')+' — עולם הבידור של הסלב',
+      url:b.getAttribute('data-url')||location.href};
+    if(navigator.share){navigator.share(data).catch(function(){});}
+    else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(data.url);}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+      var si=document.getElementById('site-search')||document.getElementById('menu-search');
+      if(si){e.preventDefault();si.focus();si.scrollIntoView({block:'center'});}
+    }
+  });
+})();
+</script>
 </body>
 </html>
