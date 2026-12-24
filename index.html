@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#000000" />
     <meta name="description" content="עולם הבידור של הסלב — כל החדשות החמות מעולם הבידור הישראלי: סלבס, מוזיקה, טלוויזיה וריאליטי, קולנוע ותיאטרון, סטייל ויופי. עדכונים, כתבות ותמונות מהעמוד." />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="google-site-verification" content="nWrktdHT-wbsRxPbwgf3rlo3p3LYOmtfcjcnfYSxh4Q" />
     <link rel="canonical" href="https://olam-habidur-hasleb.vercel.app/" />
     <script>
@@ -27,6 +27,11 @@
     <meta property="og:url" content="https://olam-habidur-hasleb.vercel.app/" />
     <meta property="og:locale" content="he_IL" />
     <meta property="og:description" content="חדשות, בידור וסלבס, מוזיקה, טלוויזיה וריאליטי, קולנוע ותיאטרון, דיגיטל וטרנדים, סטייל ויופי, אוכל וימי הולדת." />
+    <meta property="og:image:alt" content="עולם הבידור של הסלב" />
+    <meta property="article:published_time" content="" />
+    <meta property="article:modified_time" content="" />
+    <meta property="article:section" content="" />
+    <meta property="article:author" content="" />
     <meta property="og:image" content="https://olam-habidur-hasleb.vercel.app/assets/logo-wordmark.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="עולם הבידור של הסלב | חדשות בידור וסלבס" />
@@ -353,6 +358,9 @@
       .crumbs { font-size: .92rem; font-weight: 700; color: var(--dim); display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
       .crumbs button { display: inline-flex; align-items: center; gap: .4rem; color: var(--cat, var(--accent)); font-weight: 800; padding: .35rem 0; }
       .crumbs button svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+      .crumbs button:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; border-radius: .35rem; }
+      .crumbs .crumb-sep { color: var(--dim); font-weight: 800; }
+      .crumbs .crumb-current { color: var(--dim); font-weight: 800; }
       .article h1 { margin: .8rem 0 0; font-size: 2.15rem; font-weight: 900; line-height: 1.22; }
       @media (min-width: 640px) { .article h1 { font-size: 2.9rem; } }
       .article .lede { margin: 1rem 0 0; font-size: 1.25rem; line-height: 1.65; color: var(--dim); }
@@ -2242,22 +2250,23 @@
         var _a0 = ARTICLES.filter(function (x) { return x.id === state.articleId; })[0]; if (_a0 && _a0.gallery && _a0.gallery.length && _a0.body.indexOf('@@gallery@@') === -1) { _a0.body = _a0.body.slice(0,-1).concat(['@@gallery@@'], _a0.body.slice(-1)); }
         var a = ARTICLES.filter(function (x) { return x.id === state.articleId; })[0];
         if (!a) { goHome(null); return; }
-        var html = '<article class="article"' + catAttr(a.category) + '><p class="crumbs">' +
-          '<button type="button" data-category="' + esc(a.category) + '">' + catIcon(a.category) + esc(a.category) + "</button><span>/</span>" +
-          '<span class="tag">בלעדי</span></p>' +
+        var html = '<article class="article"' + catAttr(a.category) + '><nav class="crumbs" aria-label="פירורי לחם">' +
+          '<button type="button" data-category="">' + catIcon("ראשי") + 'ראשי</button><span class="crumb-sep" aria-hidden="true">/</span>' +
+          '<button type="button" data-category="' + esc(a.category) + '">' + catIcon(a.category) + esc(a.category) + '</button><span class="crumb-sep" aria-hidden="true">/</span>' +
+          '<span class="tag" aria-current="page">בלעדי</span></nav>' +
           "<h1>" + esc(a.title) + "</h1>" +
           '<p class="lede">' + esc(a.lede) + "</p>" +
           articleHeadHtml(a) +
           '<div class="article-views-top">' + viewsCounterHtml("views-counter") + "</div>" +
           shareRowHtml(a) +
-          '<figure><img src="' + a.image + '" alt="' + esc(a.imageAlt) + '" />' +
+          '<figure><img src="' + a.image + '" alt="' + esc(a.imageAlt) + '" loading="eager" fetchpriority="high" decoding="async" />' +
           "<figcaption>" + mainCaptionHtml(a) + "</figcaption></figure>" +
           (a.category === "קולנוע ותיאטרון" && a.youtube ? youtubeHtml(a) : "") +
           '<div class="body">' + a.body.map(function (p) {
             if ((p === "@@gallery@@" && a.gallery) || (p === "@@gallery2@@" && a.gallery2)) {
               var list = p === "@@gallery@@" ? a.gallery : a.gallery2;
               return '<div class="gallery' + (list.length === 1 ? " gallery-1" : list.length === 2 ? " gallery-2 gallery-wide" : "") + '" role="group" aria-label="תמונות הכתבה">' + list.map(function (g) {
-                return '<figure><img src="' + g.src + '" alt="' + esc(g.name||g.caption||'') + '" loading="lazy" style="object-position:' + esc(g.pos || "center") + (g.ratio ? ";aspect-ratio:" + esc(g.ratio) : "") + '" />' +
+                return '<figure><img src="' + g.src + '" alt="' + esc(g.name||g.caption||'') + '" loading="lazy" decoding="async" style="object-position:' + esc(g.pos || "center") + (g.ratio ? ";aspect-ratio:" + esc(g.ratio) : "") + '" />' +
                   "<figcaption>" + esc(g.name||g.caption||"") + personRoleHtml(g) +
                   "</figcaption></figure>";
               }).join("") + "</div>";
@@ -2296,7 +2305,7 @@
           '<div class="cards-grid">' +
           relatedArticles(a).map(function (x) {
             return '<article class="card mini-card"' + catAttr(x.category) + '><button type="button" data-article="' + x.id + '" aria-label="לקריאת הכתבה: ' + esc(x.title) + '">' +
-              '<img src="' + x.image + '" alt="' + esc(x.imageAlt) + '" style="object-position:' + esc(x.imagePos || "center") + '" />' +
+              '<img src="' + x.image + '" alt="' + esc(x.imageAlt) + '" loading="lazy" decoding="async" style="object-position:' + esc(x.imagePos || "center") + '" />' +
               '<div class="pad">' + tagHtml(x.category) + "<h3>" + esc(x.title) + "</h3>" +
               '<p class="lede">' + esc(x.lede) + "</p>" + cardMetaHtml(x) + "</div></button></article>";
           }).join("") +
@@ -2689,12 +2698,111 @@
           if (og) og.setAttribute("content", url);
         } catch (e) {}
       }
+
+      var HOME_SEO = {
+        title: "עולם הבידור של הסלב | חדשות בידור וסלבס",
+        description: "עולם הבידור של הסלב — כל החדשות החמות מעולם הבידור הישראלי: סלבס, מוזיקה, טלוויזיה וריאליטי, קולנוע ותיאטרון, סטייל ויופי. עדכונים, כתבות ותמונות מהעמוד.",
+        ogDescription: "חדשות, בידור וסלבס, מוזיקה, טלוויזיה וריאליטי, קולנוע ותיאטרון, דיגיטל וטרנדים, סטייל ויופי, אוכל וימי הולדת.",
+        twitterDescription: "כל החדשות החמות מעולם הבידור הישראלי: סלבס, מוזיקה, טלוויזיה וריאליטי, קולנוע ותיאטרון, סטייל ויופי."
+      };
+      function setMetaContent(selector, value) {
+        var el = document.querySelector(selector);
+        if (el) el.setAttribute("content", value || "");
+      }
+      function articleIsoDates(article) {
+        var label = (article && article.publishedLabel) || "";
+        var found = [];
+        var re = /(\d{1,2})\.(\d{1,2})\.(\d{2})(?:,\s*(\d{1,2}):(\d{2}))?/g;
+        var m;
+        while ((m = re.exec(label))) {
+          var day = ("0" + m[1]).slice(-2);
+          var month = ("0" + m[2]).slice(-2);
+          var year = 2000 + Number(m[3]);
+          var iso = year + "-" + month + "-" + day;
+          if (m[4]) {
+            var offset = Number(month) >= 4 && Number(month) <= 10 ? "+03:00" : "+02:00";
+            iso += "T" + ("0" + m[4]).slice(-2) + ":" + m[5] + ":00" + offset;
+          }
+          found.push(iso);
+        }
+        return { published: found[0] || "", modified: found[found.length - 1] || found[0] || "" };
+      }
+      function updateSeo(article) {
+        try {
+          var oldJson = document.getElementById("article-jsonld");
+          if (!article) {
+            document.title = HOME_SEO.title;
+            setMetaContent('meta[name="description"]', HOME_SEO.description);
+            setMetaContent('meta[property="og:type"]', "website");
+            setMetaContent('meta[property="og:title"]', HOME_SEO.title);
+            setMetaContent('meta[property="og:description"]', HOME_SEO.ogDescription);
+            setMetaContent('meta[property="og:image:alt"]', "עולם הבידור של הסלב");
+            setMetaContent('meta[name="twitter:title"]', HOME_SEO.title);
+            setMetaContent('meta[name="twitter:description"]', HOME_SEO.twitterDescription);
+            setMetaContent('meta[property="article:published_time"]', "");
+            setMetaContent('meta[property="article:modified_time"]', "");
+            setMetaContent('meta[property="article:section"]', "");
+            setMetaContent('meta[property="article:author"]', "");
+            if (oldJson) oldJson.remove();
+            return;
+          }
+          var url = "https://olam-habidur-hasleb.vercel.app/?article=" + article.id;
+          var dates = articleIsoDates(article);
+          var author = authorFor(article.category);
+          document.title = article.title + " | עולם הבידור של הסלב";
+          setCanonical(url);
+          setMetaContent('meta[name="description"]', article.lede || HOME_SEO.description);
+          setMetaContent('meta[property="og:type"]', "article");
+          setMetaContent('meta[property="og:title"]', article.title);
+          setMetaContent('meta[property="og:description"]', article.lede || HOME_SEO.ogDescription);
+          setMetaContent('meta[property="og:image:alt"]', article.imageAlt || article.title);
+          setMetaContent('meta[name="twitter:title"]', article.title);
+          setMetaContent('meta[name="twitter:description"]', article.lede || HOME_SEO.twitterDescription);
+          setMetaContent('meta[property="article:published_time"]', dates.published);
+          setMetaContent('meta[property="article:modified_time"]', dates.modified);
+          setMetaContent('meta[property="article:section"]', article.category);
+          setMetaContent('meta[property="article:author"]', author.name);
+          var newsArticle = {
+            "@type": "NewsArticle",
+            "headline": article.title,
+            "description": article.lede || "",
+            "inLanguage": "he-IL",
+            "articleSection": article.category,
+            "author": { "@type": "Person", "name": author.name },
+            "publisher": { "@type": "NewsMediaOrganization", "name": "עולם הבידור של הסלב", "url": "https://olam-habidur-hasleb.vercel.app/" },
+            "mainEntityOfPage": { "@type": "WebPage", "@id": url },
+            "url": url
+          };
+          if (dates.published) newsArticle.datePublished = dates.published;
+          if (dates.modified) newsArticle.dateModified = dates.modified;
+          if (article.image && /^https?:\/\//.test(article.image)) newsArticle.image = [article.image];
+          var data = {
+            "@context": "https://schema.org",
+            "@graph": [
+              newsArticle,
+              {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  { "@type": "ListItem", "position": 1, "name": "ראשי", "item": "https://olam-habidur-hasleb.vercel.app/" },
+                  { "@type": "ListItem", "position": 2, "name": article.title, "item": url }
+                ]
+              }
+            ]
+          };
+          var script = oldJson || document.createElement("script");
+          script.id = "article-jsonld";
+          script.type = "application/ld+json";
+          script.textContent = JSON.stringify(data);
+          if (!oldJson) document.head.appendChild(script);
+        } catch (e) {}
+      }
       function goHome(cat) {
         state.view = "home";
         state.category = cat || null;
         if (cat) state.query = "";
         try { history.pushState({}, "", location.pathname); document.title = "עולם הבידור של הסלב | חדשות בידור וסלבס"; } catch (e) {}
         setCanonical("https://olam-habidur-hasleb.vercel.app/");
+        updateSeo(null);
         render();
       }
       function openArticle(id) {
@@ -2702,13 +2810,14 @@
         var art = ARTICLES.filter(function (x) { return x.id === id; })[0];
         try { history.pushState({ article: id }, "", "?article=" + id); if (art) document.title = art.title + " | עולם הבידור של הסלב"; } catch (e) {}
         setCanonical("https://olam-habidur-hasleb.vercel.app/?article=" + id);
+        if (art) updateSeo(art);
         render();
       }
-      function openPage(page) { state.view = "page"; state.page = page; try { history.pushState({}, "", location.pathname); } catch (e) {} render(); }
+      function openPage(page) { state.view = "page"; state.page = page; try { history.pushState({}, "", location.pathname); } catch (e) {} setCanonical("https://olam-habidur-hasleb.vercel.app/"); updateSeo(null); render(); }
       window.addEventListener("popstate", function () {
         var id = Number(new URLSearchParams(location.search).get("article"));
-        if (id && ARTICLES.some(function (x) { return x.id === id; })) { state.view = "article"; state.articleId = id; }
-        else { state.view = "home"; state.category = null; }
+        if (id && ARTICLES.some(function (x) { return x.id === id; })) { state.view = "article"; state.articleId = id; updateSeo(ARTICLES.filter(function (x) { return x.id === id; })[0]); }
+        else { state.view = "home"; state.category = null; setCanonical("https://olam-habidur-hasleb.vercel.app/"); updateSeo(null); }
         render();
       });
 
@@ -2949,7 +3058,7 @@
       try { renderFooter(); } catch (e) { /* static footer stays */ }
       try {
         var _aid = Number(new URLSearchParams(location.search).get("article") || (location.hash.match(/article-(\d+)/) || [])[1]);
-        if (_aid && ARTICLES.some(function (x) { return x.id === _aid; })) { state.view = "article"; state.articleId = _aid; var _a = ARTICLES.filter(function (x) { return x.id === _aid; })[0]; if (_a) document.title = _a.title + " | עולם הבידור של הסלב"; }
+        if (_aid && ARTICLES.some(function (x) { return x.id === _aid; })) { state.view = "article"; state.articleId = _aid; var _a = ARTICLES.filter(function (x) { return x.id === _aid; })[0]; if (_a) updateSeo(_a); }
       } catch (e) {}
       try { render(); } catch (e) { /* static home content stays — never an empty page */ }
       loadWeather();
