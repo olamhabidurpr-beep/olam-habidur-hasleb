@@ -837,11 +837,12 @@
 
       /* מזג אוויר 24.12.2026: פס שירות עליון כמו באתרי החדשות והבידור הגדולים —
          תאריך בצד אחד, מזג אוויר חי בצד השני, מעל הלוגו ולא בתחתית בלבד */
-      .utility-bar { background:linear-gradient(90deg,#0a1329,#16264c 55%,#0a1329); color:#fff; border-bottom:1px solid rgba(212,164,55,.65); font-size:.8rem; }
-      .utility-in { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding-top:.34rem; padding-bottom:.34rem; }
+      .utility-bar { background:linear-gradient(90deg,#0a1329,#16264c 55%,#0a1329); color:#fff; border-bottom:1px solid rgba(212,164,55,.65); font-size:.88rem; }
+      .utility-in { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding-top:.42rem; padding-bottom:.42rem; }
       .utility-date { color:rgba(255,255,255,.85); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       .utility-weather { flex-shrink:0; }
-      .utility-weather a { display:inline-flex; align-items:center; gap:.38rem; color:#fff; text-decoration:none; font-weight:700; white-space:nowrap; }
+      .utility-weather a { display:inline-flex; align-items:center; gap:.38rem; color:#fff; text-decoration:none; font-weight:800; white-space:nowrap; background:rgba(212,164,55,.18); border:1px solid rgba(232,200,122,.65); border-radius:.35rem; padding:.24rem .6rem; }
+      .utility-weather .uw-label { color:#f2d98c; font-weight:900; }
       .utility-weather a:hover .uw-more { text-decoration:underline; text-underline-offset:.15rem; }
       .utility-weather .uw-icon { color:#e8c87a; line-height:0; }
       .utility-weather .uw-icon svg { width:1.05rem; height:1.05rem; }
@@ -849,7 +850,7 @@
       .utility-weather .uw-desc { color:rgba(255,255,255,.82); font-weight:600; }
       .utility-weather .uw-more { color:#e8c87a; font-weight:800; }
       .masthead .date { display:none; }
-      @media (max-width:560px){ .utility-bar{font-size:.76rem} .utility-weather .uw-desc,.utility-weather .uw-more{display:none} }
+      @media (max-width:560px){ .utility-bar{font-size:.82rem} .utility-in{padding-inline:.65rem;gap:.5rem} .utility-date{font-size:.74rem} .utility-weather .uw-desc,.utility-weather .uw-more{display:none} }
     </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -858,7 +859,7 @@
       <div class="utility-bar">
         <div class="wrap utility-in">
           <span class="utility-date" id="utility-date"></span>
-          <span class="utility-weather" data-weather-compact aria-label="מזג אוויר היום בתל אביב"><a href="https://ims.gov.il/" target="_blank" rel="noopener" aria-label="מזג אוויר היום בתל אביב — לתחזית מלאה בשירות המטאורולוגי"><span>מזג אוויר · תל אביב</span><span class="uw-desc">טוען…</span></a></span>
+          <span class="utility-weather" data-weather-compact aria-label="מזג אוויר היום בתל אביב"><a href="https://ims.gov.il/" target="_blank" rel="noopener" aria-label="מזג אוויר היום בתל אביב — לתחזית מלאה בשירות המטאורולוגי"><span class="uw-label">מזג אוויר</span><span>תל אביב</span><span class="uw-desc">טוען…</span></a></span>
         </div>
       </div>
       <div class="masthead">
@@ -1826,7 +1827,7 @@
         return '<a href="https://ims.gov.il/" target="_blank" rel="noopener" ' +
           'aria-label="מזג אוויר היום בתל אביב — לתחזית מלאה בשירות המטאורולוגי">' +
           '<span class="uw-icon">' + weatherIcon(weatherState.code, weatherState.isDay) + "</span>" +
-          "<span>תל אביב</span>" + mid + '<span class="uw-more">תחזית מלאה</span></a>';
+          '<span class="uw-label">מזג אוויר</span><span>תל אביב</span>' + mid + '<span class="uw-more">תחזית מלאה</span></a>';
       }
       function updateWeatherBoxes() {
         var box = document.querySelector("[data-weather-box]");
