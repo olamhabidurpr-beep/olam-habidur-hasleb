@@ -2423,7 +2423,7 @@
               n !== "עולם הבידור של הסלב" && names.indexOf(n) === -1) names.push(n);
         }
         ARTICLES.slice().sort(function (x, y) { return articleDateValue(y) - articleDateValue(x) || y.id - x.id; })
-          .slice(0, 10).forEach(function (a) {
+          .slice(0, 20).forEach(function (a) {
             addName(a.imageCaption);
             [a.gallery, a.gallery2, a.photos].forEach(function (list) {
               (list || []).forEach(function (g) { if (g) addName(g.name); });
