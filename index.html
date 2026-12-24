@@ -377,8 +377,8 @@
       .article figure img { width: 100%; border-radius: var(--radius); display: block; }
       .article figcaption { margin-top: .5rem; font-size: .8rem; color: var(--dim); }
       .article .body .gallery { display: flex; flex-direction: column; gap: 1.1rem; margin: 2rem 0; } .article .body .gallery figure{width:100%} .article .body .gallery img{height:auto}
-      @media (min-width: 640px) { .article .body .gallery { grid-template-columns: repeat(3, 1fr); gap: 1rem; } .article .body .gallery.gallery-2 { grid-template-columns: repeat(2, 1fr); max-width: 36rem; margin-inline: auto; } .article .body .gallery.gallery-1 { grid-template-columns: 1fr; max-width: 32rem; margin-inline: auto; } .article .body .gallery.gallery-1 img { aspect-ratio: auto; height: auto; object-fit: contain; } }
-      .article .body .gallery figure { margin: 0; }
+      @media (min-width: 640px) { .article .body .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; } .article .body .gallery.gallery-2 { grid-template-columns: repeat(2, 1fr); max-width: 36rem; margin-inline: auto; } .article .body .gallery.gallery-1 { grid-template-columns: 1fr; max-width: 32rem; margin-inline: auto; } .article .body .gallery.gallery-1 img { aspect-ratio: auto; height: auto; object-fit: contain; } }
+      .article .body .gallery figure { margin: 0; min-width: 0; }
       .article .body .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: 0 4px 18px rgba(0,0,0,.1); display: block; }
       @media (min-width: 640px) { .article .body .gallery img { aspect-ratio: 3/4; } .article .body .gallery.gallery-1 img { aspect-ratio: auto; } }
       .article .body .gallery.gallery-1 img { aspect-ratio: auto; height: auto; object-fit: contain; }
@@ -431,6 +431,10 @@
       .author-box .ab-role { margin:.2rem 0 .55rem; color:#e8dcc0; font-size:.92rem; line-height:1.5; }
       .author-box button { font-family:inherit; cursor:pointer; border:1px solid var(--gold-bright,#d4af37); background:transparent; color:#f3d27a; border-radius:999px; padding:.35rem .9rem; font-weight:800; }
       .author-box button:hover, .author-box button:focus-visible { background:rgba(212,175,55,.16); outline:3px solid var(--gold-bright,#d4af37); outline-offset:2px; }
+      .topic-chips { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:1.6rem; }
+      .topic-chips .tc-label { font-weight:900; color:var(--dim); font-size:.9rem; }
+      .topic-chips button { font-family:inherit; cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:999px; padding:.38rem .95rem; font-weight:800; font-size:.9rem; }
+      .topic-chips button:hover, .topic-chips button:focus-visible { border-color:var(--gold-bright,#d4af37); outline:3px solid var(--gold-bright,#d4af37); outline-offset:2px; }
       .prev-next { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 2.2rem; }
       .prev-next button { text-align: right; font-family: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 1rem; padding: .9rem 1rem; display: grid; gap: .35rem; align-content: start; }
       .prev-next button:hover, .prev-next button:focus-visible { border-color: var(--gold-bright); outline: 3px solid var(--gold-bright); outline-offset: 2px; }
@@ -2246,6 +2250,22 @@
           '<div><p class="ab-name">' + au.name + '</p><p class="ab-role">' + role + '</p>' +
           '<button type="button" data-category="' + esc(a.category) + '">עוד כתבות ב' + esc(a.category) + '</button></div></aside>';
       }
+      /* Topic chips like the big outlets: category + the people named in
+         the article, each leading to more coverage on the site. */
+      function topicChipsHtml(a) {
+        var names = [];
+        [a.gallery, a.gallery2, a.photos].forEach(function (list) {
+          (list || []).forEach(function (g) {
+            var n = (g && g.name || "").trim();
+            if (n && n.length <= 40 && names.indexOf(n) === -1) names.push(n);
+          });
+        });
+        var chips = '<button type="button" data-category="' + esc(a.category) + '">' + esc(a.category) + '</button>' +
+          names.slice(0, 4).map(function (n) {
+            return '<button type="button" data-action="topic-search" data-q="' + esc(n) + '" aria-label="עוד כתבות על ' + esc(n) + '">' + esc(n) + '</button>';
+          }).join("");
+        return '<nav class="topic-chips" aria-label="נושאי הכתבה"><span class="tc-label">עוד בנושא:</span>' + chips + '</nav>';
+      }
       function prevNextHtml(a) {
         var idx = ARTICLES.findIndex(function (x) { return x.id === a.id; });
         if (idx < 0) return "";
@@ -2399,6 +2419,7 @@
           }).join("") + ((a.youtube && a.category !== "קולנוע ותיאטרון" && (a.body||[]).indexOf("@@youtube@@") < 0) ? youtubeHtml(a) : "") + "</div>" +
           igEmbedHtml(a) +
           authorBoxHtml(a) +
+          topicChipsHtml(a) +
           articlePollHtml(a) +
           articleActionsHtml(a) +
           '<section class="comments-section" id="comments" aria-label="תגובות לכתבה">' +
@@ -3156,6 +3177,11 @@
         else if (action === "scroll-comments") {
           var commentsEl = document.getElementById("comments");
           if (commentsEl) commentsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        else if (action === "topic-search") {
+          state.query = el.getAttribute("data-q") || ""; state.category = null; state.view = "home";
+          try { history.pushState({}, "", "?q=" + encodeURIComponent(state.query)); } catch (err) {}
+          render(); window.scrollTo(0, 0);
         }
         else if (action === "home") { state.query = ""; goHome(null); }
         else if (action === "clear-search") { state.query = ""; renderHome(); var si = document.getElementById("site-search"); if (si) si.focus(); }
