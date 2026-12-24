@@ -337,6 +337,8 @@
       .mini-card .pad { padding: 1rem; }
       .mini-card h3 { margin: .5rem 0 0; font-size: 1.1rem; font-weight: 800; line-height: 1.4; }
       .mini-card .lede { margin: .5rem 0 0; font-size: .9rem; line-height: 1.6; color: var(--dim); }
+      .card-meta { margin: .6rem 0 0; font-size: .8rem; font-weight: 700; color: var(--dim); display: flex; align-items: center; gap: .35rem; }
+      .card-meta svg { width: .95rem; height: .95rem; flex-shrink: 0; }
       .mini-card .byline-row { border-top: 1px solid var(--border); padding: .75rem 1rem; }
       .mini-card .byline img { display: none; }
       /* ---------- "להמשך קריאה" wide dark button (like the big portals) ---------- */
@@ -1684,6 +1686,9 @@
           "</ul>";
       }
 
+      function cardMetaHtml(article) {
+        return '<p class="card-meta"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>זמן קריאה: ' + readingMinutes(article) + ' דקות</p>';
+      }
       function readMoreHtml(article) {
         return '<div class="read-more-row"><button type="button" class="read-more-btn" data-article="' + article.id +
           '" aria-label="להמשך קריאה: ' + esc(article.title) + '">להמשך קריאה</button></div>';
@@ -1893,7 +1898,7 @@
             '<img class="hero" src="' + featured.image + '" alt="' + esc(featured.imageAlt) + '" style="object-position:' + esc(featured.imagePos || "center") + '" />' +
             '<div class="pad">' + tagHtml(featured.category) +
             "<h2>" + esc(featured.title) + "</h2>" +
-            '<p class="lede">' + esc(featured.lede) + "</p></div></button>" +
+            '<p class="lede">' + esc(featured.lede) + "</p>" + cardMetaHtml(featured) + "</div></button>" +
             '<div class="byline-row">' + bylineHtml(featured, true) + "</div>" + readMoreHtml(featured) + "</article>";
         }
 
@@ -1905,7 +1910,7 @@
             html += '<article class="card mini-card"' + catAttr(a.category) + '><button type="button" data-article="' + a.id + '" aria-label="לקריאת הכתבה: ' + esc(a.title) + '">' +
               '<img src="' + a.image + '" alt="' + esc(a.imageAlt) + '" style="object-position:' + esc(a.imagePos || "center") + '" />' +
               '<div class="pad">' + tagHtml(a.category) + "<h3>" + esc(a.title) + "</h3>" +
-              '<p class="lede">' + esc(a.lede) + "</p></div></button>" +
+              '<p class="lede">' + esc(a.lede) + "</p>" + cardMetaHtml(a) + "</div></button>" +
               '<div class="byline-row">' + bylineHtml(a, false) + "</div>" + readMoreHtml(a) + "</article>";
           });
           html += "</div>";
@@ -2216,7 +2221,7 @@
             return '<article class="card mini-card"' + catAttr(x.category) + '><button type="button" data-article="' + x.id + '" aria-label="לקריאת הכתבה: ' + esc(x.title) + '">' +
               '<img src="' + x.image + '" alt="' + esc(x.imageAlt) + '" style="object-position:' + esc(x.imagePos || "center") + '" />' +
               '<div class="pad">' + tagHtml(x.category) + "<h3>" + esc(x.title) + "</h3>" +
-              '<p class="lede">' + esc(x.lede) + "</p></div></button></article>";
+              '<p class="lede">' + esc(x.lede) + "</p>" + cardMetaHtml(x) + "</div></button></article>";
           }).join("") +
           "</div>" +
           '<div class="back-row"><button type="button" class="btn-red" data-action="home">חזרה לחדשות החמות</button></div>' +
