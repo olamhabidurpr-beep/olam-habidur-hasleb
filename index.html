@@ -417,6 +417,13 @@
       .article .follow-block p { font-weight: 800; margin: 0 0 .8rem; }
       .article .follow-row { justify-content: center; }
       .back-row { margin-top: 2.5rem; }
+      .prev-next { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 2.2rem; }
+      .prev-next button { text-align: right; font-family: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 1rem; padding: .9rem 1rem; display: grid; gap: .35rem; align-content: start; }
+      .prev-next button:hover, .prev-next button:focus-visible { border-color: var(--gold-bright); outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+      .prev-next .pn-label { font-size: .82rem; font-weight: 900; color: var(--dim); }
+      .prev-next .pn-title { font-weight: 900; line-height: 1.45; }
+      .prev-next .pn-empty { visibility: hidden; }
+      @media (max-width: 560px) { .prev-next { grid-template-columns: 1fr; } .prev-next .pn-empty { display: none; } }
 
       /* ---------- Comments bar + GraphComment (like the big portals) ---------- */
       .article-views-top { display: flex; align-items: center; margin: .6rem 0 .8rem; }
@@ -2156,6 +2163,19 @@
           'referrerpolicy="strict-origin-when-cross-origin" ' +
           'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>' + "</section>";
       }
+
+      function prevNextHtml(a) {
+        var idx = ARTICLES.findIndex(function (x) { return x.id === a.id; });
+        if (idx < 0) return "";
+        var newer = idx > 0 ? ARTICLES[idx - 1] : null;
+        var older = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
+        function cell(x, label) {
+          if (!x) return '<span class="pn-empty" aria-hidden="true"></span>';
+          return '<button type="button" data-article="' + x.id + '" aria-label="' + label + ': ' + esc(x.title) + '">' +
+            '<span class="pn-label">' + label + '</span><span class="pn-title">' + esc(x.title) + "</span></button>";
+        }
+        return '<nav class="prev-next" aria-label="ניווט בין כתבות">' + cell(newer, "הכתבה הבאה ←") + cell(older, "→ הכתבה הקודמת") + "</nav>";
+      }
       function articlePollHtml(a) {
         return '<section class="article-poll" aria-label="סקר הכתבה">' +
           "<h2>הכתבה עניינה אותך?</h2>" +
@@ -2310,6 +2330,7 @@
               '<p class="lede">' + esc(x.lede) + "</p>" + cardMetaHtml(x) + "</div></button></article>";
           }).join("") +
           "</div>" +
+          prevNextHtml(a) +
           '<div class="back-row"><button type="button" class="btn-red" data-action="home">חזרה לחדשות החמות</button></div>' +
           "</article>";
         app.innerHTML = html;
