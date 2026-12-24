@@ -816,6 +816,22 @@
       .logo-rule b { font-weight:400; text-shadow:0 0 8px rgba(232,200,122,.9); }
       .logo .logo-tagline { align-self:center; width:auto; max-width:100%; margin:0; font-size:clamp(.72rem,2.6vw,.95rem); font-weight:700; letter-spacing:.14em; text-align:center; text-align-last:center; color:#e8c87a; white-space:nowrap; }
       @media (max-width:480px){ .logo{width:min(19.5rem,76vw)} .logo-name{font-size:clamp(1.55rem,7.6vw,2rem)} .logo .logo-tagline{font-size:.72rem;letter-spacing:.08em} }
+
+      /* צבע תפריט יוקרתי 24.12.2026: נייבי עמוק עם זוהר זהב במקום שחור שטוח,
+         כמו התפריטים הכהים של אתרי הבידור הגדולים — קריא ומתאים ללוגו */
+      .menu { background:#0d1836; background-image:radial-gradient(ellipse 90% 42% at 50% -8%,rgba(212,164,55,.30),transparent 62%),linear-gradient(180deg,#16264c 0%,#101e3e 42%,#0a1329 100%); }
+      .menu .menu-search { background:rgba(255,255,255,.08); border-color:rgba(232,200,122,.5); box-shadow:0 10px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12); }
+      .menu .menu-search input::placeholder { color:rgba(255,255,255,.68); }
+      .menu .menu-search button { background:linear-gradient(135deg,#f2d98c,#d4a437); color:#14213d; }
+      .menu .menu-heading { color:#f2d98c; }
+      .menu .menu-section .menu-cat-grid li button { background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.045)); border-color:rgba(232,200,122,.30); box-shadow:inset 0 1px 0 rgba(255,255,255,.10); }
+      .menu .menu-cat-grid li:first-child button { background:linear-gradient(135deg,#f2d98c,#d4a437); border-color:#f2d98c; color:#14213d; }
+      .menu .menu-cat-grid li:first-child .menu-cat-ico { color:#14213d; }
+      .menu .menu-special .ms-bday { border-color:rgba(232,200,122,.75); background:rgba(212,164,55,.14); color:#ffe9b0; }
+      .menu .menu-special .ms-gossip { background:linear-gradient(135deg,#f2d98c,#d4a437); color:#14213d; }
+      .menu .menu-secondary,.menu .menu-follow,.menu .menu-team,.menu .menu-copy { border-top-color:rgba(232,200,122,.22); }
+      .menu .menu-secondary button { border-bottom-color:rgba(255,255,255,.10); }
+      .masthead .logo .logo-tagline { color:#000000; }
     </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
