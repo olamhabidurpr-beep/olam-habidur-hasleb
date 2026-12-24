@@ -238,6 +238,15 @@
       .ticker button{flex:0 0 auto;background:transparent;border:0;color:#F5D67B;font:inherit;font-size:.9rem;cursor:pointer;padding:.25rem .2rem;white-space:nowrap}
       .ticker button:hover{text-decoration:underline}
       .ticker-sep{color:#8A94A6;flex:0 0 auto}
+      /* מבזקים רגילים בלי עיגולים + סלוגן שחור (בקשת רוני 24.12) */
+      .ticker{border-radius:.35rem;background:#FFFFFF;border:1px solid var(--border)}
+      .ticker-label{border-radius:.25rem}
+      .ticker button{color:#111827}
+      .ticker-sep{color:#9CA3AF}
+      header.site .ticker{margin:0;padding:0;border:0;border-bottom:1px solid var(--border);border-radius:0;background:var(--soft)}
+      header.site .ticker .badge{border-radius:.25rem}
+      header.site .ticker button{flex:1;color:var(--text)}
+      header.site .logo-tagline{color:#000000;text-shadow:none}
       .rank-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
       .rank-item { display: flex; align-items: center; gap: .75rem; width: 100%; text-align: right; padding: .45rem; border-radius: .85rem; }
       .rank-item:hover, .rank-item:focus-visible { background: rgba(35,43,62,.06); }
