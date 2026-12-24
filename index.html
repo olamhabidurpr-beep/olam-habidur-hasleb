@@ -17,7 +17,7 @@
       (function () {
         try {
           var m = location.search.match(/[?&]article=(\d+)/) || location.hash.match(/article-(\d+)/);
-          var url = "https://olam-habidur-hasleb.vercel.app/" + (m ? "?article=" + m[1] : "");
+          var url = "https://olam-habidur-hasleb.vercel.app/" + (m ? "articles/" + m[1] + ".html" : "");
           var c = document.querySelector('link[rel="canonical"]');
           if (c) c.setAttribute("href", url);
           window.__canonicalUrl = url;
@@ -2913,7 +2913,7 @@
         state.view = "article"; state.articleId = id;
         var art = ARTICLES.filter(function (x) { return x.id === id; })[0];
         try { history.pushState({ article: id }, "", "?article=" + id); if (art) document.title = art.title + " | עולם הבידור של הסלב"; } catch (e) {}
-        setCanonical("https://olam-habidur-hasleb.vercel.app/?article=" + id);
+        setCanonical("https://olam-habidur-hasleb.vercel.app/articles/" + id + ".html");
         try { var _lr = JSON.parse(localStorage.getItem("last-read") || "null"); localStorage.setItem("last-read", JSON.stringify({ id: id, pct: (_lr && _lr.id === id) ? (_lr.pct || 0) : 0, ts: Date.now() })); } catch (e) {}
         if (art) updateSeo(art);
         render();
