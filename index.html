@@ -1798,7 +1798,7 @@
         var title = state.category || (state.query.trim() ? "תוצאות חיפוש" : "החדשות החמות");
         var html = '<div class="section-head"' + catAttr(state.category) + '>' + (state.category ? catEmblem(state.category, "sm") : "") + '<h1>' + esc(title) + '</h1><span class="rule"></span>' +
           '<label class="sr-only" for="site-search">חיפוש כתבות</label>' +
-          '<input class="search-input" id="site-search" type="search" placeholder="חיפוש שם סלב או כתבה…" value="' + esc(state.query) + '" /></div>';
+          '<input class="search-input" id="site-search" type="search" placeholder="חיפוש סלב או כתבה..." value="' + esc(state.query) + '" /></div>';
 
         if (browsing) html += tickerHtml();
         if (state.query.trim()) {
