@@ -832,11 +832,33 @@
       .menu .menu-secondary,.menu .menu-follow,.menu .menu-team,.menu .menu-copy { border-top-color:rgba(232,200,122,.22); }
       .menu .menu-secondary button { border-bottom-color:rgba(255,255,255,.10); }
       .masthead .logo .logo-tagline { color:#000000; }
+
+      /* מזג אוויר 24.12.2026: פס שירות עליון כמו באתרי החדשות והבידור הגדולים —
+         תאריך בצד אחד, מזג אוויר חי בצד השני, מעל הלוגו ולא בתחתית בלבד */
+      .utility-bar { background:linear-gradient(90deg,#0a1329,#16264c 55%,#0a1329); color:#fff; border-bottom:1px solid rgba(212,164,55,.65); font-size:.8rem; }
+      .utility-in { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding-top:.34rem; padding-bottom:.34rem; }
+      .utility-date { color:rgba(255,255,255,.85); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .utility-weather { flex-shrink:0; }
+      .utility-weather a { display:inline-flex; align-items:center; gap:.38rem; color:#fff; text-decoration:none; font-weight:700; white-space:nowrap; }
+      .utility-weather a:hover .uw-more { text-decoration:underline; text-underline-offset:.15rem; }
+      .utility-weather .uw-icon { color:#e8c87a; line-height:0; }
+      .utility-weather .uw-icon svg { width:1.05rem; height:1.05rem; }
+      .utility-weather .uw-temp { color:#e8c87a; font-weight:900; font-variant-numeric:tabular-nums; }
+      .utility-weather .uw-desc { color:rgba(255,255,255,.82); font-weight:600; }
+      .utility-weather .uw-more { color:#e8c87a; font-weight:800; }
+      .masthead .date { display:none; }
+      @media (max-width:560px){ .utility-bar{font-size:.76rem} .utility-weather .uw-desc,.utility-weather .uw-more{display:none} }
     </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
   <body>
     <header class="site">
+      <div class="utility-bar">
+        <div class="wrap utility-in">
+          <span class="utility-date" id="utility-date"></span>
+          <span class="utility-weather" data-weather-compact aria-label="מזג אוויר היום בתל אביב"><a href="https://ims.gov.il/" target="_blank" rel="noopener" aria-label="מזג אוויר היום בתל אביב — לתחזית מלאה בשירות המטאורולוגי"><span>מזג אוויר · תל אביב</span><span class="uw-desc">טוען…</span></a></span>
+        </div>
+      </div>
       <div class="masthead">
         <div class="wrap masthead-in">
           <p class="date" id="today-label"></p>
@@ -1785,6 +1807,28 @@
         return '<div class="footer-weather" data-weather-box aria-label="מזג אוויר היום בתל אביב">' +
           weatherBoxInnerHtml() + "</div>";
       }
+
+      function weatherCompactHtml() {
+        var mid;
+        if (weatherState.status === "ok") {
+          mid = '<span class="uw-temp" dir="ltr">' + weatherState.temp + "°</span>" +
+            '<span class="uw-desc">' + esc(WEATHER_DESC[weatherState.code] || "") + "</span>";
+        } else if (weatherState.status === "error") {
+          mid = '<span class="uw-desc">לא זמין כרגע</span>';
+        } else {
+          mid = '<span class="uw-desc">טוען…</span>';
+        }
+        return '<a href="https://ims.gov.il/" target="_blank" rel="noopener" ' +
+          'aria-label="מזג אוויר היום בתל אביב — לתחזית מלאה בשירות המטאורולוגי">' +
+          '<span class="uw-icon">' + weatherIcon(weatherState.code, weatherState.isDay) + "</span>" +
+          "<span>תל אביב</span>" + mid + '<span class="uw-more">תחזית מלאה</span></a>';
+      }
+      function updateWeatherBoxes() {
+        var box = document.querySelector("[data-weather-box]");
+        if (box) box.innerHTML = weatherBoxInnerHtml();
+        var compact = document.querySelector("[data-weather-compact]");
+        if (compact) compact.innerHTML = weatherCompactHtml();
+      }
       function loadWeather() {
         if (!window.fetch) { weatherState.status = "error"; }
         else {
@@ -1804,13 +1848,11 @@
             })
             .catch(function () { weatherState.status = "error"; })
             .then(function () {
-              var box = document.querySelector("[data-weather-box]");
-              if (box) box.innerHTML = weatherBoxInnerHtml();
+              updateWeatherBoxes();
             });
           return;
         }
-        var box = document.querySelector("[data-weather-box]");
-        if (box) box.innerHTML = weatherBoxInnerHtml();
+        updateWeatherBoxes();
       }
 
       function renderHome() {
@@ -2745,9 +2787,12 @@
       /* ---------- Wiring ---------- */
       document.getElementById("logo-home").innerHTML = logoHtml(false);
       document.getElementById("logo-home").addEventListener("click", function () { state.query = ""; goHome(null); });
-      document.getElementById("today-label").textContent = new Intl.DateTimeFormat("he-IL", {
+      var todayText = new Intl.DateTimeFormat("he-IL", {
         timeZone: "Asia/Jerusalem", weekday: "long", day: "numeric", month: "long", year: "numeric"
       }).format(new Date());
+      document.getElementById("today-label").textContent = todayText;
+      var utilityDate = document.getElementById("utility-date");
+      if (utilityDate) utilityDate.textContent = todayText;
       var tickerBtn = document.getElementById("ticker-btn");
       var tickerIndex = 0;
       var tickerPaused = false;
