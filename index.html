@@ -442,6 +442,13 @@
       .share-btn:hover { border-color: #232B3E; }
       .share-btn.wa svg { color: #1FA855; }
       .share-btn.fb svg { color: #1877F2; }
+      .share-btn.save svg { color: #8a6d1f; }
+      .share-btn.save[aria-pressed="true"] { background: #232B3E; color: #fff; border-color: #D8B45A; }
+      .share-btn.save[aria-pressed="true"] svg { color: #D8B45A; }
+      .saved-strip { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid #D8B45A; border-radius: 1rem; background: linear-gradient(135deg,#16264c,#0a1329); color: #fff; }
+      .saved-strip h2 { margin: 0 0 .6rem; font-size: 1.05rem; color: #D8B45A; }
+      .saved-strip ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+      .saved-strip button { width: 100%; text-align: right; background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(216,180,90,.45); border-radius: .7rem; padding: .55rem .8rem; font: inherit; font-weight: 700; cursor: pointer; }
       .read-time { white-space: nowrap; }
       .article-actions { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; margin-top: 1rem; margin-bottom: 1.2rem; }
       .comments-btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.9rem; padding: .55rem 1.35rem; border-radius: .45rem; background: #232B3E; color: #FFFFFF; font-weight: 900; font-size: 1.05rem; box-shadow: none; }
@@ -2014,6 +2021,7 @@
             '<div class="byline-row">' + bylineHtml(featured, true) + "</div>" + readMoreHtml(featured) + "</article>";
         }
 
+        if (browsing) html += savedStripHtml();
         if (browsing) html += hotSectionsHtml(featured ? featured.id : null);
 
         if (rest.length > 0) {
@@ -2127,6 +2135,16 @@
         var words = (a.body || []).join(" ").replace(/@@\w+@@/g, " ").replace(/^## /gm, "").split(/\s+/).filter(Boolean).length;
         return Math.max(1, Math.round(words / 180));
       }
+      function savedIds() { try { return JSON.parse(localStorage.getItem("saved-articles") || "[]"); } catch (e) { return []; } }
+      function bookmarkSvg() { return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21Z"/></svg>'; }
+      function savedStripHtml() {
+        var ids = savedIds(); if (!ids.length) return "";
+        var items = ids.map(function (id) { return ARTICLES.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+        if (!items.length) return "";
+        return '<section class="saved-strip" aria-label="הכתבות השמורות שלי"><h2>הכתבות השמורות שלי</h2><ul>' +
+          items.map(function (a) { return '<li><button type="button" data-article="' + a.id + '">' + esc(a.title) + "</button></li>"; }).join("") +
+          "</ul></section>";
+      }
       function shareRowHtml(a) {
         var url = articleUrl(a.id);
         var wa = "https://wa.me/?text=" + encodeURIComponent(a.title + " — עולם הבידור של הסלב\n" + url);
@@ -2134,6 +2152,7 @@
         return '<div class="share-row" aria-label="שיתוף הכתבה"><span class="share-label">שתפו:</span>' +
           '<a class="share-btn wa" href="' + wa + '" target="_blank" rel="noopener" aria-label="שיתוף הכתבה בוואטסאפ">' + whatsappSvg() + "וואטסאפ</a>" +
           '<a class="share-btn fb" href="' + fb + '" target="_blank" rel="noopener" aria-label="שיתוף הכתבה בפייסבוק">' + fbSvg() + "פייסבוק</a>" +
+          '<button type="button" class="share-btn save" data-action="toggle-save" data-id="' + a.id + '" aria-pressed="' + (savedIds().indexOf(a.id) !== -1) + '" aria-label="שמירת הכתבה לקריאה מאוחרת">' + bookmarkSvg() + '<span data-save-label>' + (savedIds().indexOf(a.id) !== -1 ? "נשמרה" : "שמירת כתבה") + "</span></button>" +
           '<button type="button" class="share-btn" data-action="copy-link" data-url="' + esc(url) + '" aria-label="העתקת קישור לכתבה">' + linkSvg() + '<span data-copy-label>העתקת קישור</span></button>' +
           "</div>";
       }
@@ -3089,6 +3108,14 @@
           var done = function () { if (label) { label.textContent = "הקישור הועתק"; setTimeout(function () { label.textContent = "העתקת קישור"; }, 2200); } };
           if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(link).then(done, done); }
           else { var ta = document.createElement("textarea"); ta.value = link; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (err) {} ta.remove(); done(); }
+        }
+        else if (action === "toggle-save") {
+          var sid = Number(el.getAttribute("data-id"));
+          var ids = savedIds(); var at = ids.indexOf(sid);
+          if (at === -1) ids.unshift(sid); else ids.splice(at, 1);
+          try { localStorage.setItem("saved-articles", JSON.stringify(ids)); } catch (err) {}
+          el.setAttribute("aria-pressed", at === -1 ? "true" : "false");
+          var sl = el.querySelector("[data-save-label]"); if (sl) sl.textContent = at === -1 ? "נשמרה" : "שמירת כתבה";
         }
         else if (action === "scroll-comments") {
           var commentsEl = document.getElementById("comments");
