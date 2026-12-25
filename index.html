@@ -352,7 +352,7 @@
       .card-meta { margin: .6rem 0 0; font-size: .8rem; font-weight: 700; color: var(--dim); display: flex; align-items: center; gap: .35rem; } .card-meta{flex-wrap:wrap} .card-author{color:var(--text);font-weight:800} .card-meta img.card-author-img{width:1.45rem !important;height:1.45rem !important;min-width:1.45rem;max-width:1.45rem;aspect-ratio:1;border-radius:50%;object-fit:cover;flex:0 0 1.45rem;display:block}
       .card-meta svg { width: .95rem; height: .95rem; flex-shrink: 0; }
       .fresh-badge { background: #232B3E; color: #F2C14E; border-radius: 999px; padding: .12rem .55rem; font-size: .75rem; font-weight: 900; white-space: nowrap; }
-      .fresh-badge.old { background: transparent; color: var(--dim); border: 1px solid var(--border); }
+      .fresh-badge.old { background: #3A4358; color: #F2C14E; border: 1px solid #C9A44C; }
       .mini-card .byline-row { border-top: 1px solid var(--border); padding: .75rem 1rem; }
       .mini-card .byline img { display: none; }
       /* ---------- "להמשך קריאה" wide dark button (like the big portals) ---------- */
@@ -415,7 +415,7 @@
       .author-dot { color: var(--dim); }
       .author-cat { display: inline-flex; align-items: center; gap: .36rem; font-weight: 800; color: var(--cat, var(--text)); }
       .author-cat svg { width: 1.05rem; height: 1.05rem; flex-shrink: 0; }
-      .author-published { margin: .3rem 0 0; font-size: .92rem; color: var(--dim); white-space: nowrap; }
+      .author-published { display: inline-block; margin: .45rem 0 0; font-size: .95rem; font-weight: 900; color: #F2C14E; background: #232B3E; border: 1px solid #C9A44C; border-radius: 999px; padding: .18rem .8rem; white-space: nowrap; } .author-published .read-time { color: #FFFFFF; font-weight: 700; }
       .follow-wide { margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.4rem; padding: .55rem 1rem; border: 1px solid var(--border); border-radius: .45rem; background: var(--surface); color: var(--text); text-decoration: none; }
       .follow-wide:hover { border-color: var(--dim); }
       .follow-wide .follow-label { font-weight: 800; font-size: 1.05rem; }
@@ -1875,13 +1875,14 @@
       }
 
       function freshnessBadge(article) {
-        var m = /([0-9]{1,2})\.([0-9]{1,2})\.([0-9]{2})/.exec((article && article.publishedLabel) || "");
+        var m = /([0-9]{1,2})\.([0-9]{1,2})\.([0-9]{2})(?:,\s*([0-9]{1,2}):([0-9]{2}))?/.exec((article && article.publishedLabel) || "");
         if (!m) return "";
         var pub = Date.UTC(2000 + Number(m[3]), Number(m[2]) - 1, Number(m[1]));
         var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-");
         var today = Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
         var diff = Math.round((today - pub) / 86400000);
         var label = diff <= 0 ? "היום" : diff === 1 ? "אתמול" : ("0" + m[1]).slice(-2) + "." + ("0" + m[2]).slice(-2) + "." + m[3];
+        if (m[4]) label += " · " + ("0" + m[4]).slice(-2) + ":" + m[5];
         return '<span class="fresh-badge' + (diff > 1 ? " old" : "") + '">' + label + "</span>";
       }
       function cardMetaHtml(article) {
@@ -3754,5 +3755,6 @@ html.site-dark .article h1,html.site-dark .article .body h2,html.site-dark .sect
 })();
 </script>
 
-</body>
+    <script defer src="poll.js"></script>
+  </body>
 </html>
