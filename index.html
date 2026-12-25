@@ -169,7 +169,7 @@
          ראש, פוטר, תפריט, מובייל ודסקטופ.
          margin-bottom משלים את גובה התיבה לגובה התמונה, אחרת הקשת התחתונה גולשת מתחת
          לתיבה ומגיעה עד קצה ההדר. */
-      .logo-tagline { position: relative; z-index: 1; align-self: flex-start; width: 32.4%; margin-inline-start: 4%; margin-top: -7.35%; margin-bottom: 5.85%; color: #E8C87A; font-size: .5rem; font-size: 1.8cqw; font-weight: 700; letter-spacing: .01em; word-spacing: .18em; line-height: 1.25; text-align: justify; text-align-last: justify; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 6px rgba(0,0,0,.65); }
+      .logo-tagline { position: relative; z-index: 1; align-self: flex-start; width: 32.4%; margin-inline-start: 4%; margin-top: .35rem; margin-bottom: 0; color: #E8C87A; font-size: .5rem; font-size: 1.8cqw; font-weight: 700; letter-spacing: .01em; word-spacing: .18em; line-height: 1.25; text-align: justify; text-align-last: justify; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 6px rgba(0,0,0,.65); }
       /* בהדר העליון בלבד: הסלוגן מוגדל בכ־18% (1.8 ← 2.12cqw) כדי שיהיה קריא יותר
          במובייל, בלי מתיחה של האותיות — רוחב השורה גדל באותו יחס (32.4% ← 38.4%),
          כך שהרווחים בין המילים נשארים פרופורציוניים. הקצה הימני לא זז
@@ -184,7 +184,7 @@
          (2.12 ← 2.3cqw) בשורה אחת, עם אוויר מהשם מעליו ומהקשת התחתונה מתחתיו —
          לא נוגע באף אחת מהן. margin-bottom מפצה על הגופן הגדול, גובה התיבה נשמר */
       /* הסלוגן חלק מיחידת הלוגו: צמוד מתחת לשם, לא שורה נפרדת */
-      .masthead .logo-tagline { width: 46%; margin-inline-start: 3.6%; margin-top: -7.55%; margin-bottom: 5%; font-size: .7rem; font-size: 2.5cqw; }
+      .masthead .logo-tagline { width: 46%; margin-inline-start: 3.6%; margin-top: .35rem; margin-bottom: 0; font-size: .7rem; font-size: 2.5cqw; }
       /* לוגו חדש שאישר רוני (רקע שקוף, נחתך מהרקע הכהה): שם לבן בולד בשורה אחת, קשתות זהב מעל ומתחת עם נגיעת מג׳נטה עדינה — אותו קובץ בראש, בפוטר ובתפריט */
       .logo-img { display: block; width: 100%; height: auto; }
       /* ההמבורגר בצד ימין (עמודה ראשונה ב-RTL), שם האתר נשאר ממורכז */
@@ -801,7 +801,7 @@
          ממורכז בתוכה, כך שמרכז הסלוגן מול מרכז "עולם הבידור" בכל גודל
          מסך. השוליים האנכיים נותנים מרווח מתחת לשם, והשורה לא חוצה את
          הקשת שמתחתיה ולא נוגעת בקצוות */
-      footer.site .footer-logo .logo-tagline { align-self: flex-start; width: 45.86%; max-width: 92%; margin-inline-start: 8.71%; margin-top: -7.45%; margin-bottom: 5.15%; font-size: .62rem; font-size: 2.32cqw; letter-spacing: normal; word-spacing: normal; text-align: center; text-align-last: center; white-space: nowrap; }
+      footer.site .footer-logo .logo-tagline { align-self: center; width: 100%; max-width: 100%; margin-inline: 0; margin-top: .35rem; margin-bottom: 0; font-size: .62rem; font-size: 2.32cqw; letter-spacing: normal; word-spacing: normal; text-align: center; text-align-last: center; white-space: nowrap; }
       /* מדורים למטה בפוטר: אותו גריד שווה כמו בתפריט — 3 עמודות שוות, כל תא באותו
          רוחב וגובה, אייקון מעל שם ממורכזים, שורות מיושרות בלי קפיצות ובלי שורה אחרונה בודדה */
       footer.site .slogan { margin: 0; width: min(100%, 38rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: .55rem; color: rgba(255,255,255,.82); font-size: .92rem; }
@@ -872,7 +872,7 @@
       .logo-rule { display:flex; align-items:center; gap:.55rem; width:min(22rem,86%); margin:.42rem auto .3rem; color:#e8c87a; font-size:.72rem; }
       .logo-rule i { flex:1; height:1px; background:linear-gradient(90deg,transparent,#d4a437,transparent); }
       .logo-rule b { font-weight:400; text-shadow:0 0 8px rgba(232,200,122,.9); }
-      .logo .logo-tagline { align-self:center; width:auto; max-width:100%; margin:0; font-size:clamp(.72rem,2.6vw,.95rem); font-weight:700; letter-spacing:.14em; text-align:center; text-align-last:center; color:#e8c87a; white-space:nowrap; }
+      .logo .logo-tagline { align-self:center; width:auto; max-width:100%; margin:.15rem 0 0; font-size:clamp(.72rem,2.6vw,.95rem); font-weight:700; letter-spacing:.14em; text-align:center; text-align-last:center; color:#e8c87a; white-space:nowrap; }
       @media (max-width:480px){ .logo{width:min(19.5rem,76vw)} .logo-name{font-size:clamp(1.55rem,7.6vw,2rem)} .logo .logo-tagline{font-size:.72rem;letter-spacing:.08em} }
 
       /* צבע תפריט יוקרתי 24.12.2026: נייבי עמוק עם זוהר זהב במקום שחור שטוח,
