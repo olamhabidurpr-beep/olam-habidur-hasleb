@@ -3653,6 +3653,20 @@ html.site-dark .article h1,html.site-dark .article .body h2,html.site-dark .sect
 .img-lightbox-count{color:#0b1e3a;background:#D8B45A;border-radius:999px;padding:.22rem .85rem;margin:0;font-weight:900;font-size:.92rem}
 .quote-share{position:fixed;bottom:calc(6.2rem + env(safe-area-inset-bottom));inset-inline-start:50%;transform:translateX(50%);z-index:150;background:#0b1e3a;color:#fff;border:1.5px solid #D8B45A;border-radius:999px;padding:.55rem 1.2rem;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 @media print{.img-lightbox,.quote-share{display:none!important}}
+
+/* Menu tidy per Canva 01 p23: airy two-column rows, less crowded */
+.menu .in{padding-inline:1.1rem}
+.menu-heading{margin:2rem 0 1rem;font-size:1rem}
+.menu-section ul.menu-cat-grid{gap:.7rem}
+.menu-section .menu-cat-grid li button{min-height:4.4rem;padding:.65rem .3rem;font-size:.9rem;gap:.4rem}
+.menu-section .menu-cat-grid li:first-child button{min-height:2.9rem}
+.menu .menu-special{margin-top:1rem;gap:.8rem}
+.menu-special button{min-height:3.3rem}
+.menu-secondary{margin-top:2rem;padding-top:.2rem;column-gap:2.2rem}
+.menu-secondary button,.menu-secondary a{padding-block:1.05rem;font-size:1.05rem;line-height:1.35}
+.menu-links{gap:.35rem 2.2rem;padding-block:2rem}
+.menu-links button{padding-block:.65rem}
+@media (max-width:480px){.menu-secondary{column-gap:1.4rem}.menu-secondary button,.menu-secondary a{font-size:1rem;padding-block:1rem}}
 </style>
 <script>
 (function(){
