@@ -237,6 +237,19 @@
       .search-input { width: 11.5rem; max-width: 100%; }
       .search-count { margin: -.25rem 0 .5rem; color: var(--dim); font-size: .95rem; }
       .search-count button { color: #232B3E; font-weight: 800; text-decoration: underline; padding: .25rem .4rem; }
+      .search-tools { margin:.4rem 0 .9rem; display:grid; gap:.65rem; }
+      .search-chips { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; }
+      .search-chips .sc-label { font-weight:900; color:var(--dim); font-size:.9rem; }
+      .search-chips button { font-family:inherit; cursor:pointer; min-height:2.6rem; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:999px; padding:.45rem .95rem; font-weight:800; font-size:.95rem; }
+      .search-chips button[aria-pressed="true"] { background:#8f1220; border-color:#d4af37; color:#fff; }
+      .search-chips button:focus-visible, .search-suggest button:focus-visible { outline:3px solid var(--gold-bright,#d4af37); outline-offset:2px; }
+      .search-suggest { border:1px solid var(--border); border-radius:1rem; background:var(--surface); overflow:hidden; }
+      .search-suggest .ss-label { padding:.6rem .9rem .2rem; font-weight:900; color:var(--dim); font-size:.88rem; }
+      .search-suggest button { display:flex; width:100%; align-items:center; gap:.75rem; text-align:right; font-family:inherit; cursor:pointer; border:0; border-top:1px solid var(--border); background:transparent; color:var(--text); padding:.55rem .9rem; min-height:3.4rem; }
+      .search-suggest button img { width:3.2rem; height:2.6rem; object-fit:cover; border-radius:.55rem; flex-shrink:0; }
+      .search-suggest .ss-title { font-weight:800; line-height:1.35; }
+      .search-suggest .ss-meta { display:block; color:var(--dim); font-size:.85rem; font-weight:700; }
+      @media (max-width:640px){ .search-input{width:100%;min-height:2.9rem;font-size:1rem} .search-chips button{flex:1 1 auto} }
       .hot-duo { display: grid; gap: 1rem; margin-top: .5rem; }
       @media (min-width: 900px) { .hot-duo { grid-template-columns: 1fr 1fr; } }
       .rank-box { border: 1px solid #DCCB9E; border-radius: 1.125rem; background: var(--surface); box-shadow: 0 2px 12px rgba(0,0,0,.07); padding: .35rem 1rem 1rem; }
@@ -1757,7 +1770,7 @@
         ]}
       };
 
-      var state = { view: "home", category: null, query: "", articleId: null, page: null, largeText: false };
+      var state = { view: "home", category: null, query: "", searchCat: null, articleId: null, page: null, largeText: false };
       try { var __q = new URLSearchParams(location.search).get("q"); if (__q) state.query = __q; } catch (e) {}
       var app = document.getElementById("app");
       var menuEl = document.getElementById("menu");
@@ -1892,14 +1905,84 @@
         return '<div class="read-more-row"><button type="button" class="read-more-btn" data-article="' + article.id +
           '" aria-label="להמשך קריאה: ' + esc(article.title) + '">להמשך קריאה</button></div>';
       }
-      function filteredArticles() {
-        var words = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        return ARTICLES.filter(function (a) {
-          if (state.category && state.category !== "חדשות" && a.category !== state.category) return false;
-          if (!words.length) return true;
-          var hay = (a.title + " " + a.lede + " " + a.category + " " + authorFor(a.category).name + " " + (a.body || "")).toLowerCase();
-          return words.every(function (w) { return hay.indexOf(w) > -1; });
+      /* מנוע חיפוש בידור: שם סלב/כתבה/מדור/מילות מפתח, מילים נרדפות
+         (אופנה=סטייל, סרטים=קולנוע, הופעות=מוזיקה), דירוג רלוונטיות. */
+      var SEARCH_SYNONYMS = {
+        "אופנה":"סטייל ויופי","סטייל":"סטייל ויופי","יופי":"סטייל ויופי","לוקים":"סטייל ויופי","לוק":"סטייל ויופי",
+        "סרטים":"קולנוע ותיאטרון","סרט":"קולנוע ותיאטרון","קולנוע":"קולנוע ותיאטרון","תיאטרון":"קולנוע ותיאטרון","פרמיירה":"קולנוע ותיאטרון",
+        "הופעות":"מוזיקה","הופעה":"מוזיקה","שירים":"מוזיקה","שיר":"מוזיקה","זמר":"מוזיקה","זמרת":"מוזיקה",
+        "ריאליטי":"טלוויזיה וריאליטי","טלוויזיה":"טלוויזיה וריאליטי","סדרה":"טלוויזיה וריאליטי","סדרות":"טלוויזיה וריאליטי",
+        "טרנדים":"דיגיטל וטרנדים","טרנד":"דיגיטל וטרנדים","טיקטוק":"דיגיטל וטרנדים","אינסטגרם":"דיגיטל וטרנדים","רשת":"דיגיטל וטרנדים",
+        "אוכל":"אוכל","מסעדות":"אוכל","מסעדה":"אוכל","שף":"אוכל",
+        "סלבס":"בידור וסלבס","סלב":"בידור וסלבס","רכילות":"בידור וסלבס","זוגיות":"בידור וסלבס","חתונה":"בידור וסלבס"
+      };
+      function normSearch(t) {
+        return String(t || "").toLowerCase().replace(/[\u05B0-\u05BD\u05BF-\u05C7]/g, "")
+          .replace(/[\u05F3\u05F4'"`״׳]/g, "").replace(/[^\w\u0590-\u05FF]+/g, " ").trim();
+      }
+      var _searchCache = {};
+      function searchFields(a) {
+        if (_searchCache[a.id]) return _searchCache[a.id];
+        var names = [a.imageCaption || ""];
+        [a.gallery, a.gallery2, a.photos].forEach(function (list) {
+          (list || []).forEach(function (g) { if (g) { names.push(g.name || ""); names.push(g.caption || ""); } });
         });
+        var body = Array.isArray(a.body) ? a.body.join(" ") : (a.body || "");
+        var f = { title: normSearch(a.title), names: normSearch(names.join(" ")),
+          cat: normSearch(a.category + " " + authorFor(a.category).name),
+          lede: normSearch(a.lede), body: normSearch(body) };
+        _searchCache[a.id] = f; return f;
+      }
+      function searchScore(a, words) {
+        var f = searchFields(a), score = 0;
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i], syn = SEARCH_SYNONYMS[w], hit = 0;
+          if (f.title.indexOf(w) > -1) hit = Math.max(hit, 6);
+          if (f.names.indexOf(w) > -1) hit = Math.max(hit, 5);
+          if (f.cat.indexOf(w) > -1) hit = Math.max(hit, 4);
+          if (syn && a.category === syn) hit = Math.max(hit, 4);
+          if (f.lede.indexOf(w) > -1) hit = Math.max(hit, 3);
+          if (f.body.indexOf(w) > -1) hit = Math.max(hit, 1);
+          if (!hit) return 0;
+          score += hit;
+        }
+        return score;
+      }
+      function searchWords() { return normSearch(state.query).split(/\s+/).filter(Boolean); }
+      function filteredArticles(ignoreSearchCat) {
+        var words = searchWords();
+        var cat = ignoreSearchCat ? state.category : (state.searchCat || state.category);
+        var list = ARTICLES.filter(function (a) {
+          if (cat && cat !== "חדשות" && a.category !== cat) return false;
+          return !words.length || searchScore(a, words) > 0;
+        });
+        if (words.length) list = list.slice().sort(function (x, y) {
+          return searchScore(y, words) - searchScore(x, words) ||
+            articleDateValue(y) - articleDateValue(x) || y.id - x.id;
+        });
+        return list;
+      }
+      function searchToolsHtml(list) {
+        if (!state.query.trim()) return "";
+        var all = filteredArticles(true), counts = {};
+        all.forEach(function (a) { counts[a.category] = (counts[a.category] || 0) + 1; });
+        var chips = '<div class="search-chips" role="group" aria-label="סינון תוצאות לפי מדור"><span class="sc-label">מדור:</span>' +
+          '<button type="button" data-action="search-cat" data-cat="" aria-pressed="' + (!state.searchCat) + '">הכל (' + all.length + ')</button>' +
+          CATEGORIES.filter(function (c) { return c !== "חדשות" && counts[c]; }).map(function (c) {
+            return '<button type="button" data-action="search-cat" data-cat="' + esc(c) + '" aria-pressed="' + (state.searchCat === c) + '">' + esc(c) + ' (' + counts[c] + ')</button>';
+          }).join("") + "</div>";
+        var suggest = "";
+        if (state.query.trim().length >= 2 && list.length) {
+          suggest = '<nav class="search-suggest" aria-label="הצעות מהירות"><p class="ss-label">הצעות מהירות</p>' +
+            list.slice(0, 5).map(function (a) {
+              return '<button type="button" data-article="' + a.id + '" aria-label="לקריאת הכתבה: ' + esc(a.title) + '">' +
+                '<img src="' + a.image + '" alt="" loading="lazy" decoding="async" style="object-position:' + esc(a.imagePos || "center") + '" />' +
+                '<span><span class="ss-title">' + esc(a.title) + '</span>' +
+                '<span class="ss-meta">' + esc(a.category) + " · " + esc(a.publishedLabel || "") + "</span></span></button>";
+            }).join("") + "</nav>";
+        }
+        var empty = list.length ? "" : '<p class="search-count" role="status">לא נמצאו כתבות — נסו שם סלב אחר, או אחד המדורים: מוזיקה, סטייל ויופי, קולנוע ותיאטרון.</p>' + hotSearchesHtml();
+        return '<div class="search-tools">' + chips + suggest + empty + "</div>";
       }
       /* הכי חם עכשיו — לפי תאריך פרסום/עדכון אחרון בכתבה */
       function articleDateValue(a) {
@@ -2204,13 +2287,14 @@
         var title = state.category || (state.query.trim() ? "תוצאות חיפוש" : "החדשות החמות");
         var html = '<div class="section-head"' + catAttr(state.category) + '>' + (state.category ? catEmblem(state.category, "sm") : "") + '<h1>' + esc(title) + '</h1><span class="rule"></span>' +
           '<label class="sr-only" for="site-search">חיפוש כתבות</label>' +
-          '<input class="search-input" id="site-search" type="search" placeholder="חיפוש סלב או כתבה..." value="' + esc(state.query) + '" /></div>';
+          '<input class="search-input" id="site-search" type="search" autocomplete="off" aria-label="חיפוש סלב, כתבה או מדור" placeholder="חיפוש סלב, כתבה או מדור..." value="' + esc(state.query) + '" /></div>';
 
         if (browsing) html += tickerHtml();
         if (browsing) html += hotSearchesHtml();
         if (state.query.trim()) {
           html += '<p class="search-count" role="status">נמצאו ' + list.length + ' כתבות עבור "' + esc(state.query.trim()) + '"' +
             '<button type="button" data-action="clear-search">ניקוי חיפוש</button></p>';
+          html += searchToolsHtml(list);
         }
         if (state.category && CATEGORY_INFO[state.category]) {
           html += '<p class="cat-lede">' + esc(CATEGORY_INFO[state.category]) + "</p>";
@@ -3302,7 +3386,7 @@
         form.addEventListener("submit", function (e) {
           e.preventDefault();
           state.query = document.getElementById("menu-search").value.trim();
-          state.category = null;
+          state.category = null; state.searchCat = null;
           closeMenu();
           state.view = "home";
           render();
@@ -3451,12 +3535,13 @@
           if (commentsEl) commentsEl.scrollIntoView({ behavior: "smooth", block: "start" });
         }
         else if (action === "topic-search") {
-          state.query = el.getAttribute("data-q") || ""; state.category = null; state.view = "home";
+          state.query = el.getAttribute("data-q") || ""; state.category = null; state.searchCat = null; state.view = "home";
           try { history.pushState({}, "", "?q=" + encodeURIComponent(state.query)); } catch (err) {}
           render(); window.scrollTo(0, 0);
         }
         else if (action === "home") { state.query = ""; goHome(null); }
-        else if (action === "clear-search") { state.query = ""; renderHome(); var si = document.getElementById("site-search"); if (si) si.focus(); }
+        else if (action === "search-cat") { state.searchCat = el.getAttribute("data-cat") || null; renderHome(); var sc = document.getElementById("site-search"); if (sc) sc.focus(); }
+        else if (action === "clear-search") { state.query = ""; state.searchCat = null; renderHome(); var si = document.getElementById("site-search"); if (si) si.focus(); }
         else if (action === "menu-close") closeMenu();
         else if (action === "menu-home") { closeMenu(); state.query = ""; goHome(null); }
         else if (action === "a11y") {
