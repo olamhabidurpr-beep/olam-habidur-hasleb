@@ -473,6 +473,8 @@
       .share-btn svg { width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
       .share-btn:hover { border-color: #232B3E; }
       .share-btn.wa svg { color: #1FA855; }
+      .wa-share-big { display:inline-flex;align-items:center;gap:.5rem;background:#1FA855;color:#fff;font-weight:900;font-size:1.05rem;padding:.85rem 1.4rem;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(31,168,85,.35); }
+      .wa-share-big svg{width:1.4rem;height:1.4rem}
       .share-btn.fb svg { color: #1877F2; }
       .share-btn.save svg { color: #8a6d1f; }
       .share-btn.save[aria-pressed="true"] { background: #232B3E; color: #fff; border-color: #D8B45A; }
@@ -2003,7 +2005,7 @@
           .slice(0, 5);
       }
       /* הכי נקראות — דירוג לפי מוני הצפיות האמיתיים, נבדק 24.12.2026 */
-      var MOST_READ_IDS = [4, 27, 31, 14, 2];
+      var MOST_READ_IDS = [40, 27, 4, 31, 14];
       function mostReadArticles() {
         return MOST_READ_IDS.map(function (id) {
           return ARTICLES.filter(function (a) { return a.id === id; })[0];
@@ -2023,7 +2025,7 @@
       }
       function hotSectionsHtml(featuredId) {
         return '<div class="hot-duo">' +
-          rankSectionHtml("הכי חם עכשיו", hotArticles(featuredId)) +
+          rankSectionHtml("חדש באתר", hotArticles(featuredId)) +
           rankSectionHtml("הכי נקראות", mostReadArticles()) +
           "</div>";
       }
@@ -2484,9 +2486,10 @@
         return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>';
       }
       function articleActionsHtml(a) {
+        var waShare = "https://wa.me/?text=" + encodeURIComponent(a.title + " — עולם הבידור של הסלב\n" + articleUrl(a.id));
         return '<div class="article-actions">' +
+          '<a class="wa-share-big" href="' + waShare + '" target="_blank" rel="noopener" aria-label="שיתוף הכתבה בוואטסאפ">' + whatsappSvg() + "שתפו בוואטסאפ</a>" +
           '<button type="button" class="comments-btn" data-action="scroll-comments" aria-label="מעבר לתגובות הכתבה">' + commentSvg() + "תגובות</button>" +
-          '<a class="talk-btn" href="' + WHATSAPP_URL + '" target="_blank" rel="noopener">' + whatsappSvg() + "דברו איתנו</a>" +
           "</div>";
       }
       function igPostCardHtml(a) {
