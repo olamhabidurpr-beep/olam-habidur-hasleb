@@ -52,9 +52,10 @@ function sweep() {
   }
 }
 function authed(req) {
-  const token = process.env.PRESENCE_ADMIN_TOKEN || '';
-  if (token.length < 12) return 'not_configured';
-  const given = String((req.headers || {}).authorization || '').replace(/^Bearer\s+/i, '');
+  const token = String(process.env.PRESENCE_ADMIN_TOKEN || '').trim();
+  if (!token) return 'not_configured';
+  if (token.length < 12) return 'token_too_short';
+  const given = String((req.headers || {}).authorization || '').replace(/^Bearer\s+/i, '').trim();
   const a = Buffer.from(given), b = Buffer.from(token);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return 'unauthorized';
   return 'ok';
@@ -67,7 +68,8 @@ module.exports = async (req, res) => {
 
   if (req.method === 'GET') {
     const state = authed(req);
-    if (state === 'not_configured') return res.status(503).end(JSON.stringify({ error: 'not_configured' }));
+    if (state === 'not_configured' || state === 'token_too_short')
+      return res.status(503).end(JSON.stringify({ error: state }));
     if (state !== 'ok') return res.status(401).end(JSON.stringify({ error: 'unauthorized' }));
     const now = Date.now();
     const online = [...store.sessions.values()]

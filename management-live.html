@@ -100,7 +100,9 @@
       .then(function(r){return r.json().then(function(d){return{status:r.status,d:d}})})
       .then(function(x){
         if(x.status===200){showBoard(x.d);return}
-        if(x.d&&x.d.error==='not_configured')
+        if(x.d&&x.d.error==='token_too_short')
+          fail('הסיסמה שהוגדרה בשרת קצרה מ־12 תווים, ולכן הלוח נעול. ב־Vercel, בהגדרות הפרויקט, עדכן את PRESENCE_ADMIN_TOKEN לסיסמה של 12 תווים לפחות, עשה Redeploy, ואז הקלד כאן את אותה סיסמה בדיוק.');
+        else if(x.d&&x.d.error==='not_configured')
           fail('הלוח בנוי ומוגן, אבל עוד לא הוגדרה סיסמת הנהלה בשרת (PRESENCE_ADMIN_TOKEN ב־Vercel). עד אז אף אחד לא רואה נתונים.');
         else fail('סיסמה לא נכונה. נסה שוב.');
       })
