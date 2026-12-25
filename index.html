@@ -3465,7 +3465,14 @@
       }).format(new Date());
       document.getElementById("today-label").textContent = todayText;
       var utilityDate = document.getElementById("utility-date");
-      if (utilityDate) utilityDate.textContent = todayText;
+      if (utilityDate) {
+        /* כמו באתרים הגדולים: תאריך לועזי קצר + תאריך עברי בראש האתר, קצר כדי שייכנס בטלפון */
+        try {
+          var shortDate = new Intl.DateTimeFormat("he-IL", { timeZone: "Asia/Jerusalem", weekday: "long", day: "numeric", month: "numeric", year: "numeric" }).format(new Date());
+          var hebrewDate = new Intl.DateTimeFormat("he-IL-u-ca-hebrew", { timeZone: "Asia/Jerusalem", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+          utilityDate.textContent = shortDate + " · " + hebrewDate;
+        } catch (e) { utilityDate.textContent = todayText; }
+      }
       var tickerBtn = document.getElementById("ticker-btn");
       var tickerIndex = 0;
       var tickerPaused = false;
