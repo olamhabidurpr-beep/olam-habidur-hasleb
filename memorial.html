@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>לזכרם | עולם הבידור של הסלב</title>
+<title>קיר לזכר הגדולים והאהובים שלנו | עולם הבידור של הסלב</title>
 <meta name="description" content="לזכרם — עמוד ההנצחה של עולם הבידור של הסלב לאנשי תרבות ובידור שהלכו לעולמם. נר זיכרון, מילות פרידה וכתבות לזכרם.">
 <link rel="canonical" href="https://olam-habidur-hasleb.vercel.app/memorial.html">
 <meta property="og:title" content="לזכרם | עולם הבידור של הסלב">
@@ -36,6 +36,15 @@
   .year-section>h2{color:#e8c766;margin:1.8rem 0 1.2rem}
   .reserved{color:#c6cde0;line-height:1.75;text-align:center}
   .reserved .candle{font-size:2.2rem}
+  .soul-candle{position:fixed;inset-inline-end:.7rem;bottom:1rem;z-index:20;width:4.2rem;text-align:center;pointer-events:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+  .soul-candle .glass{position:relative;width:3.2rem;height:4.6rem;margin:0 auto;border:2px solid rgba(232,199,102,.85);border-radius:.45rem .45rem .8rem .8rem;background:linear-gradient(180deg,rgba(255,190,80,.20),rgba(150,35,35,.55) 45%,rgba(90,15,25,.88));overflow:hidden}
+  .soul-candle .flame{position:absolute;left:50%;top:.65rem;width:1.05rem;height:1.75rem;transform:translateX(-50%);transform-origin:50% 90%;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 72%,#fff8d6 0 18%,#ffd166 38%,#ff8c42 68%,rgba(255,90,0,.15) 100%);box-shadow:0 0 18px 7px rgba(255,176,66,.75),0 0 42px 14px rgba(255,140,0,.28);animation:flameFlicker 1.8s ease-in-out infinite}
+  .soul-candle .wick{position:absolute;left:50%;top:2.25rem;width:.16rem;height:.8rem;transform:translateX(-50%);background:#3b2415;border-radius:999px}
+  .soul-candle .wax{position:absolute;left:.35rem;right:.35rem;bottom:.35rem;height:1.45rem;border-radius:.35rem;background:linear-gradient(180deg,#fff3d6,#e8c766)}
+  .soul-candle .label{margin-top:.35rem;color:#e8c766;font-size:.78rem;font-weight:800;text-shadow:0 2px 8px #000}
+  @keyframes flameFlicker{0%,100%{transform:translateX(-50%) rotate(-2deg) scale(1)}25%{transform:translateX(-54%) rotate(2.5deg) scale(1.06,.96)}50%{transform:translateX(-47%) rotate(-3deg) scale(.96,1.08)}75%{transform:translateX(-52%) rotate(1.5deg) scale(1.03,1)}}
+  @media (max-width:560px){.soul-candle{width:3.4rem;inset-inline-end:.35rem;bottom:.7rem;opacity:.94}.soul-candle .glass{width:2.6rem;height:3.8rem}}
+  @media (prefers-reduced-motion:reduce){.soul-candle .flame{animation:none}}
   .note{color:#8b96b5;font-size:.9rem;margin-top:1.8rem;line-height:1.7}
   footer{border-top:1px solid #2a3a5f;padding:1rem;text-align:center;color:#8b96b5;font-size:.85rem}
   footer a{color:#e8c766;text-decoration:none}
@@ -57,7 +66,7 @@
 </header>
 <main>
   <div class="candle" aria-hidden="true">🕯️</div>
-  <h1>לזכרם</h1>
+  <h1>קיר לזכר הגדולים והאהובים שלנו</h1>
   <p class="sub">עמוד ההנצחה של עולם הבידור של הסלב לאנשי תרבות ובידור שהלכו לעולמם. כאן אנו מדליקים נר זיכרון, נפרדים בכבוד וזוכרים את מי שהאירו את המסך, את הבמה ואת הלבבות. יהי זכרם ברוך.</p>
 
   <nav class="year-nav" aria-label="שנות הנצחה">
@@ -232,6 +241,7 @@
   </section>
 
   <p class="note">העמוד יתעדכן עם הזמן, בכבוד וברגישות, ככל שיידרש. משפחות ואנשי מקצוע המעוניינים להוסיף מילות הנצחה מוזמנים ליצור קשר עם מערכת האתר.</p>
+<aside class="soul-candle" aria-label="נר נשמה לזכרם"><div class="glass"><div class="flame"></div><div class="wick"></div><div class="wax"></div></div><div class="label">נר נשמה</div></aside>
 </main>
 <footer><a href="/">חזרה לעמוד הבית</a> · עולם הבידור של הסלב</footer>
 
