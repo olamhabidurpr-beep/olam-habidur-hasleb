@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>הקו הפתוח — פניות הציבור | עולם הבידור של הסלב</title>
+<title>הקו הפתוח: פניות הציבור | עולם הבידור של הסלב</title>
 <meta name="description" content="הציבור כותב לעולם הבידור של הסלב: הצעות מה להעלות לאתר, סיפורים מהשטח ופניות למערכת.">
 <link rel="canonical" href="https://olam-habidur-hasleb.vercel.app/feedback.html">
-<meta property="og:title" content="הקו הפתוח — פניות הציבור | עולם הבידור של הסלב">
+<meta property="og:title" content="הקו הפתוח: פניות הציבור | עולם הבידור של הסלב">
 <meta property="og:description" content="מה תרצו שנעלה לאתר? יש לכם סיפור מהשטח? כתבו לנו.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://olam-habidur-hasleb.vercel.app/feedback.html">
@@ -17,6 +17,7 @@ header .site{font-size:1.35rem;font-weight:800}header .tag{color:#e8c766;font-si
 main{max-width:42rem;margin:0 auto;padding:1.6rem .9rem 3rem}
 .kicker-top{text-align:center;color:#e8c766;font-weight:800}
 h1{text-align:center;font-size:2.1rem;margin:.3rem 0;color:#fff}
+.small-line{width:56px;height:3px;background:#c9a227;border-radius:2px;margin:.55rem auto 1rem}
 .sub{text-align:center;color:#c6cde0;margin:0 auto 1.6rem;max-width:34rem;line-height:1.7}
 .card{background:#141f38;border:1px solid #2a3a5f;border-top:3px solid #c9a227;border-radius:1rem;padding:1.4rem 1.2rem;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 label{display:block;font-weight:700;margin:1rem 0 .35rem;color:#e8c766}
@@ -37,7 +38,8 @@ footer{padding:1.2rem;text-align:center;color:#8b96b5;font-size:.85rem}footer a{
 <header><div class="site"><a href="/">עולם הבידור של הסלב</a></div><div class="tag">כל מה שחם בתעשיית הבידור הישראלית</div></header>
 <main>
 <div class="kicker-top">💬 דברו איתנו</div>
-<h1>הקו הפתוח — פניות הציבור</h1>
+<h1>הקו הפתוח: פניות הציבור</h1>
+<div class="small-line" aria-hidden="true"></div>
 <p class="sub">מה תרצו שנעלה לאתר? יש לכם סיפור מהשטח? בקשה או הערה?<br>כתבו למערכת — אנחנו קוראים כל פנייה.</p>
 
 <div class="card">
@@ -72,9 +74,6 @@ footer{padding:1.2rem;text-align:center;color:#8b96b5;font-size:.85rem}footer a{
 </main>
 <footer><a href="/">עולם הבידור של הסלב</a> · <a href="/edition.html">מהדורת חדשות בידור</a> · <a href="/noa.html">נועה שחר</a></footer>
 <script>
-    if(!on){b.setAttribute("aria-pressed","true");opinion=b.textContent.trim()}else{opinion=""}
-  });
-});
 function buildText(){
   var topic=document.getElementById("topic").value;
   var item=document.getElementById("item").value.trim();
