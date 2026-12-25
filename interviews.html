@@ -27,6 +27,12 @@
   .card p{color:#c6cde0;line-height:1.75;margin:0 0 1rem}
   .btn{display:inline-block;background:#c9a227;color:#0d1526;font-weight:800;text-decoration:none;padding:.65rem 1.4rem;border-radius:2rem}
   .soon{color:#c6cde0;line-height:1.7;margin-top:1.6rem}
+  .years{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin:0 0 1.8rem}
+  .years a{background:#c9a227;color:#0d1526;font-weight:800;text-decoration:none;padding:.7rem 1.5rem;border-radius:2rem;font-size:1.05rem}
+  .years a.ghost{background:transparent;color:#e8c766;border:2px solid #c9a227}
+  .year{scroll-margin-top:1rem;text-align:right;margin:0 0 .9rem}
+  .year h2{color:#e8c766;font-size:1.5rem;margin:0 0 .25rem}
+  .year p{color:#c6cde0;margin:0 0 1rem;line-height:1.7}
   footer{padding:1.2rem;text-align:center;color:#8b96b5;font-size:.85rem}
   footer a{color:#e8c766;text-decoration:none}
 </style>
@@ -41,12 +47,27 @@
   <h1>תפסנו אותם בשטח</h1>
   <p class="sub">ראיונות מיוחדים עם רוני לוי — מפגשים אמיתיים, פנים אל פנים, עם הכוכבים של עולם הבידור הישראלי. בהשקות, באירועים ועל השטיח האדום, בלי אולפן ובלי פילטרים.</p>
 
+  <nav class="years" aria-label="ההשקות של רוני לוי לפי שנה">
+    <a href="#launches-2026">ההשקות של רוני לוי · 2026</a>
+    <a class="ghost" href="#launches-2027">ההשקות של רוני לוי · 2027</a>
+  </nav>
+
+  <section class="year" id="launches-2026">
+    <h2>ההשקות של רוני לוי · 2026</h2>
+    <p>השקות, פרמיירות וראיונות שטח מהשנה — לפי תאריך ומיקום.</p>
+  </section>
+
   <article class="card">
     <div class="kicker">ראיון שטח · השקת ״שמועה ביזנס״ · 24.12.26</div>
     <h2>תפסנו אותה בשטח: סתיו קצין בראיון מיוחד לרוני לוי</h2>
     <p>ערב ההשקה של ״שמועה ביזנס״ הפך למפגש שטח מיוחד: רוני לוי תפס את סתיו קצין, כוכבת ״האח הגדול״, לראיון מול המצלמה — חודש אחרי החתונה, ימים אחרי ההחלטה לחזור לכיסוי ראש, ובשיאו של פרק ב׳ בחייה. צפו בראיון המלא בכתבה.</p>
     <a class="btn" href="/?article=60">לראיון המלא</a>
   </article>
+
+  <section class="year" id="launches-2027">
+    <h2>ההשקות של רוני לוי · 2027</h2>
+    <p>המדף של 2027 ייפתח עם ההשקות והראיונות של השנה החדשה.</p>
+  </section>
 
   <p class="soon">עוד ראיונות מהשטח בדרך — עקבו אחרינו כדי לא לפספס את המפגש הבא.</p>
 </main>
@@ -57,4 +78,4 @@
 </body>
 </html>
 
-<!-- interviews corner v1 -->
+<!-- interviews corner v2 launches-by-year -->
