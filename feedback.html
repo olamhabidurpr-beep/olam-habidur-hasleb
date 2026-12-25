@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>תיבת פניות וחוות דעת | עולם הבידור של הסלב</title>
-<meta name="description" content="הציבור כותב לעולם הבידור של הסלב: חוות דעת על אייטם, הצעות מה להעלות לאתר, סיפורים מהשטח ופניות למערכת.">
+<title>הקו הפתוח — פניות הציבור | עולם הבידור של הסלב</title>
+<meta name="description" content="הציבור כותב לעולם הבידור של הסלב: הצעות מה להעלות לאתר, סיפורים מהשטח ופניות למערכת.">
 <link rel="canonical" href="https://olam-habidur-hasleb.vercel.app/feedback.html">
-<meta property="og:title" content="תיבת פניות וחוות דעת | עולם הבידור של הסלב">
-<meta property="og:description" content="מה דעתכם על האייטם? מה תרצו שנעלה לאתר? כתבו לנו.">
+<meta property="og:title" content="הקו הפתוח — פניות הציבור | עולם הבידור של הסלב">
+<meta property="og:description" content="מה תרצו שנעלה לאתר? יש לכם סיפור מהשטח? כתבו לנו.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://olam-habidur-hasleb.vercel.app/feedback.html">
 <style>
@@ -25,9 +25,6 @@ input,select,textarea{width:100%;padding:.75rem .9rem;border-radius:.7rem;border
 textarea{min-height:8rem;resize:vertical;line-height:1.6}
 input:focus,select:focus,textarea:focus{outline:2px solid #c9a227;border-color:#c9a227}
 .hint{color:#8b96b5;font-size:.85rem;margin-top:.3rem;line-height:1.5}
-.opinions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.35rem}
-.opinions button{flex:1;min-width:6.5rem;padding:.65rem .5rem;border-radius:2rem;border:1px solid #2a3a5f;background:#0d1526;color:#eef1f8;font:inherit;font-weight:700;cursor:pointer}
-.opinions button[aria-pressed="true"]{background:#c9a227;color:#0d1526;border-color:#c9a227}
 .actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
 .btn{flex:1;min-width:10rem;text-align:center;border:0;cursor:pointer;background:#c9a227;color:#0d1526;font-weight:800;font:inherit;padding:.85rem 1.2rem;border-radius:2rem;text-decoration:none}
 .btn.secondary{background:transparent;color:#e8c766;border:1px solid #c9a227}
@@ -39,14 +36,13 @@ footer{padding:1.2rem;text-align:center;color:#8b96b5;font-size:.85rem}footer a{
 <body>
 <header><div class="site"><a href="/">עולם הבידור של הסלב</a></div><div class="tag">כל מה שחם בתעשיית הבידור הישראלית</div></header>
 <main>
-<div class="kicker-top">💬 הקול שלכם</div>
-<h1>תיבת פניות וחוות דעת</h1>
-<p class="sub">מה דעתכם על האייטם? מה תרצו שנעלה לאתר? יש לכם סיפור מהשטח?<br>כתבו למערכת — אנחנו קוראים כל פנייה.</p>
+<div class="kicker-top">💬 דברו איתנו</div>
+<h1>הקו הפתוח — פניות הציבור</h1>
+<p class="sub">מה תרצו שנעלה לאתר? יש לכם סיפור מהשטח? בקשה או הערה?<br>כתבו למערכת — אנחנו קוראים כל פנייה.</p>
 
 <div class="card">
 <label for="topic">סוג הפנייה</label>
 <select id="topic">
-<option>חוות דעת על אייטם</option>
 <option>הצעה: מה להעלות לאתר</option>
 <option>יש לי סיפור / טיפ מהשטח</option>
 <option>תיקון או הערה על כתבה</option>
@@ -56,20 +52,14 @@ footer{padding:1.2rem;text-align:center;color:#8b96b5;font-size:.85rem}footer a{
 <label for="item">על איזה אייטם / כתבה? (לא חובה)</label>
 <input id="item" type="text" placeholder="למשל: כתבת אמיר בנאי, מהדורת חדשות בידור...">
 
-<label>מה דעתכם?</label>
-<div class="opinions" id="opinions">
-<button type="button" aria-pressed="false">😍 אהבתי</button>
-<button type="button" aria-pressed="false">👍 בסדר</button>
-<button type="button" aria-pressed="false">🤔 פחות התחברתי</button>
-</div>
 
 <label for="msg">ההודעה שלכם</label>
-<textarea id="msg" placeholder="כתבו כאן את חוות הדעת, ההצעה או הסיפור..."></textarea>
+<textarea id="msg" placeholder="כתבו כאן את הפנייה, ההצעה או הסיפור..."></textarea>
 
 <label for="name">שם (לא חובה)</label>
 <input id="name" type="text" placeholder="איך לקרוא לכם?">
 
-<div class="err" id="err">רגע — כתבו הודעה קצרה לפני השליחה, כדי שנדע מה דעתכם.</div>
+<div class="err" id="err">רגע — כתבו הודעה קצרה לפני השליחה.</div>
 
 <div class="actions">
 <button class="btn" id="sendWa" type="button">שליחה בוואטסאפ</button>
@@ -82,11 +72,6 @@ footer{padding:1.2rem;text-align:center;color:#8b96b5;font-size:.85rem}footer a{
 </main>
 <footer><a href="/">עולם הבידור של הסלב</a> · <a href="/edition.html">מהדורת חדשות בידור</a> · <a href="/noa.html">נועה שחר</a></footer>
 <script>
-var opinion="";
-document.querySelectorAll("#opinions button").forEach(function(b){
-  b.addEventListener("click",function(){
-    var on=b.getAttribute("aria-pressed")==="true";
-    document.querySelectorAll("#opinions button").forEach(function(x){x.setAttribute("aria-pressed","false")});
     if(!on){b.setAttribute("aria-pressed","true");opinion=b.textContent.trim()}else{opinion=""}
   });
 });
@@ -99,7 +84,6 @@ function buildText(){
   document.getElementById("err").style.display="none";
   var lines=["פנייה מהאתר — עולם הבידור של הסלב","סוג: "+topic];
   if(item)lines.push("אייטם: "+item);
-  if(opinion)lines.push("חוות דעת: "+opinion);
   lines.push("",msg);
   if(name)lines.push("","— "+name);
   return lines.join("\n");
