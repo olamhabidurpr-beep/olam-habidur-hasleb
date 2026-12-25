@@ -428,7 +428,7 @@
       .author-dot { color: var(--dim); }
       .author-cat { display: inline-flex; align-items: center; gap: .36rem; font-weight: 800; color: var(--cat, var(--text)); }
       .author-cat svg { width: 1.05rem; height: 1.05rem; flex-shrink: 0; }
-      .author-published { display: inline-block; margin: .45rem 0 0; font-size: .95rem; font-weight: 900; color: #F2C14E; background: #232B3E; border: 1px solid #C9A44C; border-radius: 999px; padding: .18rem .8rem; white-space: nowrap; } .author-published .read-time { color: #FFFFFF; font-weight: 700; }
+      .author-published { display: block; margin: .45rem 0 0; font-size: .95rem; font-weight: 600; color: var(--dim); background: transparent; border: 0; border-radius: 0; padding: 0; white-space: normal; } .author-published .read-time { color: var(--dim); font-weight: 600; }
       .follow-wide { margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.4rem; padding: .55rem 1rem; border: 1px solid var(--border); border-radius: .45rem; background: var(--surface); color: var(--text); text-decoration: none; }
       .follow-wide:hover { border-color: var(--dim); }
       .follow-wide .follow-label { font-weight: 800; font-size: 1.05rem; }
@@ -598,7 +598,7 @@
       .story-item::before { content: ""; position: absolute; right: .42rem; top: 1.15rem; bottom: -.2rem; width: 3px; border-radius: 999px; background: linear-gradient(180deg, #232B3E, #B7C0D1); }
       .story-item:last-child::before { display: none; }
       .story-item::after { content: ""; position: absolute; right: 0; top: .3rem; width: .9rem; height: .9rem; border-radius: 999px; background: #FFFFFF; border: 3px solid #232B3E; }
-      .story-item .when { display: inline-block; margin: 0; font-size: .8rem; font-weight: 900; color: #FFFFFF; background: #232B3E; border-radius: 999px; padding: .12rem .7rem; }
+      .story-item .when { display: inline-block; margin: 0; font-size: .8rem; font-weight: 600; color: var(--dim); background: transparent; border-radius: 0; padding: 0; }
       .story-item h3 { margin: .45rem 0 0; font-size: 1.18rem; font-weight: 900; }
       .story-item p { margin: .35rem 0 0; line-height: 1.75; color: var(--dim); }
       .about-cats { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .55rem; }
