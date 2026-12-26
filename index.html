@@ -537,13 +537,20 @@ var au = authorFor(a.category);var roles = { "מוזיקה":"כתבת המוזי
 '<div><p class="ab-name">' + au.name + '</p><p class="ab-role">' + role + '</p>' +
 '<button type="button" data-category="' + esc(a.category) + '">עוד כתבות ב' + esc(a.category) + '</button></div></aside>';}function heatStripHtml() {
 var top = [
-{id:54, name:"נרקיס ופסטיבל Q", views:9},{id:59, name:"עידו טאקו ונאיה בינשטוק", views:8},{id:64, name:"אנה זק", views:6},{id:62, name:"שלומי סמוכה", views:6},{id:58, name:"תום נשר", views:6}];return '<section class="heat-strip" aria-label="מדד החום של הסלב — חמשת המובילים">' +
-'<div class="heat-strip-head"><h2>🔥 מדד החום של הסלב</h2>' +
-'<a class="heat-strip-all" href="heat.html">למדד המלא ←</a></div>' +
-'<ol class="heat-strip-list">' + top.map(function(x,i){
-return '<li><a href="articles/' + x.id + '.html"><span class="heat-strip-rank">' + (i+1) + ' · ' + x.views + '°</span>' +
-'<span class="heat-strip-name">' + esc(x.name) + '</span>' +
-'<span class="heat-strip-views">👁 ' + x.views + ' צפיות בכתבה</span></a></li>';}).join("") + '</ol></section>';}function hotSearchesHtml() {
+{id:54, name:"נרקיס ופסטיבל Q", views:9},{id:59, name:"עידו טאקו ונאיה בינשטוק", views:8},{id:64, name:"אנה זק", views:6}];
+return '<section class="heat-card" aria-label="מדד החום של הסלב — שלושת הלוהטים">' +
+'<div class="heat-card-top">📊 דירוג שלנו · עודכן 26.12.2026</div>' +
+'<h2>🔥 שלושת הלוהטים</h2>' +
+'<p class="heat-card-sub">המובילים בצפיות בכתבות האתר</p>' +
+'<ol class="heat-card-list">' + top.map(function(x,i){
+var a = ARTICLES.filter(function(y){return y.id===x.id;})[0] || {};
+return '<li><a href="articles/' + x.id + '.html"><span class="heat-card-photo">' +
+(a.image ? '<img src="' + a.image + '" alt="" loading="lazy" decoding="async" style="object-position:' + esc(a.imagePos || "center") + '" />' : '') +
+'<span class="heat-card-rank">' + (i+1) + '</span></span>' +
+'<span class="heat-card-name">' + esc(x.name) + '</span>' +
+'<span class="heat-card-views">👁 ' + x.views + ' צפיות</span></a></li>';}).join("") + '</ol>' +
+'<p class="heat-card-note">הצפיות נספרות בכתבות האתר שלנו ומתעדכנות במדד החום</p>' +
+'<a class="heat-card-btn" href="heat.html">למדד המלא ←</a></section>';}function hotSearchesHtml() {
 var names = [];function addName(raw) {
 var n = (raw || "").split("·")[0].split(",")[0].split(":")[0].trim();var notName = /^(במת|במה|הפוסטר|פוסטר|כרזת|כרזה|לוגו|עטיפת|שער|תמונת|צילום|הכרזה|הבמה)/;if (n && n.length >= 3 && n.length <= 28 && !notName.test(n) &&
 n !== "עולם הבידור של הסלב" && names.indexOf(n) === -1) names.push(n);}ARTICLES.slice().sort(function (x, y) { return articleDateValue(y) - articleDateValue(x) || y.id - x.id; })
