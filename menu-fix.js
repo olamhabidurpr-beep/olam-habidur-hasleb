@@ -54,10 +54,10 @@
       '<p style="margin:.25rem 0 0;font-size:.92rem;color:rgba(255,243,214,.78)">מה הכי אהוב ומה הכי מסקרן אתכם?</p></div>' +
       '<span style="flex-shrink:0;padding:.32rem .8rem;border:1px solid rgba(0,229,233,.75);border-radius:999px;color:#00E5E9;font-size:.8rem;font-weight:900">סקרים מובילים</span></div>' +
       '<a href="heat.html" style="display:flex;align-items:center;gap:.95rem;margin-top:.85rem;padding:1rem 1.05rem;border:1px solid rgba(255,0,140,.7);border-radius:1rem;background:linear-gradient(90deg,rgba(255,0,140,.30),rgba(58,7,21,.72));color:#fff;text-decoration:none">' +
-      '<span style="color:#FF008C;font-size:1.7rem;line-height:1">♥</span><span style="flex:1"><strong style="display:block;font-size:1.2rem">האהובים שלכם</strong>' +
+      '<span style="color:#FF008C;font-size:1.7rem;line-height:1">♥</span><span style="flex:1"><strong style="display:block;font-size:1.2rem">הכי אהובים</strong>' +
       '<span style="display:block;margin-top:.15rem;font-size:.9rem;color:rgba(255,243,214,.8)">מי נכנס לכם ללב?</span></span><span style="color:#FF008C;font-size:1.7rem">›</span></a>' +
       '<a href="fun.html" style="display:flex;align-items:center;gap:.95rem;margin-top:.85rem;padding:1rem 1.05rem;border:1px solid rgba(0,229,233,.55);border-radius:1rem;background:linear-gradient(90deg,rgba(0,229,233,.18),rgba(9,3,7,.82));color:#fff;text-decoration:none">' +
-      '<span style="color:#00E5E9;font-size:1.7rem;line-height:1">◉</span><span style="flex:1"><strong style="display:block;font-size:1.2rem">המסקרנים שלכם</strong>' +
+      '<span style="color:#00E5E9;font-size:1.7rem;line-height:1">◉</span><span style="flex:1"><strong style="display:block;font-size:1.2rem">אהובי הקהל</strong>' +
       '<span style="display:block;margin-top:.15rem;font-size:.9rem;color:rgba(255,243,214,.8)">על מי תרצו לקרוא?</span></span><span style="color:#00E5E9;font-size:1.7rem">›</span></a>';
     inner.appendChild(polls);
 
