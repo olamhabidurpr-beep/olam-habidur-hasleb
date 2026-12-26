@@ -13,7 +13,30 @@ footer.site .slogan [data-cat]:first-child{border-top:1px solid rgba(246,196,83,
 footer.site .slogan [data-cat]::after{content:"\2039";margin-inline-start:auto;color:#F6C453;font-size:1.4rem;font-weight:900}
 footer.site .slogan svg{width:1.35rem;height:1.35rem;color:#00E5E9}
 </style>
-<style id="heat-card-spacing-20261226">.heat-card{margin-top:1.15rem!important;clear:both}</style></head>
+<style id="heat-card-spacing-20261226">.heat-card{margin-top:1.15rem!important;clear:both}</style><style id="heat-circles-daily-20261226">/* daily rating circles podium */
+.heat-card{margin-top:1.15rem!important;clear:both;padding:.95rem .8rem 1rem!important;text-align:center;border-radius:1.4rem!important}
+.heat-card-top{display:inline-block;padding:.28rem .9rem;border-radius:999px;background:linear-gradient(90deg,rgba(255,0,140,.22),rgba(0,229,233,.18));border:1px solid rgba(246,196,83,.55);color:#FFE8A3;font-weight:800;font-size:.92rem}
+.heat-card h2{margin:.55rem 0 .15rem;font-size:1.35rem;color:#fff}
+.heat-card-sub{margin:0 0 .4rem;color:#FFD7EA;font-size:.95rem}
+.heat-card-list{list-style:none;margin:.6rem 0 .2rem;padding:.7rem 0 0;display:flex;direction:ltr;align-items:flex-end;justify-content:center;gap:.55rem}
+.heat-card-list li{flex:1 1 0;max-width:9.5rem}
+.heat-card-list li:nth-child(1){order:2}
+.heat-card-list li:nth-child(2){order:1}
+.heat-card-list li:nth-child(3){order:3}
+.heat-card-list a{display:flex;flex-direction:column;align-items:center;gap:.35rem;text-decoration:none;color:#FFF3D6}
+.heat-card-photo{position:relative;display:block;width:5.4rem;height:5.4rem;border-radius:50%;padding:3px;background:linear-gradient(145deg,#00E5E9,#F6C453);box-shadow:0 0 18px rgba(0,229,233,.45)}
+.heat-card-list li:nth-child(1) .heat-card-photo{width:7rem;height:7rem;background:linear-gradient(145deg,#FFE8A3,#F6C453,#FF008C);box-shadow:0 0 26px rgba(246,196,83,.65),0 0 18px rgba(255,0,140,.45);margin-top:-.7rem}
+.heat-card-list li:nth-child(3) .heat-card-photo{background:linear-gradient(145deg,#FF008C,#C40072);box-shadow:0 0 18px rgba(255,0,140,.5)}
+.heat-card-photo img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;background:#3A0715}
+.heat-card-rank{position:absolute;left:50%;bottom:-.85rem;transform:translateX(-50%);width:2rem;height:2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#090307;border:2px solid #F6C453;color:#FFE8A3;font-weight:900;font-size:1.05rem;box-shadow:0 0 12px rgba(246,196,83,.55)}
+.heat-card-list li:nth-child(1) .heat-card-rank{width:2.35rem;height:2.35rem;font-size:1.25rem;background:linear-gradient(145deg,#F6C453,#FF008C);color:#fff;border-color:#FFE8A3}
+.heat-card-name{margin-top:1rem;font-weight:800;line-height:1.25;font-size:.98rem;direction:rtl}
+.heat-card-list li:nth-child(1) .heat-card-name{font-size:1.05rem;color:#FFE8A3}
+.heat-card-views{color:#7DF3F6;font-size:.88rem;font-weight:700;direction:rtl}
+.heat-card-note{margin:.7rem 0 .55rem;color:#E8C9D8;font-size:.85rem}
+.heat-card-btn{display:inline-block;padding:.55rem 1.6rem;border-radius:999px;background:linear-gradient(90deg,#FF008C,#C40072);color:#fff!important;font-weight:900;text-decoration:none;box-shadow:0 0 18px rgba(255,0,140,.5)}
+@media(max-width:380px){.heat-card-photo{width:4.7rem;height:4.7rem}.heat-card-list li:nth-child(1) .heat-card-photo{width:6.1rem;height:6.1rem}.heat-card-name{font-size:.9rem}}
+</style></head>
 <body>
 <a class="skip-link" href="#app">דילוג לתוכן הראשי</a>
 <header class="site">
@@ -539,7 +562,7 @@ var au = authorFor(a.category);var roles = { "מוזיקה":"כתבת המוזי
 var top = [
 {id:54, name:"נרקיס ופסטיבל Q", views:9},{id:59, name:"עידו טאקו ונאיה בינשטוק", views:8},{id:64, name:"אנה זק", views:6}];
 return '<section class="heat-card" aria-label="מדד החום של הסלב — שלושת הלוהטים">' +
-'<div class="heat-card-top">📊 דירוג שלנו · עודכן 26.12.2026</div>' +
+'<div class="heat-card-top">📊 דירוג יומי · 26.12.2026</div>' +
 '<h2>🔥 שלושת הלוהטים</h2>' +
 '<p class="heat-card-sub">המובילים בצפיות בכתבות האתר</p>' +
 '<ol class="heat-card-list">' + top.map(function(x,i){
