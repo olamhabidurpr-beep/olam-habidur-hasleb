@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://olam-habidur-hasleb.vercel.app/</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-<url><loc>https://olam-habidur-hasleb.vercel.app/</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-<url><loc>https://olam-habidur-hasleb.vercel.app/</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/articles/64.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/articles/63.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/articles/62.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -64,19 +62,28 @@
 <url><loc>https://olam-habidur-hasleb.vercel.app/articles/2.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/articles/1.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/calendar.html</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://olam-habidur-hasleb.vercel.app/articles/54.html</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/articles/54.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/articles/58.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/memorial.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://olam-habidur-hasleb.vercel.app/interviews.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/interviews.html</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/books.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://olam-habidur-hasleb.vercel.app/edition.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/edition.html</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/articles/65.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/noa.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/feedback.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/articles/66.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/articles/67.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://olam-habidur-hasleb.vercel.app/articles/68.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url> <url><loc>https://olam-habidur-hasleb.vercel.app/articles/69.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url> <url><loc>https://olam-habidur-hasleb.vercel.app/chart.html</loc><lastmod>2026-12-25</lastmod></url><url><loc>https://olam-habidur-hasleb.vercel.app/articles/70.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url> <url><loc>https://olam-habidur-hasleb.vercel.app/articles/71.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url> <url><loc>https://olam-habidur-hasleb.vercel.app/book2.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/articles/68.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/articles/69.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/chart.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/articles/70.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/articles/71.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/book2.html</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/fun.html</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://olam-habidur-hasleb.vercel.app/articles/72.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://olam-habidur-hasleb.vercel.app/articles/73.html</loc><lastmod>2026-12-25</lastmod></url><url><loc>https://olam-habidur-hasleb.vercel.app/articles/74.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url><url><loc>https://olam-habidur-hasleb.vercel.app/articles/75.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url><url><loc>https://olam-habidur-hasleb.vercel.app/articles/76.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url><url><loc>https://olam-habidur-hasleb.vercel.app/heat.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/articles/73.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/articles/74.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/articles/75.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/articles/76.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://olam-habidur-hasleb.vercel.app/heat.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
