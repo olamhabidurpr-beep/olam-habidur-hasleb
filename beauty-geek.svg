@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="היפה והחנון">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A0715"/><stop offset="1" stop-color="#090307"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6C453"/><stop offset=".5" stop-color="#FFE8A3"/><stop offset="1" stop-color="#F6C453"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect x="34" y="34" width="1132" height="607" rx="36" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<circle cx="330" cy="300" r="150" fill="none" stroke="#FF008C" stroke-width="10"/>
+<circle cx="870" cy="300" r="150" fill="none" stroke="#00E5E9" stroke-width="10"/>
+<path d="M255 250 L285 185 L330 235 L375 185 L405 250 Z" fill="#F6C453"/>
+<circle cx="285" cy="175" r="13" fill="#FFE8A3"/><circle cx="330" cy="160" r="15" fill="#FFE8A3"/><circle cx="375" cy="175" r="13" fill="#FFE8A3"/>
+<rect x="255" y="255" width="150" height="18" rx="9" fill="#FFE8A3"/>
+<g fill="none" stroke="#FFE8A3" stroke-width="13"><circle cx="805" cy="300" r="58"/><circle cx="935" cy="300" r="58"/><path d="M863 292 Q870 278 877 292 M747 292 L712 278 M993 292 L1028 278"/></g>
+<circle cx="805" cy="300" r="10" fill="#00E5E9"/><circle cx="935" cy="300" r="10" fill="#00E5E9"/>
+<text x="600" y="545" text-anchor="middle" font-family="Arial, sans-serif" font-size="86" font-weight="bold" fill="#FFE8A3">היפה והחנון</text>
+<text x="600" y="605" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#FF008C">סדרות וריאליטי · עולם הבידור של הסלב</text>
+</svg>
