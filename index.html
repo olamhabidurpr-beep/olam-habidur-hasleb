@@ -998,7 +998,7 @@ header.site .ticker button{color:#FFE8A3!important}
 .duo-card .duo-ico{background:linear-gradient(135deg,#FF008C,#C40072)!important;color:#fff!important;border:1px solid rgba(255,232,163,.75);box-shadow:0 0 16px rgba(255,0,140,.5)}
 .duo-card .duo-cta{color:#00E5E9!important;text-shadow:0 0 8px rgba(0,229,233,.55)}
 .section-head .rule{background:linear-gradient(90deg,#FF008C,#F6C453,#00E5E9)!important}
-</style></head>
+</style><style id="menu-logo-no-bg-20261226">.menu .logo-btn{background:transparent!important;border:0!important;box-shadow:none!important}.menu .logo{background:transparent!important}.menu .logo-roni-img{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;mix-blend-mode:screen}</style></head>
   <body>
     <a class="skip-link" href="#app">דילוג לתוכן הראשי</a>
     <header class="site">
@@ -1093,9 +1093,9 @@ header.site .ticker button{color:#FFE8A3!important}
 <script>
       document.addEventListener("DOMContentLoaded", function () {
       "use strict";
-      /* מדורי האתר — הרשימה המיושרת: ראשי · חדשות · בידור וסלבס · מוזיקה · טלוויזיה וריאליטי · קולנוע ותיאטרון · דיגיטל וטרנדים · סטייל ויופי · אוכל · ימי הולדת */
+       
       var CATEGORIES = ["חדשות", "בידור וסלבס", "מוזיקה", "טלוויזיה וריאליטי", "קולנוע ותיאטרון", "דיגיטל וטרנדים", "סטייל ויופי", "אוכל"];
-      /* שחור אחיד לכל המדורים — מיושם ב-CSS דרך data-cat / data-category */
+       
       var CATEGORY_COLORS = {
         "חדשות": "#232B3E", "בידור וסלבס": "#232B3E", "מוזיקה": "#232B3E",
         "טלוויזיה וריאליטי": "#232B3E", "קולנוע ותיאטרון": "#232B3E",
@@ -1681,7 +1681,7 @@ header.site .ticker button{color:#FFE8A3!important}
         }
       ];
 
-      /* Israeli celebrities only — name|birthdate|profession|photo. Curated list merged with Wikidata/Wikimedia Commons and web photos, checked 18/12/2026. Today/week/ages are computed live in Asia/Jerusalem. */
+       
       var BIRTHDAYS = (
         "אלימז׳אן טוחטחונוב|01/01/1949|שחקן|assets/bday/Q2028219.webp;ודים גלוזמן|01/01/1973|מוזיקאי|assets/bday/Q15121704.webp;מינדיה חיטארישוילי|01/01/1973|מוזיקאי ומלחין|assets/bday/Q3648027.webp;פנינה תמנו|01/01/1981|מנחה ועיתונאית|assets/bday/Q3663047.webp;רוז פוסטאנס|02/01/1967|זמרת|assets/bday/Q15627968.webp;דני אבדיה|03/01/2001|שחקן כדורסל|assets/bday/Q42302125.webp;לואי עלי|03/01/1992|זמר|assets/bday/he-1390831548.webp;איוואן אטאל|04/01/1965|שחקן ובמאי|assets/bday/Q724208.webp;אתי אנקרי|04/01/1963|זמרת ושחקנית|assets/bday/Q467369.webp;ג׳קי מנחם|04/01/1988|כוכב ריאליטי|assets/bday/web-01.webp;פיטר פלצ׳יק|04/01/1992|ג׳ודוקא|assets/bday/he-2917028067.webp;ציפי שביט|04/01/1947|זמרת ושחקנית|assets/bday/Q7861973.webp;רועי צ׳יקי ארד|05/01/1976|זמר ופזמונאי|assets/bday/Q2916282.webp;אפרת דור|06/01/1983|שחקנית|assets/bday/Q6700821.webp;תמר איש-שלום|06/01/1981|מנחה|assets/bday/Q7042553.webp;איה כורם|07/01/1980|זמרת ומלחינה|assets/bday/Q444841.webp;איל קיציס|07/01/1969|קומיקאי ומנחה|assets/bday/he-8155876880.webp;דפני ליף|07/01/1986|במאית|assets/bday/Q2894421.webp;ישראל אוגלבו|07/01/1991|כוכב ריאליטי|assets/bday/web-02.webp;להב שני|07/01/1989|מוזיקאי|assets/bday/Q41505182.webp;רן דנקר|07/01/1984|שחקן וזמר|assets/bday/Q537222.webp;אירית רחמים|08/01/1974|מפיקת אירועים|assets/bday/web-03.webp;אלכס טיוס|08/01/1988|כדורסלן|assets/bday/Q946205.webp;ישראל אטיאס|09/01/1987|שחקן|assets/bday/he-8606150851.webp;רונה-לי שמעון|09/01/1983|שחקנית ודוגמנית|assets/bday/Q65159642.webp;מישה מאיסקי|10/01/1948|מוזיקאי וצ׳לן|assets/bday/Q381759.webp;ריטה זוהר|10/01/1943|שחקנית|assets/bday/Q12411355.webp;אושרי כהן|11/01/1984|שחקן|assets/bday/Q1895602.webp;איתן אורבך|12/01/1977|דוגמן|assets/bday/Q2911090.webp;שלמור שטרוזמן|13/01/1991|מנחה|assets/bday/he-2011363070.webp;מאור בוזגלו|14/01/1988|כדורגלן|assets/bday/Q1372420.webp;דיאנה גולבי|16/01/1992|זמרת ושחקנית|assets/bday/Q5271169.webp;חן אמסלם|20/01/1991|שחקנית|assets/bday/he-235663652.webp;חן יאני|20/01/1983|מוזיקאית|assets/bday/Q1708965.webp;שלמה גרוניך|20/01/1949|זמר ומוזיקאי|assets/bday/Q7499585.webp;נאיה בינשטוק|21/01/2001|שחקנית|assets/bday/Q106900427.webp;רומי אבולעפיה|21/01/1984|שחקנית ודוגמנית|assets/bday/Q12411265.webp;אנה ארונוב|22/01/1982|רקדנית ומנחה|assets/bday/he-4254352041.webp;נטע ברזילי|22/01/1993|זמרת|assets/bday/Q48654131.webp;יותם הלפרין|24/01/1984|כדורסלן|assets/bday/Q628219.webp;איתי לוי|25/01/1988|זמר|assets/bday/he-3613906693.webp;דויד גרוסמן|25/01/1954|עיתונאי|assets/bday/Q160263.webp;אוולין הגואל|27/01/1961|שחקנית|assets/bday/Q7031983.webp;יניב קטן|27/01/1981|כדורגלן|assets/bday/Q721901.webp;עדי בילסקי|28/01/1982|שחקנית|assets/bday/Q4682590.webp;אדם ביזנסקי|29/01/1983|במאי|assets/bday/Q4678729.webp;ג׳וני גולדשטיין|29/01/1991|זמר ומוזיקאי|assets/bday/Q6266767.webp;גלית חייט|29/01/1975|רקדנית קרח|assets/bday/Q292534.webp;טל טלמון|29/01/1983|שחקנית|assets/bday/web-04.webp;יעל בר זוהר|29/01/1980|מנחה ושחקנית|assets/bday/Q2910861.webp;אסף אמדורסקי|30/01/1971|זמר|assets/bday/Q4808345.webp;יורם לס|30/01/1945|מנחה|assets/bday/Q2904284.webp;מיכאל אלוני|30/01/1984|שחקן ודוגמן|assets/bday/Q16131699.webp;מיכאל בר-זוהר|30/01/1938|עיתונאי|assets/bday/Q971962.webp;פרלה דנוך|30/01/1989|קומיקאית|assets/bday/web-05.webp;אליעד נחום|31/01/1990|זמר ושחקן|assets/bday/Q6741400.webp;ליטל סמדג׳ה|31/01/1988|כוכבת ריאליטי|assets/bday/web-06.webp;" +
         "אחווה סיטבון|01/02/1985|כוכבת ריאליטי|assets/bday/web-07.webp;אלי אוחנה|01/02/1964|כדורגלן|assets/bday/Q49710.webp;דנה אינטרנשיונל|02/02/1972|זמרת ומוזיקאית|assets/bday/Q201204.webp;דניס רוסקוב|02/02/1988|כוכב ריאליטי|assets/bday/web-08.webp;שביט ויזל|02/02/1990|דוגמנית|assets/bday/he-7683625223.webp;שני גולדשטיין|02/02/1991|כוכבת ריאליטי|assets/bday/web-09.webp;ישי ריבו|03/02/1989|זמר|assets/bday/Q18147844.webp;לירן דנינו|03/02/1991|זמר|assets/bday/he-9666118272.webp;מיקי רוזנטל|04/02/1955|מנחה|assets/bday/Q3593430.webp;שרה׳לה שרון|04/02/1948|זמרת|assets/bday/Q6775105.webp;שי מאסטרו|05/02/1987|מוזיקאי ומלחין|assets/bday/Q3481238.webp;יעל נעים|06/02/1978|זמרת ושחקנית|assets/bday/Q464138.webp;שולי רנד|06/02/1962|זמר ושחקן|assets/bday/Q2911752.webp;אנחל בונני|07/02/1977|שחקן ודוגמן|assets/bday/Q6649409.webp;גפן ברקאי|07/02/1995|שחקן ודוגמן|assets/bday/web-10.webp;דני בונדר|07/02/1987|כדורגלן|assets/bday/Q1159733.webp;עידן רפאל חביב|07/02/1980|זמר|assets/bday/he-5264835066.webp;אביתר בנאי|08/02/1973|זמר ומוזיקאי|assets/bday/Q5418308.webp;אגם רודברג|08/02/1986|שחקנית ודוגמנית|assets/bday/Q6847375.webp;יחזקאל לזרוב|08/02/1974|שחקן ורקדן|assets/bday/Q8051243.webp;מני ממטרה|08/02/1983|כוכב ילדים|assets/bday/he-7606641353.webp;עפר שלח|09/02/1960|עיתונאי|assets/bday/Q3663054.webp;שימי תבורי|09/02/1953|זמר|assets/bday/Q2893357.webp;יהונתן מרגי|10/02/2000|זמר|assets/bday/Q56651641.webp;עברי לידר|10/02/1974|זמר|assets/bday/Q716158.webp;עדן הראל|10/02/1976|מנחה|assets/bday/he-1485297458.webp;פנחס שטיינברג|12/02/1945|מוזיקאי ומוביל הרכב|assets/bday/Q963091.webp;אלון חרזי|13/02/1971|כדורגלן|assets/bday/Q2443694.webp;ביאטה קלרספלד|13/02/1939|עיתונאית|assets/bday/Q65113.webp;דליה פרידלנד|13/02/1935|זמרת ושחקנית|assets/bday/Q5210907.webp;יעקב רוטבליט|13/02/1945|זמר ופזמונאי|assets/bday/Q16131900.webp;ליאור מילר|13/02/1972|שחקן ודוגמן|assets/bday/Q4678393.webp;אריאל ורומן|14/02/1973|במאי|assets/bday/Q15957667.webp;שון וייסמן|14/02/1996|כדורגלן|assets/bday/Q16854411.webp;אליהו ענבל|16/02/1936|מוזיקאי|assets/bday/Q695465.webp;רינה מור|16/02/1956|דוגמנית|assets/bday/Q263526.webp;אלירן עטר|17/02/1987|כדורגלן|assets/bday/Q1983077.webp;יריב מוזר|17/02/1978|שחקן ובמאי|assets/bday/Q6887314.webp;לינור אברג׳יל|17/02/1980|שחקנית ודוגמנית|assets/bday/Q236507.webp;מורגנשטרן|17/02/1998|זמר וראפר|assets/bday/Q59194713.webp;מיקי ברקוביץ'|17/02/1954|כדורסלן|assets/bday/Q605745.webp;קלמי סבן|17/02/1980|כדורגלן|assets/bday/Q2415570.webp;אילנה אביטל|18/02/1960|זמרת ושחקנית|assets/bday/he-7693152840.webp;ביברס נאתכו|18/02/1988|כדורגלן|assets/bday/Q559910.webp;שושה גורן|18/02/1943|שחקנית|assets/bday/Q7502328.webp;דנה פרידר|19/02/1987|שחקנית|assets/bday/he-7715177475.webp;נועה כוכבא|19/02/1999|דוגמנית|assets/bday/Q109230984.webp;עידן עמדי|19/02/1988|זמר ושחקן|assets/bday/Q12410281.webp;טהוניה רובל|20/02/1988|דוגמנית|assets/bday/Q15712311.webp;לוסין גבורקיאן|21/02/1983|זמרת ומלחינה|assets/bday/Q2427797.webp;ניתאי הרשקוביץ|21/02/1988|מוזיקאי ומלחין|assets/bday/Q19667178.webp;איתי שכטר|22/02/1987|כדורגלן|assets/bday/Q715963.webp;ג׳וליאן שגרן|22/02/1940|שחקן ובמאי|assets/bday/Q6307049.webp;חיים רביבו|22/02/1972|כדורגלן|assets/bday/Q505645.webp;רות דולורס וייס|23/02/1978|זמרת ומוזיקאית|assets/bday/Q7382951.webp;אלי גוטמן|24/02/1958|כדורגלן|assets/bday/Q2916677.webp;דר זוזובסקי|24/02/1991|דוגמנית ושחקנית|assets/bday/Q17523671.webp;מעיין אשכנזי|24/02/1991|כוכבת ריאליטי|assets/bday/web-11.webp;ניצן הורוביץ|24/02/1965|עיתונאי|assets/bday/Q2916662.webp;רוני שורוק|24/02/1946|כדורגלן|assets/bday/Q2054348.webp;סמיון גרפמן|27/02/1975|מנחה|assets/bday/he-4428712698.webp;" +
@@ -1814,7 +1814,7 @@ header.site .ticker button{color:#FFE8A3!important}
           (showViews ? viewsCounterHtml("views") : "") +
           "</div>";
       }
-      /* סמל מיוחד לכל פינה — כתר לסלבס, מיקרופון למוזיקה, ברק לחדשות, עוגה לימי הולדת… */
+       
       function catIcon(cat) {
         var paths = {
           "ראשי": '<path d="M12 3.2 21 11h-2.6v9.2a.8.8 0 0 1-.8.8h-4.1v-6h-3v6H6.4a.8.8 0 0 1-.8-.8V11H3L12 3.2Z"/>',
@@ -1873,8 +1873,7 @@ header.site .ticker button{color:#FFE8A3!important}
         return '<div class="read-more-row"><button type="button" class="read-more-btn" data-article="' + article.id +
           '" aria-label="להמשך קריאה: ' + esc(article.title) + '">להמשך קריאה</button></div>';
       }
-      /* מנוע חיפוש בידור: שם סלב/כתבה/מדור/מילות מפתח, מילים נרדפות
-         (אופנה=סטייל, סרטים=קולנוע, הופעות=מוזיקה), דירוג רלוונטיות. */
+       
       var SEARCH_SYNONYMS = {
         "אופנה":"סטייל ויופי","סטייל":"סטייל ויופי","יופי":"סטייל ויופי","לוקים":"סטייל ויופי","לוק":"סטייל ויופי",
         "סרטים":"קולנוע ותיאטרון","סרט":"קולנוע ותיאטרון","קולנוע":"קולנוע ותיאטרון","תיאטרון":"קולנוע ותיאטרון","פרמיירה":"קולנוע ותיאטרון",
@@ -1952,7 +1951,7 @@ header.site .ticker button{color:#FFE8A3!important}
         var empty = list.length ? "" : '<p class="search-count" role="status">לא נמצאו כתבות — נסו שם סלב אחר, או אחד המדורים: מוזיקה, סטייל ויופי, קולנוע ותיאטרון.</p>' + hotSearchesHtml();
         return '<div class="search-tools">' + chips + suggest + empty + "</div>";
       }
-      /* הכי חם עכשיו — לפי תאריך פרסום/עדכון אחרון בכתבה */
+       
       function articleDateValue(a) {
         var best = 0, re = /(\d{1,2})\.(\d{1,2})\.(\d{2})/g, m;
         var label = a.publishedLabel || "";
@@ -1967,7 +1966,7 @@ header.site .ticker button{color:#FFE8A3!important}
           .slice().sort(function (x, y) { return articleDateValue(y) - articleDateValue(x) || y.id - x.id; })
           .slice(0, 5);
       }
-      /* הכי נקראות — דירוג לפי מוני הצפיות האמיתיים, נבדק 24.12.2026 */
+       
       var MOST_READ_IDS = [40, 27, 4, 31, 14];
       function mostReadArticles() {
         return MOST_READ_IDS.map(function (id) {
@@ -1993,7 +1992,7 @@ header.site .ticker button{color:#FFE8A3!important}
           "</div>";
       }
 
-      /* Relative time on ticker items, like mako מבזקים (לפני X דקות / שעות). */
+       
       function tickerTimeLabel(article) {
         var m = /([0-9]{1,2})\.([0-9]{1,2})\.([0-9]{2})(?:,\s*([0-9]{1,2}):([0-9]{2}))?/.exec((article && article.publishedLabel) || "");
         if (!m) return "";
@@ -2027,7 +2026,7 @@ header.site .ticker button{color:#FFE8A3!important}
         return same.sort(byDate).concat(rest.sort(byDate)).slice(0,6);
       }
 
-      /* ---------- מזג אוויר היום — תגית פוטר קטנה, תל אביב בלבד, משיכה חיה מ-Open-Meteo ---------- */
+       
       var weatherState = { status: "loading", temp: null, code: 0, isDay: 1 };
       var WEATHER_DESC = {
         0: "בהיר", 1: "בהיר בעיקר", 2: "מעונן חלקית", 3: "מעונן",
@@ -2132,11 +2131,7 @@ header.site .ticker button{color:#FFE8A3!important}
       }
 
 
-      /* ---------- מגזין סופשבוע ----------
-         מהדורת סוף שבוע כמו באתרים הגדולים: כתבת שער, בחירת העורך
-         מכל המדורים, הכי נקראות, קריאה ארוכה ומי חוגג. הבחירה
-         אוטומטית מהכתבות האחרונות, כדי שכל שישי־שבת המהדורה תהיה
-         עדכנית בלי עבודה ידנית. */
+       
       function jerusalemWeekday() {
         try {
           return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", weekday: "short" }).format(new Date());
@@ -2380,7 +2375,7 @@ header.site .ticker button{color:#FFE8A3!important}
               if (nums[i].parentNode) nums[i].parentNode.setAttribute("aria-label", "צפיות: " + label);
             }
           })
-          .catch(function () { /* eye only */ });
+          .catch(function () {   });
       }
       function googleSvg() {
         return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#232B3E" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8Z"/><path fill="#232B3E" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C3.3 21.3 7.3 24 12 24Z"/><path fill="#232B3E" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3Z"/><path fill="#232B3E" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9Z"/></svg>';
@@ -2508,9 +2503,7 @@ header.site .ticker button{color:#FFE8A3!important}
           '<div><p class="ab-name">' + au.name + '</p><p class="ab-role">' + role + '</p>' +
           '<button type="button" data-category="' + esc(a.category) + '">עוד כתבות ב' + esc(a.category) + '</button></div></aside>';
       }
-      /* Hot searches strip like the big outlets (Walla/mako sub-topic
-         rails): names from the newest articles, one tap to site search.
-         Auto-updates as new articles land; no manual list to maintain. */
+       
 
       function heatStripHtml() {
         var top = [
@@ -2550,8 +2543,7 @@ header.site .ticker button{color:#FFE8A3!important}
             return '<button type="button" data-action="topic-search" data-q="' + esc(n) + '" aria-label="חיפוש כתבות על ' + esc(n) + '">' + esc(n) + '</button>';
           }).join("") + "</nav>";
       }
-      /* Topic chips like the big outlets: category + the people named in
-         the article, each leading to more coverage on the site. */
+       
       function topicChipsHtml(a) {
         var names = [];
         function addName(raw) {
@@ -2604,7 +2596,7 @@ header.site .ticker button{color:#FFE8A3!important}
         try {
           var saved = JSON.parse(window.localStorage.getItem(key) || "null");
           if (saved && isFinite(saved.yes) && isFinite(saved.no)) data = saved;
-        } catch (e) { /* storage unavailable: vote counts for this visit only */ }
+        } catch (e) {   }
         function save() {
           try { window.localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
         }
@@ -2684,8 +2676,7 @@ header.site .ticker button{color:#FFE8A3!important}
         (document.getElementsByTagName("head")[0] || document.getElementsByTagName("body")[0]).appendChild(gc);
       }
 
-      /* Short role next to the name, each person by their field — in the
-         gallery captions and under the main photo alike. */
+       
       function personRoleHtml(person) {
         if (!person || !person.role) return "";
         return '<span class="person-role">' + esc(person.role) + "</span>";
@@ -3287,7 +3278,7 @@ header.site .ticker button{color:#FFE8A3!important}
         render();
       });
 
-      /* ---------- Menu ---------- */
+       
       var MENU_SECTIONS = [
         { title: "מדורים", items: [{ label: "ראשי", cat: "" }].concat(CATEGORIES.map(function (c) { return { label: c, cat: c }; })).concat([{ label: "ימי הולדת", page: "birthdays" }]) },
         { title: "חשוב לדעת", items: [
@@ -3410,7 +3401,7 @@ header.site .ticker button{color:#FFE8A3!important}
         document.getElementById("menu-open").setAttribute("aria-expanded", "false");
       }
 
-      /* ---------- Footer + install ---------- */
+       
       var deferredInstall = null;
       window.addEventListener("beforeinstallprompt", function (e) {
         e.preventDefault();
@@ -3463,7 +3454,7 @@ header.site .ticker button{color:#FFE8A3!important}
         });
       }
 
-      /* ---------- Wiring ---------- */
+       
       document.getElementById("logo-home").innerHTML = logoHtml(false);
       document.getElementById("logo-home").addEventListener("click", function () { state.query = ""; goHome(null); });
       var todayText = new Intl.DateTimeFormat("he-IL", {
@@ -3472,7 +3463,7 @@ header.site .ticker button{color:#FFE8A3!important}
       document.getElementById("today-label").textContent = todayText;
       var utilityDate = document.getElementById("utility-date");
       if (utilityDate) {
-        /* כמו באתרים הגדולים: תאריך לועזי קצר + תאריך עברי בראש האתר, קצר כדי שייכנס בטלפון */
+         
         try {
           var shortDate = new Intl.DateTimeFormat("he-IL", { timeZone: "Asia/Jerusalem", weekday: "long", day: "numeric", month: "numeric", year: "numeric" }).format(new Date());
           var hebrewDate = new Intl.DateTimeFormat("he-IL-u-ca-hebrew", { timeZone: "Asia/Jerusalem", day: "numeric", month: "long", year: "numeric" }).format(new Date());
@@ -3564,13 +3555,13 @@ header.site .ticker button{color:#FFE8A3!important}
         }
       });
 
-      try { renderFooter(); } catch (e) { /* static footer stays */ }
+      try { renderFooter(); } catch (e) {   }
       try {
         var _aid = Number(new URLSearchParams(location.search).get("article") || (location.hash.match(/article-(\d+)/) || [])[1]);
         if (_aid && ARTICLES.some(function (x) { return x.id === _aid; })) { state.view = "article"; state.articleId = _aid; var _a = ARTICLES.filter(function (x) { return x.id === _aid; })[0]; if (_a) updateSeo(_a); }
         else if (new URLSearchParams(location.search).get("page") === "weekend") { state.view = "page"; state.page = "weekend"; }
       } catch (e) {}
-      try { render(); } catch (e) { /* static home content stays — never an empty page */ }
+      try { render(); } catch (e) {   }
       loadWeather();
       });
     </script>
