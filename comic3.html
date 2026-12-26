@@ -15,7 +15,7 @@ button.alt{background:#16040d;color:#FFE8A3}
 .panel{border:3px solid #000;border-radius:10px;min-height:210px;padding:10px;position:relative;overflow:hidden;opacity:.18;transform:translateY(14px) scale(.98);transition:.55s}
 .panel.on{opacity:1;transform:none}
 .panel.wide{grid-column:1/-1;min-height:240px}
-.scene{font-size:64px;text-align:center;line-height:1.15;filter:drop-shadow(3px 3px 0 #0003)}
+.scene{position:relative;border:2px solid #000;border-radius:8px;overflow:hidden}.scene img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.scene .bubble{position:absolute;top:8px;right:8px;left:8px;margin:0}
 .cap{background:#fff;border:2px solid #000;border-radius:8px;padding:8px;font-size:18px;line-height:1.45;margin-top:8px}
 .bubble{background:#fff;border:3px solid #000;border-radius:22px;padding:9px 12px;font-weight:bold;font-size:18px;position:relative;margin:8px auto;max-width:92%;text-align:center}
 .bubble:after{content:"";position:absolute;bottom:-14px;right:45%;border:7px solid transparent;border-top-color:#000}
@@ -24,7 +24,7 @@ button.alt{background:#16040d;color:#FFE8A3}
 .progress{height:12px;background:#33071a;border:1px solid #F6C453;border-radius:99px;overflow:hidden;margin:10px 0}
 .bar{height:100%;background:linear-gradient(90deg,#FF008C,#F6C453,#00E5E9);width:0;transition:.4s}
 .big .cap,.big .bubble{font-size:23px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.panel{min-height:190px}.scene{font-size:56px}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.panel{min-height:190px}}
 </style></head><body>
 <header><h1>הבת של יפו — קומיקס</h1><div class="sub">ספר 3 · קומיקס זז · מדור סיפורים וקומיקס · עולם הבידור של הסלב</div></header>
 <main id="app"><nav style="text-align:center;margin:10px 0"><a href="books.html" style="color:#00E5E9;font-weight:bold">📚 למדור סיפורים וקומיקס</a> · <a href="book2.html" style="color:#FFE8A3;font-weight:bold">🎤 ספר 2</a> · <a href="/" style="color:#FF8FC7;font-weight:bold">🏠 לעמוד הבית</a></nav>
@@ -40,6 +40,7 @@ button.alt{background:#16040d;color:#FFE8A3}
 <section class="page" id="page"></section>
 <p style="text-align:center;color:#FFE8A3" id="where"></p>
 <p style="text-align:center;color:#FFE8A3">מאת רוני לוי · הבת של יפו · <a href="books.html" style="color:#00E5E9">עוד סיפורים וקומיקס במדור</a></p></main>
+<script src="comic3-imgs.js"></script>
 <script>
 const pages=[
 {title:"פרק 1: התחלה חדשה, בבית ישן",panels:[
@@ -72,7 +73,7 @@ let pg=0,shown=1,timer=null;
 function render(){
  const p=pages[pg];
  document.getElementById('page').innerHTML='<div class="chapter">'+p.title+'</div><div class="grid">'+p.panels.map((x,i)=>
- '<article class="panel '+x[0]+(i<shown?' on':'')+'"><div class="scene">'+x[1]+'</div>'+(x[3]?'<div class="bubble">'+x[3]+'</div>':'')+'<div class="cap">'+x[2]+'</div></article>').join('')+'</div>';
+ '<article class="panel '+x[0]+(i<shown?' on':'')+'"><div class="scene"><img src="'+COMIC3_IMGS[pg*4+i]+'" alt="תמונה אמיתית מהסיפור">'+(x[3]?'<div class="bubble">'+x[3]+'</div>':'')+'</div><div class="cap">'+x[2]+'</div></article>').join('')+'</div>';
  document.getElementById('where').textContent='פרק '+(pg+1)+' מתוך '+pages.length+' · פאנל '+shown+' מתוך '+p.panels.length;
  document.getElementById('bar').style.width=((pg*4+shown)/(pages.length*4)*100)+'%';
 }
