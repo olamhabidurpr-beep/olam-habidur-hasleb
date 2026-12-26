@@ -11,22 +11,22 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".weekly-poll{margin:1.4rem 0;border:2px solid #C9A44C;border-radius:1.125rem;background:linear-gradient(135deg,#16264c,#0a1329);color:#fff;padding:1.3rem 1.1rem;box-shadow:0 6px 22px rgba(10,19,41,.25)}" +
-    ".weekly-poll .wp-kicker{color:#f2d98c;font-weight:900;font-size:.85rem;margin:0}" +
+    ".weekly-poll{margin:1.4rem 0;border:2px solid #F6C453;border-radius:1.125rem;background:linear-gradient(135deg,#3A0715,#090307);color:#fff;padding:1.3rem 1.1rem;box-shadow:0 6px 22px rgba(255,0,140,.25)}" +
+    ".weekly-poll .wp-kicker{color:#FFE8A3;font-weight:900;font-size:.85rem;margin:0}" +
     ".weekly-poll h2{margin:.25rem 0 0;font-size:1.45rem;font-weight:900;line-height:1.35}" +
-    ".weekly-poll .wp-sub{color:#dbe3f2;margin:.4rem 0 0;line-height:1.6}" +
+    ".weekly-poll .wp-sub{color:#FFE8A3;margin:.4rem 0 0;line-height:1.6}" +
     ".weekly-poll .wp-opts{display:grid;gap:.7rem;margin-top:1rem}" +
     "@media(min-width:640px){.weekly-poll .wp-opts{grid-template-columns:1fr 1fr}}" +
-    ".weekly-poll .wp-opt{position:relative;overflow:hidden;text-align:right;border:1px solid rgba(232,200,122,.7);background:rgba(255,255,255,.07);color:#fff;border-radius:.9rem;padding:.9rem 1rem;font:inherit;cursor:pointer;width:100%}" +
+    ".weekly-poll .wp-opt{position:relative;overflow:hidden;text-align:right;border:1px solid rgba(0,229,233,.7);background:rgba(255,255,255,.07);color:#fff;border-radius:.9rem;padding:.9rem 1rem;font:inherit;cursor:pointer;width:100%}" +
     ".weekly-poll .wp-opt:hover{background:rgba(255,255,255,.13)}" +
     ".weekly-poll .wp-opt[disabled]{cursor:default}" +
-    ".weekly-poll .wp-bar{position:absolute;inset:0;background:rgba(212,164,55,.35);width:0;transition:width .6s ease}" +
+    ".weekly-poll .wp-bar{position:absolute;inset:0;background:rgba(255,0,140,.35);width:0;transition:width .6s ease}" +
     ".weekly-poll .wp-row{position:relative;display:flex;justify-content:space-between;align-items:center;gap:.6rem}" +
     ".weekly-poll .wp-name{font-weight:900;font-size:1.1rem}" +
-    ".weekly-poll .wp-desc{display:block;color:#dbe3f2;font-size:.85rem;font-weight:400;margin-top:.15rem}" +
-    ".weekly-poll .wp-pct{font-weight:900;color:#f2d98c;font-size:1.15rem;white-space:nowrap}" +
-    ".weekly-poll .wp-foot{color:#dbe3f2;font-size:.85rem;margin:.8rem 0 0}" +
-    ".weekly-poll .wp-mine{outline:2px solid #f2d98c}";
+    ".weekly-poll .wp-desc{display:block;color:#FFE8A3;font-size:.85rem;font-weight:400;margin-top:.15rem}" +
+    ".weekly-poll .wp-pct{font-weight:900;color:#00E5E9;font-size:1.15rem;white-space:nowrap}" +
+    ".weekly-poll .wp-foot{color:#FFE8A3;font-size:.85rem;margin:.8rem 0 0}" +
+    ".weekly-poll .wp-mine{outline:2px solid #FF008C}";
   document.head.appendChild(css);
 
   function votedFor() {
