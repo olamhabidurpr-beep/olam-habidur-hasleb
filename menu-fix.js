@@ -13,8 +13,7 @@
     ["מצעד המוזיקה השבועי", "chart.html"],
     ["מדד החום של הסלב", "heat.html"],
     ["סקרים וכיף", "fun.html"],
-    ["לוח שנה", "calendar.html"],
-    ["קיר לאהובים והגדולים שלנו", "memorial.html"]
+    ["לוח שנה", "calendar.html"]
   ];
 
   function closeFallback() {
