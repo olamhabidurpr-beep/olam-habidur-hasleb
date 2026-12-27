@@ -390,7 +390,7 @@ html += '<li><button type="button" class="rank-item" data-article="' + a.id + '"
 '<img src="' + a.image + '" alt="" loading="lazy" style="object-position:' + esc(cardPos(a)) + '" />' +
 '<span class="rank-txt"><span class="rank-title">' + esc(a.title) + "</span>" +
 '<span class="rank-meta">' + esc(a.category) + (MOST_READ_VIEWS[a.id] ? ' · <span data-rank-views="' + a.id + '">👁 ' + MOST_READ_VIEWS[a.id] + ' צפיות</span>' : "") + "</span></span></button></li>";});return html + "</ol></section>";}function hotSectionsHtml(featuredId) {
-return '<div class="hot-duo">' +
+return '<div class="hot-duo" id="most-interesting-now" style="margin:0 0 1.2rem">' +
 rankSectionHtml("🔥 הכי מעניין עכשיו", mostReadArticles()) +
 rankSectionHtml("חדש באתר", hotArticles(featuredId)) +
 "</div>";}function tickerTimeLabel(article) {
@@ -497,7 +497,7 @@ w.longReads.map(weekendCardHtml).join("") + "</div>";}html += '<section class="w
 '<span class="duo-cta">לעמוד הראשי ←</span></button></div>';app.innerHTML = html;}function renderHome() {
 var list = filteredArticles();var browsing = !state.category && !state.query.trim();var featured = browsing ? (list.filter(function (a) { return a.featured; })[0] || list[0]) : null;var rest = featured ? list.filter(function (a) { return a.id !== featured.id; }) : list;var title = state.category || (state.query.trim() ? "תוצאות חיפוש" : "החדשות החמות");var html = '<div class="section-head"' + catAttr(state.category) + '>' + (state.category ? catEmblem(state.category, "sm") : "") + '<h1>' + esc(title) + '</h1><span class="rule"></span>' +
 '<label class="sr-only" for="site-search">חיפוש כתבות</label>' +
-'<input class="search-input" id="site-search" type="search" autocomplete="off" aria-label="חיפוש סלב, כתבה או מדור" placeholder="חיפוש סלב, כתבה או מדור..." value="' + esc(state.query) + '" /></div>';if (browsing) html += tickerHtml();if (browsing) html += hotSearchesHtml();if (browsing) html += emilyHomeHtml();if (browsing) html += heatStripHtml();if (browsing) html += ratingsHtml();if (state.query.trim()) {
+'<input class="search-input" id="site-search" type="search" autocomplete="off" aria-label="חיפוש סלב, כתבה או מדור" placeholder="חיפוש סלב, כתבה או מדור..." value="' + esc(state.query) + '" /></div>';if (browsing) html += tickerHtml();if (browsing) html += hotSectionsHtml(featured ? featured.id : null);if (browsing) html += hotSearchesHtml();if (browsing) html += emilyHomeHtml();if (browsing) html += heatStripHtml();if (browsing) html += ratingsHtml();if (state.query.trim()) {
 html += '<p class="search-count" role="status">נמצאו ' + list.length + ' כתבות עבור "' + esc(state.query.trim()) + '"' +
 '<button type="button" data-action="clear-search">ניקוי חיפוש</button></p>';html += searchToolsHtml(list);}if (state.category && CATEGORY_INFO[state.category]) {
 html += '<p class="cat-lede">' + esc(CATEGORY_INFO[state.category]) + "</p>";}if (state.category === "סטייל ויופי") {
@@ -512,7 +512,7 @@ html += '<article class="card featured"' + catAttr(featured.category) + '><butto
 '<img class="hero" src="' + featured.image + '" alt="' + esc(featured.imageAlt) + '" loading="eager" fetchpriority="high" decoding="async" style="object-position:' + esc(cardPos(featured)) + '" />' +
 '<div class="pad">' + tagHtml(featured.category) +
 "<h2>" + esc(featured.title) + "</h2>" +
-'<p class="lede">' + esc(featured.lede) + "</p>" + cardMetaHtml(featured) + "</div></button>"  + readMoreHtml(featured) + "</article>";}if (browsing) html += continueStripHtml();if (browsing) html += savedStripHtml();if (browsing) html += hotSectionsHtml(featured ? featured.id : null);if (browsing) html += weekendStripHtml();if (rest.length > 0) {
+'<p class="lede">' + esc(featured.lede) + "</p>" + cardMetaHtml(featured) + "</div></button>"  + readMoreHtml(featured) + "</article>";}if (browsing) html += continueStripHtml();if (browsing) html += savedStripHtml();if (browsing) html += weekendStripHtml();if (rest.length > 0) {
 html += '<div class="section-head"><h2>' + (featured ? "עוד כתבות" : "כתבות") + '</h2><span class="rule"></span></div><div class="cards-grid">';rest.forEach(function (a) {
 html += '<article class="card mini-card"' + catAttr(a.category) + '><button type="button" data-article="' + a.id + '" aria-label="לקריאת הכתבה: ' + esc(a.title) + '">' +
 '<img src="' + a.image + '" alt="' + esc(a.imageAlt) + '" loading="lazy" decoding="async" style="object-position:' + esc(cardPos(a)) + '" />' +
