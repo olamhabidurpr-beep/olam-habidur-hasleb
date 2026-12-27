@@ -643,6 +643,7 @@ var _a0 = ARTICLES.filter(function (x) { return x.id === state.articleId; })[0];
 articleHeadHtml(a) +
 '<div class="article-views-top">' + viewsCounterHtml("views-counter") + "</div>" +
 shareRowHtml(a) +
+interestMeterHtml("interestMeter-article-" + a.id, "כמה הכתבה עניינה אתכם? הזיזו את המדד") +
 '<figure><img src="' + a.image + '" alt="' + esc(a.imageAlt) + '" loading="eager" fetchpriority="high" decoding="async" />' +
 "<figcaption>" + mainCaptionHtml(a) + "</figcaption></figure>" +
 (a.category === "קולנוע ותיאטרון" && a.youtube ? youtubeHtml(a) : "") +
@@ -668,7 +669,6 @@ var parts = p.slice(2).split("|");return "<blockquote><p>״" + esc(parts[0]) + "
 igEmbedHtml(a) +
 authorBoxHtml(a) +
 topicChipsHtml(a) +
-interestMeterHtml("interestMeter-article-" + a.id, "כמה הכתבה עניינה אתכם? הזיזו את המדד") +
 articlePollHtml(a) +
 articleActionsHtml(a) +
 contactCirclesHtml() +
