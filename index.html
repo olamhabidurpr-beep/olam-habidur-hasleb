@@ -36,6 +36,25 @@ footer.site .slogan svg{width:1.35rem;height:1.35rem;color:#00E5E9}
 .heat-card-note{margin:.7rem 0 .55rem;color:#E8C9D8;font-size:.85rem}
 .heat-card-btn{display:inline-block;padding:.55rem 1.6rem;border-radius:999px;background:linear-gradient(90deg,#FF008C,#C40072);color:#fff!important;font-weight:900;text-decoration:none;box-shadow:0 0 18px rgba(255,0,140,.5)}
 @media(max-width:380px){.heat-card-photo{width:4.7rem;height:4.7rem}.heat-card-list li:nth-child(1) .heat-card-photo{width:6.1rem;height:6.1rem}.heat-card-name{font-size:.9rem}}
+</style><style id="interest-meter-20261226">
+.interest-meter{margin:.85rem auto .35rem;max-width:34rem;padding:.8rem .95rem .7rem;border-radius:1.05rem;text-align:right;background:linear-gradient(135deg,#1c0210,#3A0715 55%,#160a14);border:1px solid rgba(246,196,83,.5);box-shadow:0 0 22px rgba(255,0,140,.22),inset 0 0 18px rgba(0,229,233,.07)}
+.interest-meter-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem}
+.interest-meter-title{color:#fff;font-weight:900;font-size:1.08rem;letter-spacing:.01em}
+.interest-meter-status{color:#FFE8A3;font-weight:900;font-size:.95rem;padding:.18rem .75rem;border-radius:999px;border:1px solid rgba(246,196,83,.65);background:rgba(246,196,83,.12);white-space:nowrap}
+.interest-meter-q{margin:0 0 .5rem;color:#FFD7EA;font-size:.92rem;text-align:right}
+.interest-range{-webkit-appearance:none;appearance:none;width:100%;height:1.7rem;background:transparent;cursor:pointer;direction:rtl;margin:0}
+.interest-range::-webkit-slider-runnable-track{height:.72rem;border-radius:999px;background:linear-gradient(to left,#00E5E9 0%,#37d8c8 28%,#F6C453 58%,#FF008C 100%);box-shadow:0 0 14px rgba(0,229,233,.45),0 0 18px rgba(255,0,140,.35);border:1px solid rgba(255,232,163,.55)}
+.interest-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:1.55rem;height:1.55rem;margin-top:-.48rem;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffffff,#FFE8A3 45%,#F6C453 75%,#C40072);border:2px solid #fff;box-shadow:0 0 16px rgba(255,232,163,.95),0 0 26px rgba(255,0,140,.65)}
+.interest-range::-moz-range-track{height:.72rem;border-radius:999px;background:linear-gradient(to left,#00E5E9 0%,#37d8c8 28%,#F6C453 58%,#FF008C 100%);border:1px solid rgba(255,232,163,.55)}
+.interest-range::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffffff,#FFE8A3 45%,#F6C453 75%,#C40072);border:2px solid #fff;box-shadow:0 0 16px rgba(255,232,163,.95)}
+.interest-range:focus-visible{outline:3px solid #00E5E9;outline-offset:3px;border-radius:999px}
+.interest-labels{display:flex;direction:rtl;margin-top:.15rem}
+.interest-labels span{flex:1 1 0;text-align:center;font-size:.86rem;font-weight:700;color:#9adfe3;padding:.15rem .05rem;border-radius:.5rem}
+.interest-labels span:nth-child(2){color:#7fe3d4}
+.interest-labels span:nth-child(3){color:#FFE8A3}
+.interest-labels span:nth-child(4){color:#ff7ab8}
+.interest-labels span.on{color:#fff;font-weight:900;text-shadow:0 0 10px rgba(255,232,163,.9)}
+@media (max-width:420px){.interest-labels span{font-size:.78rem}.interest-meter-title{font-size:1rem}}
 </style></head>
 <body>
 <a class="skip-link" href="#app">דילוג לתוכן הראשי</a>
@@ -537,9 +556,20 @@ var ytUrl = second ? a.youtube2 : a.youtube;if (!ytUrl) return "";var match = yt
 'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>' + "</section>";}function authorBoxHtml(a) {
 var au = authorFor(a.category);var roles = { "מוזיקה":"כתבת המוזיקה של עולם הבידור של הסלב — שירים, הופעות והסיפורים שמאחורי הבמה.", "סטייל ויופי":"כתבת הסטייל של עולם הבידור של הסלב — לוקים, אופנה ויופי מהשטיח האדום.", "סדרות וריאליטי":"כתב הטלוויזיה של עולם הבידור של הסלב — ריאליטי, סדרות ומה שקורה על המסך.", "קולנוע ותיאטרון":"כתבת הקולנוע של עולם הבידור של הסלב — סרטים, תיאטרון והבכורות החמות.", "דיגיטל וטרנדים":"כתב הדיגיטל של עולם הבידור של הסלב — טרנדים, רשתות ומה שכולם מדברים עליו.", "אוכל":"כתבת האוכל של עולם הבידור של הסלב — מסעדות, שפים וטעמים מהשטח.", "חדשות":"כתב החדשות של עולם הבידור של הסלב — מבזקים ועדכונים בזמן אמת." };var role = roles[a.category] || "מנהל בכיר ושותף עסקי בעולם הבידור של הסלב — כתבות עומק, תחקירים וכל מה שחם בבידור הישראלי.";return '<aside class="author-box" aria-label="על הכותב"><img src="' + au.img + '" alt="' + au.name + '" loading="lazy" decoding="async" />' +
 '<div><p class="ab-name">' + au.name + '</p><p class="ab-role">' + role + '</p>' +
-'<button type="button" data-category="' + esc(a.category) + '">עוד כתבות ב' + esc(a.category) + '</button></div></aside>';}function heatStripHtml() {
+'<button type="button" data-category="' + esc(a.category) + '">עוד כתבות ב' + esc(a.category) + '</button></div></aside>';}function interestMeterHtml(key, question) {
+var iv = 72; try { var sv = parseInt(localStorage.getItem(key), 10); if (!isNaN(sv)) iv = Math.max(0, Math.min(100, sv)); } catch (e) {}
+var ilabels = ["רק התחלנו", "מתחמם", "חם ביותר", "רותח אש!"];
+var iidx = iv < 25 ? 0 : iv < 50 ? 1 : iv < 75 ? 2 : 3;
+return '<div class="interest-meter" data-interest-key="' + key + '" aria-label="מדד העניין">' +
+'<div class="interest-meter-head"><span class="interest-meter-title">מדד העניין</span>' +
+'<span class="interest-meter-status">' + ilabels[iidx] + '</span></div>' +
+'<p class="interest-meter-q">' + question + '</p>' +
+'<input class="interest-range" type="range" min="0" max="100" step="1" value="' + iv + '" aria-label="מדד העניין, מרק התחלנו עד רותח אש" aria-valuetext="' + ilabels[iidx] + '" />' +
+'<div class="interest-labels" aria-hidden="true">' + ilabels.map(function (t, i) { return '<span' + (i === iidx ? ' class="on"' : '') + '>' + t + '</span>'; }).join("") + '</div></div>';}
+function heatStripHtml() {
 var top = [
 {id:54, name:"נרקיס ופסטיבל Q", views:9},{id:59, name:"עידו טאקו ונאיה בינשטוק", views:8},{id:64, name:"אנה זק", views:6}];
+
 return '<section class="heat-card" aria-label="מדד החום של הסלב — שלושת הלוהטים">' +
 '<div class="heat-card-top">📊 דירוג יומי · 26.12.2026</div>' +
 '<h2>🔥 מדד החום של הסלב</h2>' +
@@ -551,6 +581,7 @@ return '<li><a href="articles/' + x.id + '.html"><span class="heat-card-photo">'
 '<span class="heat-card-rank">' + (i+1) + '</span></span>' +
 '<span class="heat-card-name">' + esc(x.name) + '</span>' +
 '<span class="heat-card-views">👁 ' + x.views + ' צפיות</span></a></li>';}).join("") + '</ol>' +
+interestMeterHtml("interestMeter", "כמה מעניין אתכם היום? הזיזו את המדד") +
 '<p class="heat-card-note">הצפיות נספרות בכתבות האתר שלנו ומתעדכנות במדד החום</p>' +
 '<a class="heat-card-btn" href="heat.html">למדד החום המלא ←</a></section>';}function hotSearchesHtml() {
 var names = [];function addName(raw) {
@@ -637,6 +668,7 @@ var parts = p.slice(2).split("|");return "<blockquote><p>״" + esc(parts[0]) + "
 igEmbedHtml(a) +
 authorBoxHtml(a) +
 topicChipsHtml(a) +
+interestMeterHtml("interestMeter-article-" + a.id, "כמה הכתבה עניינה אתכם? הזיזו את המדד") +
 articlePollHtml(a) +
 articleActionsHtml(a) +
 contactCirclesHtml() +
@@ -959,6 +991,7 @@ var t=window.getSelection().toString().trim();var msg='"'+t+'" — עולם הב
 function addButtons(){
 var row=document.querySelector('.article .share-row');if(!row||row.querySelector('[data-listen-btn]'))return;var listen=document.createElement('button');listen.type='button';listen.className='share-btn';listen.setAttribute('data-listen-btn','1');listen.setAttribute('aria-label','האזנה לכתבה בקול');listen.innerHTML='<span data-listen-label>האזנה לכתבה</span>';listen.addEventListener('click',function(){
 var label=listen.querySelector('[data-listen-label]');if(!('speechSynthesis' in window)){label.textContent='האזנה לא נתמכת';return;}if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();label.textContent='האזנה לכתבה';return;}var title=document.querySelector('.article h1');var body=document.querySelector('.article .body');var text=((title?title.textContent+'. ':'')+(body?body.textContent:'')).replace(/\s+/g,' ').trim();if(!text)return;var u=new SpeechSynthesisUtterance(text);u.lang='he-IL';u.rate=0.98;var voices=window.speechSynthesis.getVoices();for(var i=0;i<voices.length;i++){if(voices[i].lang&&voices[i].lang.toLowerCase().indexOf('he')===0){u.voice=voices[i];break;}}u.onend=function(){label.textContent='האזנה לכתבה';};u.onerror=function(){label.textContent='האזנה לכתבה';};label.textContent='עצירת האזנה';window.speechSynthesis.cancel();window.speechSynthesis.speak(u);});var print=document.createElement('button');print.type='button';print.className='share-btn';print.setAttribute('aria-label','הדפסת הכתבה');print.innerHTML='<span>הדפסה</span>';print.addEventListener('click',function(){window.print();});row.appendChild(listen);row.appendChild(print);}var app=document.getElementById('app');if(app&&window.MutationObserver){var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(addButtons,60);}).observe(app,{childList:true,subtree:false});}addButtons();window.addEventListener('beforeunload',function(){if('speechSynthesis' in window)window.speechSynthesis.cancel();});})();</script>
+<script id="interest-meter-js-20261226">(function(){var labels=["רק התחלנו","מתחמם","חם ביותר","רותח אש!"];document.addEventListener("input",function(e){var r=e.target;if(!r||!r.classList||!r.classList.contains("interest-range"))return;var v=Math.max(0,Math.min(100,parseInt(r.value,10)||0));var idx=v<25?0:v<50?1:v<75?2:3;r.setAttribute("aria-valuetext",labels[idx]);var box=r.closest(".interest-meter");var st=box?box.querySelector(".interest-meter-status"):null;if(st)st.textContent=labels[idx];if(box){var spans=box.querySelectorAll(".interest-labels span");for(var i=0;i<spans.length;i++){if(i===idx)spans[i].classList.add("on");else spans[i].classList.remove("on");}}try{localStorage.setItem(box&&box.getAttribute("data-interest-key")?box.getAttribute("data-interest-key"):"interestMeter",String(v));}catch(err){}});})();</script>
 <script defer src="poll.js"></script>
 </body>
 </html>
