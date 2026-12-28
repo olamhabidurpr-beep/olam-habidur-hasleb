@@ -360,7 +360,7 @@ html += '<li><button type="button" class="rank-item" data-article="' + a.id + '"
 var shows=[
 {k:'bigbrother',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/b/ba/Ahgadol.svg/250px-Ahgadol.svg.png',n:'האח הגדול'},
 {k:'survivor',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/0/01/Survivor_Welcome_To_The_Jungle.jpg/250px-Survivor_Welcome_To_The_Jungle.jpg',n:'הישרדות'},
-{k:'vort',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/0/02/%D7%95%D7%95%D7%90%D7%A8%D7%98_%D7%A1%D7%9E%D7%9C%D7%99%D7%9C.JPG/250px-%D7%95%D7%95%D7%90%D7%A8%D7%98_%D7%A1%D7%9E%D7%9C%D7%99%D7%9C.JPG',n:'ווארט'},
+{k:'vort',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/0/02/%D7%95%D7%95%D7%90%D7%A8%D7%98_%D7%A1%D7%9E%D7%9C%D7%99%D7%9C.JPG/500px-%D7%95%D7%95%D7%90%D7%A8%D7%98_%D7%A1%D7%9E%D7%9C%D7%99%D7%9C.JPG',fit:'cover',bg:'#f1e7d0',n:'ווארט'},
 {k:'race',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/a/a7/HaMerotz_LaMillion_third_logo.jpeg/250px-HaMerotz_LaMillion_third_logo.jpeg',n:'המירוץ למיליון'},
 {k:'nextstar',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/5/50/RisingStar2024.jpg/250px-RisingStar2024.jpg',n:'הכוכב הבא'},
 {k:'masked',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/c/cd/The_Masked_Singer_Israel_logo.png/250px-The_Masked_Singer_Israel_logo.png',n:'הזמר במסכה'},
@@ -368,16 +368,16 @@ var shows=[
 {k:'rokdim',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/a/ad/Rokdim.JPG/250px-Rokdim.JPG',n:'רוקדים עם כוכבים'},
 {k:'sharks',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/1/12/%D7%94%D7%9B%D7%A8%D7%99%D7%A9%D7%99%D7%9D_2018.jpg/250px-%D7%94%D7%9B%D7%A8%D7%99%D7%A9%D7%99%D7%9D_2018.jpg',n:'הכרישים'}
 ];
-var html='<section id="show-circles-live" style="border:2px solid #F6C453;border-radius:1.125rem;background:#1a020d;padding:1rem;margin:0 0 1.2rem;color:#fff">'
+var html='<section id="show-circles-live" style="border:2px solid #F6C453;border-radius:1.125rem;background:#1a020d;padding:.65rem;margin:0 0 .9rem;color:#fff">'
 +'<div class="section-head"><h2 style="color:#fff">📺 התוכניות האהובות</h2><span class="rule"></span></div>'
 +'<p style="font-weight:800;margin:.2rem 0 .8rem">לחצו על עיגול לכתבות ולסקר, הצביעו 🗳️ ותנו לייק ❤️</p>'
-+'<div style="display:flex;gap:.7rem;overflow-x:auto">';
++'<div style="display:flex;gap:.45rem;overflow-x:auto;padding-bottom:.2rem">';
 shows.forEach(function(sh){
-html+='<div style="flex:0 0 auto;width:5.8rem;text-align:center">'
-+'<button type="button" class="show-circle" data-show="'+sh.k+'" style="width:4.6rem;height:4.6rem;padding:0;overflow:hidden;border-radius:50%;border:3px solid #F6C453;background:#3A0715;cursor:pointer;"><img src="'+sh.img+'" alt="'+sh.n+'" style="display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#101018;padding:5px;box-sizing:border-box"></button>'
-+'<div style="font-weight:900;font-size:.82rem;line-height:1.25;margin:.35rem 0 .3rem;color:#fff">'+sh.n+'</div>'
-+'<button type="button" class="show-vote" data-vote="'+sh.k+'" style="display:block;width:100%;border:2px solid #F6C453;background:#C40072;color:#fff;border-radius:999px;padding:.28rem;font-weight:900;cursor:pointer;margin-bottom:.3rem">🗳️ הצבעה</button>'
-+'<button type="button" class="show-like" data-like="'+sh.k+'" style="border:1.5px solid #FF008C;background:rgba(255,0,140,.14);color:#fff;border-radius:999px;padding:.18rem .6rem;font-weight:900;font-size:.85rem;cursor:pointer">🤍 לייק <span class="like-n">0</span></button>'
+html+='<div style="flex:0 0 auto;width:4.35rem;text-align:center">'
++'<button type="button" class="show-circle" data-show="'+sh.k+'" style="width:3.35rem;height:3.35rem;padding:0;overflow:hidden;border-radius:50%;border:2.5px solid #F6C453;background:#3A0715;cursor:pointer;"><img src="'+sh.img+'" alt="'+sh.n+'" style="display:block;width:100%;height:100%;object-fit:'+(sh.fit||'contain')+';object-position:center;background:'+(sh.bg||'#101018')+';padding:'+(sh.fit?'0':'4px')+';box-sizing:border-box"></button>'
++'<div style="font-weight:900;font-size:.72rem;line-height:1.2;margin:.25rem 0 .25rem;color:#fff">'+sh.n+'</div>'
++'<button type="button" class="show-vote" data-vote="'+sh.k+'" style="display:block;width:100%;border:2px solid #F6C453;background:#C40072;color:#fff;border-radius:999px;padding:.2rem;font-weight:900;font-size:.78rem;cursor:pointer;margin-bottom:.25rem">🗳️ הצבעה</button>'
++'<button type="button" class="show-like" data-like="'+sh.k+'" style="border:1.5px solid #FF008C;background:rgba(255,0,140,.14);color:#fff;border-radius:999px;padding:.14rem .5rem;font-weight:900;font-size:.78rem;cursor:pointer">🤍 לייק <span class="like-n">0</span></button>'
 +'</div>';
 });
 html+='</div><div id="show-panel" aria-live="polite"></div>';
