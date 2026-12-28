@@ -704,17 +704,9 @@ function eventsBoardHtml(){
 var evs=[
 {date:"2027-01-21",day:"21",month:"ינואר 2027",weekday:"יום חמישי",cat:"🎬 קולנוע",title:"״מבצע הביפרים הגדול״ יוצא לאקרנים",meta:"📍 בבתי הקולנוע · 🕘 מועד יציאה רשמי",article:89,tickets:null},
 {date:"2027-02-04",day:"4",month:"פברואר 2027",weekday:"יום חמישי",cat:"🎤 הופעה",title:"נדב חנציס — לראשונה בהיכל מנורה",meta:"📍 היכל מנורה, תל אביב · 🕘 20:45",article:92,tickets:"https://www.kupat.co.il/nadav_hanzis/2916"},
-{date:"2027-02-16",day:"16",month:"פברואר 2027",weekday:"יום שלישי",cat:"🎤 הופעה",title:"מור רביעי — היכל מנורה 360",meta:"📍 היכל מנורה, תל אביב · 🕘 20:45 · מועדים נוספים: 17–18.2",article:70,tickets:"https://www.kupat.co.il/mor_reveii/2652"}
+{date:"2027-02-16",day:"16",month:"פברואר 2027",weekday:"יום שלישי",cat:"🎤 הופעה",title:"מור רביעי — היכל מנורה 360",meta:"📍 היכל מנורה, תל אביב · 🕘 20:45 · מועדים נוספים: 17–18.2",article:70,tickets:"https://www.kupat.co.il/mor_reveii/2652"},
 {date:"2027-03-03",day:"3",month:"מרץ 2027",weekday:"יום רביעי",cat:"🎤 הופעה",title:"שרית חדד — היכל מנורה",meta:"📍 היכל מנורה, תל אביב · 🎟️ המכירה נפתחת 29.12 ב-12:00 בקופת תל אביב",article:105,tickets:null},
 ];
-function calMonth(year,month,name){
-var first=new Date(year,month,1),start=first.getDay(),days=new Date(year,month+1,0).getDate();
-var marked={};evs.forEach(function(e){var p=e.date.split("-");if(+p[0]===year&&+p[1]===month+1)marked[+p[2]]=e.title;});
-var cells="";for(var i=0;i<start;i++)cells+='<div class="cal-day empty"></div>';
-for(var d=1;d<=days;d++){cells+=marked[d]?'<div class="cal-day has" title="'+esc(marked[d])+'">'+d+'<i></i></div>':'<div class="cal-day">'+d+'</div>';}
-var legend=Object.keys(marked).map(function(d){return '<div>📌 <b>'+d+' ב'+name+'</b> — '+esc(marked[d])+'</div>';}).join("");
-return '<div class="cal-month"><div class="cal-title">📅 '+name+' <span>'+year+'</span></div><div class="cal-week"><div>א׳</div><div>ב׳</div><div>ג׳</div><div>ד׳</div><div>ה׳</div><div>ו׳</div><div>ש׳</div></div><div class="cal-days">'+cells+'</div><div class="cal-legend">'+legend+'</div></div>';
-}
 var today=new Date();today.setHours(0,0,0,0);
 var cards=evs.map(function(e){
 var a=ARTICLES.filter(function(x){return x.id===e.article;})[0]||{};
@@ -730,7 +722,7 @@ return '<article class="event-card"><div class="event-imgwrap">'+(a.image?'<img 
 '<div class="event-actions">'+(e.tickets?'<a class="event-btn tickets" href="'+e.tickets+'" target="_blank" rel="noopener">🎟️ לכרטיסים הרשמיים</a>':'')+
 '<button type="button" class="event-btn story" data-article="'+e.article+'">לכתבה שלנו ←</button></div></div></article>';
 }).join("");
-return '<section class="events-board" aria-label="לוח שנה הופעות ותיאטרון של עולם הבידור של הסלב"><div class="heat-card-top">🎟️ סמנו ביומן</div><h2>📅 לוח שנה — הופעות ותיאטרון</h2><p class="events-sub">כל המועדים החמים על לוח שנה אחד: ימים מוארים בניאון הם ימי אירוע, ומתחת כל הפרטים והכרטיסים הרשמיים.</p><div class="events-cal">'+calMonth(2027,0,"ינואר")+calMonth(2027,1,"פברואר")+calMonth(2027,2,"מרץ")+'</div><div class="events-grid">'+cards+'</div><p class="events-note">המועדים והשעות לפי אתרי המכירה הרשמיים וההפקות; ייתכנו שינויים — העמוד הרשמי של הקופה הוא הקובע. קוד קופון יתפרסם כאן רק אם היח״צ יעביר אותו אלינו.</p></section>';
+return '<section class="events-board" aria-label="לוח הופעות ותיאטרון של עולם הבידור של הסלב"><div class="heat-card-top">🎟️ סמנו ביומן</div><h2>לוח הופעות ותיאטרון</h2><p class="events-sub">ההופעות, ההצגות והבכורות שאסור לפספס — תאריך, יום, שעה, אולם וספירה לאחור, עם קישור לכרטיסים הרשמיים.</p><div class="events-grid">'+cards+'</div><p class="events-note">המועדים והשעות לפי אתרי המכירה הרשמיים וההפקות; ייתכנו שינויים — העמוד הרשמי של הקופה הוא הקובע. קוד קופון יתפרסם כאן רק אם היח״צ יעביר אותו אלינו.</p></section>';
 }
 function ratingsHtml(){var rows=[{name:"הכוכב הבא לאירוויזיון",chan:"קשת 12",pct:15.0,prev:null},{name:"ווארט",chan:"רשת 13",pct:9.6,prev:9.8},{name:"הפטריוטים",chan:"ערוץ 14",pct:6.6,prev:7.4},{name:"קופה ראשית",chan:"כאן 11",pct:5.1,prev:8.0}];var places=["מקום ראשון","מקום שני","מקום שלישי","מקום רביעי"];var max=rows[0].pct;return '<section class="ratings-card" aria-label="דירוג רייטינג — פריים טיים יום ראשון"><div class="heat-card-top">📺 רייטינג · יום ראשון 27.12.2026</div><h2>דירוג הרייטינג של עולם הבידור של הסלב</h2><p class="ratings-sub">מי ניצח את הפריים טיים? תוכניות הריאליטי והסדרות לפי אחוזי הצפייה</p><ol class="ratings-list">'+rows.map(function(x,i){var d=x.prev==null?null:(x.pct-x.prev).toFixed(1);var up=d!=null&&d>=0;return '<li><div class="ratings-row"><span><span class="ratings-place">'+places[i]+'</span> · <span class="ratings-name">'+esc(x.name)+'</span> <span class="ratings-chan">'+esc(x.chan)+'</span></span><span class="ratings-pct">'+x.pct.toFixed(1)+'%</span></div><div class="ratings-bar" role="img" aria-label="'+esc(x.name)+' '+x.pct.toFixed(1)+' אחוזי רייטינג"><div class="ratings-fill" style="width:'+Math.round(x.pct/max*100)+'%"></div></div>'+(d==null?'':'<div class="ratings-trend '+(up?'ratings-up':'ratings-down')+'">'+(up?'▲ עלייה':'▼ ירידה')+' של '+Math.abs(d)+' נקודות מול יום ראשון שעבר ('+x.prev.toFixed(1)+'%)</div>')+'</li>';}).join("")+'</ol><p class="ratings-note">הנתונים: אחוזי רייטינג של ועדת המדרוג כפי שפורסמו, בעיבוד ובניסוח שלנו. הדירוג מתעדכן אצלנו אחרי כל ערב שידורים מרכזי.</p></section>';}
 function hotSearchesHtml() {
