@@ -365,7 +365,7 @@ var shows=[
 {k:'nextstar',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/5/50/RisingStar2024.jpg/500px-RisingStar2024.jpg',n:'הכוכב הבא'},
 {k:'masked',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/c/cd/The_Masked_Singer_Israel_logo.png/500px-The_Masked_Singer_Israel_logo.png',n:'הזמר במסכה'},
 {k:'masterchef',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/1/1f/MasterChefLogo.png/500px-MasterChefLogo.png',n:'מאסטר שף'},
-{k:'rokdim',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/2/2b/Dance_Logo_Master_HD.jpg/500px-Dance_Logo_Master_HD.jpg',n:'רוקדים עם כוכבים'},
+{k:'rokdim',zoom:1.32,img:'https://thumb.wikimedia.org/wikipedia/he/thumb/2/2b/Dance_Logo_Master_HD.jpg/500px-Dance_Logo_Master_HD.jpg',n:'רוקדים עם כוכבים'},
 {k:'sharks',img:'https://thumb.wikimedia.org/wikipedia/he/thumb/1/12/%D7%94%D7%9B%D7%A8%D7%99%D7%A9%D7%99%D7%9D_2018.jpg/500px-%D7%94%D7%9B%D7%A8%D7%99%D7%A9%D7%99%D7%9D_2018.jpg',n:'הכרישים'}
 ];
 var html='<section id="show-circles-live" style="border:2px solid #F6C453;border-radius:1.125rem;background:#1a020d;padding:.65rem;margin:0 0 .9rem;color:#fff">'
@@ -374,7 +374,7 @@ var html='<section id="show-circles-live" style="border:2px solid #F6C453;border
 +'<div style="display:flex;gap:.55rem;overflow-x:auto;padding:.2rem 0 .3rem;align-items:stretch">';
 shows.forEach(function(sh){
 html+='<div style="flex:0 0 5.1rem;text-align:center;display:flex;flex-direction:column;align-items:center">'
-+'<button class="show-circle" data-show="'+sh.k+'" style="width:3.9rem;height:3.9rem;flex:0 0 auto;padding:0;overflow:hidden;border-radius:'+(sh.sq?'18%':'50%')+';border:3px solid #F6C453;background:#3A0715;cursor:pointer;"><img src="'+sh.img+'" alt="'+sh.n+'" style="display:block;width:100%;height:100%;object-fit:'+(sh.fit||'contain')+';object-position:center;background:'+(sh.bg||'#101018')+';padding:'+(sh.fit?'0':'4px')+';box-sizing:border-box"></button>'
++'<button class="show-circle" data-show="'+sh.k+'" style="width:3.9rem;height:3.9rem;padding:0;overflow:hidden;border-radius:'+(sh.sq?'18%':'50%')+';border:3px solid #F6C453;background:#3A0715;cursor:pointer;"><img src="'+sh.img+'" alt="'+sh.n+'" style="display:block;width:100%;height:100%;object-fit:'+(sh.fit||'contain')+';background:'+(sh.bg||'#101018')+';padding:'+(sh.fit?'0':'4px')+';box-sizing:border-box;transform:scale('+(sh.zoom||1)+')"></button>'
 +'<div style="font-weight:900;font-size:.95rem;line-height:1.25;margin:.4rem 0;color:#fff;width:100%;min-height:2.3rem;display:flex;align-items:center;justify-content:center">'+sh.n+'</div>'
 +'<button class="show-vote" data-vote="'+sh.k+'" style="display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:2.1rem;border:2px solid #F6C453;background:#C40072;color:#fff;border-radius:999px;padding:.3rem;font-weight:900;font-size:.9rem;cursor:pointer;margin:0 0 .35rem">🗳️ הצבעה</button>'
 +'<button class="show-like" data-like="'+sh.k+'" style="display:flex;align-items:center;justify-content:center;gap:.25rem;width:100%;box-sizing:border-box;min-height:2.1rem;border:2px solid #FF008C;background:rgba(255,0,140,.14);color:#fff;border-radius:999px;padding:.3rem;font-weight:900;font-size:.9rem;cursor:pointer;margin:0">🤍 לייק <span class="like-n">0</span></button>'
