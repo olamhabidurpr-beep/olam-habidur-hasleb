@@ -45,7 +45,7 @@
     var total = counts[0] + counts[1];
     var pcts = counts.map(function (c) { return total ? Math.round((c / total) * 100) : 0; });
     if (total && pcts[0] + pcts[1] !== 100) pcts[counts[0] >= counts[1] ? 0 : 1] += 100 - (pcts[0] + pcts[1]);
-    var showResults = !!mine;
+    var showResults = true;
     section.innerHTML =
       '<p class="wp-kicker">🗳️ הסקר השבועי של עולם הבידור של הסלב</p>' +
       "<h2>קירל או אשכנזי — מי הבחירה הנכונה לקניוני עופר?</h2>" +
@@ -61,7 +61,7 @@
       }).join("") + "</div>" +
       '<p class="wp-foot">' + (mine
         ? (total ? "סך הכול " + total.toLocaleString("he-IL") + " הצבעות עד עכשיו. תודה שהצבעתם!" : "תודה שהצבעתם!")
-        : "הצבעה אחת לכל מכשיר. התוצאות יופיעו מיד אחרי ההצבעה.") + "</p>";
+        : "הצבעה אחת לכל מכשיר. התוצאות של כולם גלויות ומתעדכנות מיד.") + "</p>";
     if (!mine) {
       var btns = section.querySelectorAll("[data-poll-opt]");
       for (var i = 0; i < btns.length; i++) {
@@ -98,7 +98,7 @@
       if (contact) app.insertBefore(section, contact); else app.appendChild(section);
     }
     render(section, [0, 0], votedFor());
-    if (votedFor()) load(section);
+    load(section);
   }
 
   function start() {
@@ -109,6 +109,199 @@
       new MutationObserver(function () {
         clearTimeout(t); t = setTimeout(ensurePoll, 120);
       }).observe(app, { childList: true });
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+
+/* תיקון לחיצות 29.12.2026 — סקרים משותפים שכולם רואים + מדידת לחיצות.
+   סקר הישרדות (8 שורדים) בעמוד הבית, סקר עניין בכתבה משותף, וספירת לחיצות מרכזיות.
+   הספירה משותפת לכל הגולשים (Abacus), ההצבעה אחת למכשיר (localStorage). */
+(function () {
+  "use strict";
+  var NS = "olam-habidur-hasleb";
+  function get(key) {
+    return fetch("https://abacus.jasoncameron.dev/get/" + NS + "/" + key)
+      .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
+      .then(function (d) { return Number(d && d.value) || 0; })
+      .catch(function () { return 0; });
+  }
+  function hit(key) {
+    return fetch("https://abacus.jasoncameron.dev/hit/" + NS + "/" + key, { keepalive: true })
+      .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
+      .then(function (d) { return Number(d && d.value) || 0; })
+      .catch(function () { return 0; });
+  }
+  function track(name, data) {
+    try {
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.va("event", { name: name, data: data || {} });
+    } catch (e) {}
+    hit("click-" + name);
+  }
+  window.ohsTrack = track;
+
+  /* ---- סקר הישרדות משותף ---- */
+  var SURVIVORS = [
+    ["shila", "שילה דורפמן", "עורכת דין פלילית"],
+    ["shimon", "שמעון וקנין", "מנהל מטבח צבאי"],
+    ["shalev", "שלו לביא", "עורך דין ואיש נדל״ן"],
+    ["linor", "לינור סביניק", "משפיענית ואשת עסקים"],
+    ["lir", "ליר עוז", "יוצרת תוכן ודוגמנית"],
+    ["eden", "עדן פלח", "מנהל בחברת נדל״ן"],
+    ["tal", "טל צידון", "מאפרת כלות ואופנה"],
+    ["gal", "גל תמם", "יוצרת תוכן"]
+  ];
+  var SV_ID = "survivor-20261229-8";
+  var SV_LS = "ohs-" + SV_ID;
+  function svMine() { try { return localStorage.getItem(SV_LS) || ""; } catch (e) { return ""; } }
+
+  function renderSurvivor(section, counts) {
+    var mine = svMine();
+    var total = counts.reduce(function (a, b) { return a + b; }, 0);
+    section.innerHTML =
+      '<p class="wp-kicker">🏝️ הקהל מציל — הישרדות</p>' +
+      "<h2>שמונה שורדים נשארו — את מי אתם מצילים?</h2>" +
+      '<p class="wp-sub">לחצו על השם שלכם. התוצאות של כולם מתעדכנות מיד, ורואים כמה הצביעו לכל אחד.</p>' +
+      '<div class="sv-grid">' + SURVIVORS.map(function (s, i) {
+        var pct = total ? Math.round((counts[i] / total) * 100) : 0;
+        return '<button type="button" class="wp-opt sv-opt' + (mine === s[0] ? " wp-mine" : "") +
+          '" data-sv="' + s[0] + '"' + (mine ? " disabled" : "") + ' aria-label="הצבעה ל' + s[1] + '">' +
+          '<span class="wp-bar" style="width:' + pct + '%"></span>' +
+          '<span class="wp-row"><span class="wp-name">' + s[1] +
+          '<span class="wp-desc">' + s[2] + (mine === s[0] ? " · ההצבעה שלכם ✓" : "") + "</span></span>" +
+          '<span class="wp-pct">' + pct + "%</span></span>" +
+          '<span class="sv-count">' + counts[i].toLocaleString("he-IL") + " הצבעות</span></button>";
+      }).join("") + "</div>" +
+      '<p class="wp-foot">' + (total
+        ? "סך הכול " + total.toLocaleString("he-IL") + " הצבעות עד עכשיו." + (mine ? " תודה שהצבעתם!" : " הצבעה אחת לכל מכשיר.")
+        : "עדיין אין הצבעות — היו הראשונים! הצבעה אחת לכל מכשיר.") +
+      " סקר של עולם הבידור של הסלב, לא קשור להפקת התוכנית.</p>";
+    if (!mine) {
+      var btns = section.querySelectorAll("[data-sv]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          var key = this.getAttribute("data-sv");
+          try { localStorage.setItem(SV_LS, key); } catch (e) {}
+          track("survivor_vote", { survivor: key });
+          hit(SV_ID + "-" + key).then(function () { loadSurvivor(section); });
+        });
+      }
+    }
+  }
+  function loadSurvivor(section) {
+    return Promise.all(SURVIVORS.map(function (s) { return get(SV_ID + "-" + s[0]); }))
+      .then(function (counts) { renderSurvivor(section, counts); });
+  }
+  function ensureSurvivor() {
+    var app = document.getElementById("app");
+    if (!app || !app.querySelector(".cards-grid") || app.querySelector(".article-body, .author-head")) return;
+    if (app.querySelector(".survivor-poll")) return;
+    var section = document.createElement("section");
+    section.className = "weekly-poll survivor-poll";
+    section.setAttribute("aria-label", "סקר הישרדות — הקהל מציל");
+    var weekly = app.querySelector(".weekly-poll:not(.survivor-poll)");
+    if (weekly && weekly.parentNode === app) app.insertBefore(section, weekly);
+    else {
+      var heads = app.querySelectorAll(".section-head");
+      var anchor = heads.length > 1 ? heads[1] : null;
+      if (anchor && anchor.parentNode === app) app.insertBefore(section, anchor);
+      else app.appendChild(section);
+    }
+    renderSurvivor(section, SURVIVORS.map(function () { return 0; }));
+    loadSurvivor(section);
+  }
+
+  /* ---- סקר עניין בכתבה — משותף ---- */
+  function articleIdFromUrl() {
+    var m = /[?&]article=(\d+)/.exec(location.search);
+    if (m) return m[1];
+    m = /articles\/(\d+)\.html/.exec(location.pathname);
+    return m ? m[1] : "";
+  }
+  function enhanceArticlePoll() {
+    var root = document.querySelector(".article-poll:not([data-shared])");
+    if (!root) return;
+    var id = articleIdFromUrl();
+    if (!id) return;
+    root.setAttribute("data-shared", "1");
+    var sub = root.querySelector(".poll-sub");
+    if (sub) sub.textContent = "הצביעו בלחיצה — התוצאות של כל הקוראים מתעדכנות מיד.";
+    var lsKey = "ohs-article-interest-" + id;
+    var mine = "";
+    try { mine = localStorage.getItem(lsKey) || ""; } catch (e) {}
+    var counts = { yes: 0, no: 0 };
+    function paint() {
+      var total = counts.yes + counts.no;
+      ["yes", "no"].forEach(function (side) {
+        var btn = root.querySelector('[data-poll="' + side + '"]');
+        if (!btn) return;
+        var pct = total ? Math.round((counts[side] / total) * 100) : 0;
+        var badge = btn.querySelector("[data-poll-badge]");
+        var pctEl = btn.querySelector("[data-poll-pct]");
+        if (badge) { badge.hidden = false; badge.textContent = counts[side].toLocaleString("he-IL"); }
+        if (pctEl) { pctEl.hidden = false; pctEl.textContent = pct + "%"; }
+        btn.classList.toggle("selected", mine === side);
+        btn.setAttribute("aria-pressed", mine === side ? "true" : "false");
+        btn.disabled = !!mine;
+      });
+      var status = root.querySelector("[data-poll-status]");
+      if (status) status.textContent = total
+        ? "סך הכול " + total.toLocaleString("he-IL") + " הצבעות של הקוראים." + (mine ? " תודה שהצבעתם!" : "")
+        : "עדיין אין הצבעות — היו הראשונים!";
+    }
+    ["yes", "no"].forEach(function (side) {
+      var btn = root.querySelector('[data-poll="' + side + '"]');
+      if (!btn) return;
+      var clone = btn.cloneNode(true);
+      btn.parentNode.replaceChild(clone, btn);
+      clone.addEventListener("click", function () {
+        if (mine) return;
+        mine = side;
+        try { localStorage.setItem(lsKey, side); } catch (e) {}
+        counts[side] += 1;
+        paint();
+        track("article_interest", { article: id, answer: side });
+        hit("article-interest-" + id + "-" + side).then(function (v) {
+          if (v) { counts[side] = v; paint(); }
+        });
+      });
+    });
+    Promise.all([get("article-interest-" + id + "-yes"), get("article-interest-" + id + "-no")])
+      .then(function (vals) { counts.yes = vals[0]; counts.no = vals[1]; paint(); });
+    paint();
+  }
+
+  /* ---- מדידת לחיצות מרכזיות ---- */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest("[data-article], .card, .cards-grid a")) track("article_open");
+    else if (t.closest(".nextprev a, .nextprev button, .related a, .related button")) track("next_article");
+    else if (t.closest('a[href*="book"], a[href*="books"]')) track("book_open");
+    else if (t.closest('a[href*="disney"]')) track("disney_open");
+    else if (t.closest('a[href*="heat.html"]')) track("heat_open");
+    else if (t.closest('a[href*="fun.html"]')) track("fun_open");
+  }, true);
+
+  var css = document.createElement("style");
+  css.textContent =
+    ".survivor-poll .sv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:1rem}" +
+    "@media(min-width:640px){.survivor-poll .sv-grid{grid-template-columns:repeat(4,1fr)}}" +
+    ".survivor-poll .sv-count{position:relative;display:block;color:#FFE8A3;font-size:.85rem;font-weight:700;margin-top:.35rem}" +
+    ".survivor-poll .wp-opt{min-height:5.2rem}";
+  document.head.appendChild(css);
+
+  function ensureAll() { ensureSurvivor(); enhanceArticlePoll(); }
+  function start() {
+    ensureAll();
+    var app = document.getElementById("app");
+    if (app && window.MutationObserver) {
+      var t = null;
+      new MutationObserver(function () {
+        clearTimeout(t); t = setTimeout(ensureAll, 150);
+      }).observe(app, { childList: true, subtree: true });
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
