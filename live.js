@@ -59,7 +59,7 @@
 
   try {
     var params = new URLSearchParams(location.search);
-    if (params.get("roni") === "hasleb-live") {
+    if (params.get("roni") === "hasleb-live" || params.get("roni") === "team") {
       localStorage.setItem(ADMIN_KEY, "1");
       params.delete("roni");
       var qs = params.toString();
@@ -67,6 +67,20 @@
     }
     if (params.get("roni") === "off") localStorage.removeItem(ADMIN_KEY);
   } catch (e) {}
+
+
+  /* בוטים וסורקים לא נספרים: מנועי חיפוש, תצוגות מקדימות, בדיקות אוטומטיות */
+  var BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|pingdom|uptime|monitor|facebookexternalhit|whatsapp|telegrambot|twitterbot|linkedinbot|discordbot|slackbot|embedly|preview|prerender|phantom|selenium|puppeteer|playwright|python-requests|curl|wget|axios|node-fetch|go-http|java\/|okhttp|scrapy|semrush|ahrefs|mj12|dotbot|bingpreview|googleother|adsbot|mediapartners/i;
+  function isBot() {
+    try {
+      if (navigator.webdriver) return true;
+      if (BOT_RE.test(navigator.userAgent || "")) return true;
+      if (document.visibilityState === "prerender") return true;
+      var h = location.hostname;
+      if (h === "localhost" || h === "127.0.0.1" || /-git-|-preview|vercel\.app$/.test(h) && h !== "olam-habidur-hasleb.vercel.app") return true;
+    } catch (e) {}
+    return false;
+  }
 
   function bucket() { return Math.floor(Date.now() / 30000); }
 
@@ -100,12 +114,12 @@
   }
 
   function hit() {
-    if (isAdmin) return; /* רוני ודניאל לא נספרים — רק צופים אמיתיים */
+    if (isAdmin || isBot()) return; /* צוות ובוטים לא נספרים — רק צופים אמיתיים */
     if (document.visibilityState !== "visible") return;
     var b = bucket();
     try {
-      if (sessionStorage.getItem(BUCKET_KEY) !== String(b)) {
-        sessionStorage.setItem(BUCKET_KEY, String(b));
+      if (localStorage.getItem(BUCKET_KEY) !== String(b)) {
+        localStorage.setItem(BUCKET_KEY, String(b));
         fetch(API + "/hit/" + NS + "/live-" + b, { keepalive: true }).catch(function () {});
       }
     } catch (e) {}
@@ -126,20 +140,26 @@
     if (place.agg) keys.push(place.agg);
     try {
       var guard = b + ":" + place.key;
-      if (sessionStorage.getItem(WHERE_BUCKET_KEY) !== guard) {
-        sessionStorage.setItem(WHERE_BUCKET_KEY, guard);
+      if (localStorage.getItem(WHERE_BUCKET_KEY) !== guard) {
+        localStorage.setItem(WHERE_BUCKET_KEY, guard);
         keys.forEach(function (k) { rawHit("where-" + b + "-" + k); });
       }
     } catch (e) {}
     var dayStamp = now.day + ":" + place.key;
     var hourStamp = now.day + pad2(now.hour) + ":" + place.key;
     try {
-      if (localStorage.getItem(PLACE_DAY_KEY) !== dayStamp) {
-        localStorage.setItem(PLACE_DAY_KEY, dayStamp);
+      var daySet = (localStorage.getItem(PLACE_DAY_KEY) || "").split(",");
+      if (daySet.indexOf(dayStamp) < 0) {
+        daySet = daySet.filter(function (x) { return x.indexOf(now.day + ":") === 0; });
+        daySet.push(dayStamp);
+        localStorage.setItem(PLACE_DAY_KEY, daySet.join(","));
         keys.forEach(function (k) { rawHit("pd-" + now.day + "-" + k); });
       }
-      if (localStorage.getItem(PLACE_HOUR_KEY) !== hourStamp) {
-        localStorage.setItem(PLACE_HOUR_KEY, hourStamp);
+      var hourSet = (localStorage.getItem(PLACE_HOUR_KEY) || "").split(",");
+      if (hourSet.indexOf(hourStamp) < 0) {
+        hourSet = hourSet.filter(function (x) { return x.indexOf(now.day + pad2(now.hour) + ":") === 0; });
+        hourSet.push(hourStamp);
+        localStorage.setItem(PLACE_HOUR_KEY, hourSet.join(","));
         keys.forEach(function (k) { rawHit("ph-" + now.day + pad2(now.hour) + "-" + k); });
       }
     } catch (e) {}
