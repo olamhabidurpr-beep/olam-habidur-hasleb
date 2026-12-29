@@ -18,7 +18,7 @@ button{width:100%;padding:16px;border:0;border-radius:14px;background:linear-gra
 <div class="hint">רמז 1: זמרת פופ ישראלית ענקית ברשתות</div>
 <div class="hint">רמז 2: עלתה לישראל מרוסיה בגיל 10, בלי לדעת מילה בעברית</div>
 <div class="hint">רמז 3: הלהיטים שלה: "לך לישון" ו"מי זאת"</div>
-<button onclick="document.getElementById('photo').classList.add('revealed');document.getElementById('answer').style.display='block';this.style.display='none'">גלו מי זאת</button>
+<button id="revealBtn" onclick="document.getElementById('photo').classList.add('revealed');document.getElementById('answer').style.display='block';this.style.display='none'">גלו מי זאת</button>
 <div id="answer"><h2>אנה זק</h2><p style="text-align:center;font-size:20px">זמרת, דוגמנית ויוצרת תוכן</p>
 <h3 style="color:#FF008C;text-align:center">חמש עובדות שלא ידעתם על אנה זק</h3>
 <div class="fact"><b>1. זק זה לא השם האמיתי.</b> היא נולדה בסוצ'י שברוסיה בשם אנה קוזנקובה, ו"זק" הוא שם במה קצר וקליט שבחרה. ב־2011, בגיל 10, עלתה עם משפחתה לישראל והשתקעה באשדוד, בלי לדעת מילה בעברית.</div>
@@ -26,4 +26,5 @@ button{width:100%;padding:16px;border:0;border-radius:14px;background:linear-gra
 <div class="fact"><b>3. על הגוף שלה היא ענתה בעצמה.</b> כשמגיבות כתבו לה שהיא רזה מדי, היא ענתה שהיא אוכלת מלא וזה פשוט הגוף שלה. ב־2020 היא גם חשפה שלקתה בשיתוק על שם בל, שגרם לשיתוק זמני בחצי מפניה, והתאוששה.</div>
 <div class="fact"><b>4. האקס המפורסם.</b> בן הזוג לשעבר שלה הוא הזמר רועי סנדלר. הם היו יחד מ־2019 ונפרדו בסוף ינואר 2023. היום היא בזוגיות עם יהונתן מרגי.</div>
 <div class="fact"><b>5. פסטיגל וסינגלים.</b> ב־2025 כיכבה ב־IMAGINE פסטיגל לצד מרגי, עם הדואט "7 דקות". ב־2026 הוציאה בין היתר את "ילד שמנת" ואת "Fix Me" עם עופר ניסים, ובאוקטובר 2026 את המיני־אלבום "גם וגם" עם ארבעה שירים.</div>
+<button onclick="document.getElementById('photo').classList.remove('revealed');document.getElementById('answer').style.display='none';document.getElementById('revealBtn').style.display='block';window.scrollTo({top:0,behavior:'smooth'})" style="background:#3d0f2b;border:2px solid #ffd700;color:#ffd700;margin-top:8px">↩ בטלו את הניחוש · נחשו מחדש</button>
 <p style="text-align:center"><a href="/">חזרה לעולם הבידור של הסלב</a></p></div></div></main></body></html>
