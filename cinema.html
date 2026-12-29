@@ -49,4 +49,4 @@ opts.forEach(function(o){var b=document.createElement('button');b.textContent=o;
 b.onclick=function(){if(localStorage.getItem('cinemaVote')===o){localStorage.removeItem('cinemaVote');msg.textContent='ההצבעה בוטלה';}else{localStorage.setItem('cinemaVote',o);msg.textContent='✓ הצבעתם: '+o+' · לחיצה נוספת מבטלת';}draw();};
 box.appendChild(b);});}
 draw();
-</script></body></html>
+</script><script defer src="live.js?v=0141"></script></body></html>
