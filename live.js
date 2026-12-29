@@ -1,5 +1,5 @@
 /* מונה צופים חי — עולם הבידור של הסלב.
-   כל מבקר נספר פעם אחת בכל חצי דקה (דלי זמן), והכפתור האדום למעלה
+   רוני ודניאל (מי שפתח את הקישור הפרטי) לא נספרים בכלל. כל צופה אמיתי נספר פעם אחת בכל חצי דקה (דלי זמן), והכפתור האדום למעלה
    נראה רק למי שפתח פעם אחת את הקישור הפרטי של רוני (?roni=hasleb-live).
    המספר הוא כמות המבקרים הפעילים בחצי הדקה האחרונה או בזו שלפניה —
    הגבוה מביניהם — כדי לא לספור אותו אדם פעמיים. */
@@ -23,7 +23,11 @@
 
   function bucket() { return Math.floor(Date.now() / 30000); }
 
+  var isAdmin = false;
+  try { isAdmin = localStorage.getItem(ADMIN_KEY) === "1"; } catch (e) {}
+
   function hit() {
+    if (isAdmin) return; /* רוני ודניאל לא נספרים — רק צופים אמיתיים */
     if (document.visibilityState !== "visible") return;
     var b = bucket();
     try {
@@ -37,8 +41,6 @@
   setInterval(hit, 10000);
   document.addEventListener("visibilitychange", hit);
 
-  var isAdmin = false;
-  try { isAdmin = localStorage.getItem(ADMIN_KEY) === "1"; } catch (e) {}
   if (!isAdmin) return;
 
   var pill = document.createElement("div");
@@ -51,7 +53,7 @@
   pill.innerHTML =
     '<span style="width:.6rem;height:.6rem;border-radius:50%;background:#fff;' +
     'box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:ohsLivePulse 1.6s infinite"></span>' +
-    "<span>צופים באתר עכשיו:</span>" +
+    "<span>צופים אמיתיים עכשיו:</span>" +
     '<span id="ohs-live-count" style="font-size:1.05rem">…</span>';
   var style = document.createElement("style");
   style.textContent =
@@ -71,7 +73,7 @@
     var b = bucket();
     Promise.all([getCount(b), getCount(b - 1)]).then(function (vals) {
       var el = document.getElementById("ohs-live-count");
-      if (el) el.textContent = String(Math.max(vals[0], vals[1], 1));
+      if (el) el.textContent = String(Math.max(vals[0], vals[1]));
     });
   }
   refresh();
