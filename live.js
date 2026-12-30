@@ -293,7 +293,89 @@
       });
   }
 
-  function renderDay(total, hours, curHour, where) {
+
+  /* הצבעות היום: שעה + כתבה/סקר + כן/לא. נרשמות מ-poll.js רק מצופים
+     אמיתיים — מכשירי צוות ובוטים מסוננים שם ולא מגיעים לכאן. */
+  var VOTE_POLLS = [
+    ["weekly-kirel", "🗳️ סקר שבועי — נועה קירל"],
+    ["weekly-ashkenazi", "🗳️ סקר שבועי — עדי אשכנזי"],
+    ["survivor-shila", "🏝️ הישרדות — שילה דורפמן"],
+    ["survivor-shimon", "🏝️ הישרדות — שמעון וקנין"],
+    ["survivor-shalev", "🏝️ הישרדות — שלו לביא"],
+    ["survivor-linor", "🏝️ הישרדות — לינור סביניק"],
+    ["survivor-lir", "🏝️ הישרדות — ליר עוז"],
+    ["survivor-eden", "🏝️ הישרדות — עדן פלח"],
+    ["survivor-tal", "🏝️ הישרדות — טל צידון"],
+    ["survivor-gal", "🏝️ הישרדות — גל תמם"]
+  ];
+  function fetchVotes(now) {
+    var hours = [], i;
+    for (i = 0; i <= now.hour; i++) hours.push(i);
+    return Promise.all(hours.map(function (h) {
+      return getCount("vote-" + now.day + pad2(h) + "-all");
+    })).then(function (totals) {
+      var total = totals.reduce(function (a, b) { return a + b; }, 0);
+      var active = hours.filter(function (h, idx) { return totals[idx] > 0; });
+      if (!active.length) return { rows: [], total: 0 };
+      var ids = Object.keys(ARTICLE_TITLES);
+      var dayKeys = [];
+      ids.forEach(function (id) {
+        dayKeys.push("voteday-" + now.day + "-art" + id + "-yes");
+        dayKeys.push("voteday-" + now.day + "-art" + id + "-no");
+      });
+      return Promise.all(dayKeys.map(getCount)).then(function (vals) {
+        var artIds = ids.filter(function (id, idx) {
+          return vals[idx * 2] > 0 || vals[idx * 2 + 1] > 0;
+        });
+        var jobs = [];
+        active.forEach(function (h) {
+          artIds.forEach(function (id) {
+            jobs.push({ hour: h, label: articleLabel(id), detail: "✅ כן",
+              key: "vote-" + now.day + pad2(h) + "-art" + id + "-yes" });
+            jobs.push({ hour: h, label: articleLabel(id), detail: "❌ לא",
+              key: "vote-" + now.day + pad2(h) + "-art" + id + "-no" });
+          });
+          VOTE_POLLS.forEach(function (vp) {
+            jobs.push({ hour: h, label: vp[1], detail: "הצבעה",
+              key: "vote-" + now.day + pad2(h) + "-" + vp[0] });
+          });
+        });
+        return Promise.all(jobs.map(function (j) { return getCount(j.key); }))
+          .then(function (jvals) {
+            var rows = [];
+            jobs.forEach(function (j, idx) {
+              if (jvals[idx] > 0) rows.push({ hour: j.hour, label: j.label,
+                detail: j.detail, count: jvals[idx] });
+            });
+            rows.sort(function (a, b) {
+              return b.hour - a.hour || b.count - a.count;
+            });
+            return { rows: rows, total: total };
+          });
+      });
+    }).catch(function () { return { rows: [], total: 0 }; });
+  }
+  function votesHtml(votes) {
+    var html = '<div style="font-weight:900;color:#F6C453;margin-top:.7rem;font-size:.92rem;white-space:nowrap">🗳️ הצבעות היום' +
+      ' <span style="background:#D90429;color:#fff;border-radius:999px;padding:.05rem .5rem;font-size:.78rem">' +
+      (votes ? votes.total : 0) + " הצבעות</span></div>";
+    if (!votes || !votes.rows.length) {
+      return html + '<div style="opacity:.75;font-weight:700;margin-top:.2rem;font-size:.82rem;line-height:1.45">' +
+        "עדיין אין הצבעות חדשות היום. נספרות מהפעלת המעקב, וצוות לא נספר — " +
+        "כל הצבעה שתופיע כאן היא מצופה אמיתי.</div>";
+    }
+    votes.rows.forEach(function (r) {
+      html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.35rem;font-weight:700;' +
+        'background:rgba(255,255,255,.06);border:1px solid rgba(246,196,83,.35);border-radius:.6rem;padding:.35rem .5rem">' +
+        '<span style="line-height:1.35"><span dir="ltr" style="color:#FFE8A3;font-weight:900">' +
+        pad2(r.hour) + ":00</span> · <b>" + r.label + "</b> · " + r.detail + "</span>" +
+        '<span style="flex:none;background:linear-gradient(180deg,#FF008C,#C40072);color:#fff;font-weight:900;' +
+        'border-radius:999px;padding:.12rem .55rem;font-size:.82rem">×' + r.count + "</span></div>";
+    });
+    return html;
+  }
+
+  function renderDay(total, hours, curHour, where, votes) {
     var peak = 0, peakHour = 0, i;
     for (i = 0; i <= curHour; i++) {
       if (hours[i] > peak) { peak = hours[i]; peakHour = i; }
@@ -335,7 +417,8 @@
       '<div style="font-size:.72rem;opacity:.85;margin-top:.45rem;line-height:1.45">בגרף: המספר <b>מעל</b> העמודה הוא מספר הצופים, והמספר <b>מתחת</b> לעמודה הוא השעה — למשל <span dir="ltr">02:00</span> זו השעה שתיים בלילה, לא עוד מונה. רוני ודניאל לא נספרים.</div>' +
       (where ? whereListHtml("👁️ עכשיו", where.now) +
                whereListHtml("🕐 בשעה זו · <span dir=\"ltr\">" + pad2(curHour) + ":00</span>", where.hour) +
-               whereListHtml("📅 היום", where.day) : "");
+               whereListHtml("📅 היום", where.day) : "") +
+      votesHtml(votes);
   }
 
   function refreshDay() {
@@ -362,9 +445,10 @@
     });
     var hourP = fetchWhere(function (k) { return "ph-" + now.day + pad2(now.hour) + "-" + k; });
     var todayP = fetchWhere(function (k) { return "pd-" + now.day + "-" + k; });
-    Promise.all([dayP, nowP, hourP, todayP]).then(function (res) {
+    var votesP = fetchVotes(now);
+    Promise.all([dayP, nowP, hourP, todayP, votesP]).then(function (res) {
       renderDay(res[0][0], res[0].slice(1), now.hour,
-        { now: res[1], hour: res[2], day: res[3] });
+        { now: res[1], hour: res[2], day: res[3] }, res[4]);
     });
   }
 

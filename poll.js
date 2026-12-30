@@ -1,3 +1,48 @@
+/* רישום הצבעות ללוח הבקרה — עולם הבידור של הסלב.
+   כל הצבעה אמיתית נרשמת עם שעה (שעון ישראל) וכתבה/סקר, כדי שרוני יראה
+   בלוח הבקרה מי הצביע, מתי ובאיזו כתבה. מכשירי צוות (מי שפתח את הקישור
+   הפרטי) ובוטים לא נספרים בכלל — לא בלוח ולא במד עצמו. */
+(function () {
+  "use strict";
+  var NS = "olam-habidur-hasleb";
+  var BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|pingdom|uptime|monitor|facebookexternalhit|whatsapp|telegrambot|twitterbot|linkedinbot|discordbot|slackbot|embedly|preview|prerender|phantom|selenium|puppeteer|playwright|python-requests|curl|wget|axios|node-fetch|go-http|java\/|okhttp|scrapy|semrush|ahrefs|mj12|dotbot|bingpreview|googleother|adsbot|mediapartners/i;
+  function isTeamOrBot() {
+    try {
+      if (localStorage.getItem("ohs-live-admin") === "1") return true;
+      if (navigator.webdriver) return true;
+      if (BOT_RE.test(navigator.userAgent || "")) return true;
+    } catch (e) {}
+    return false;
+  }
+  function israelStamp() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Jerusalem", year: "numeric", month: "2-digit",
+        day: "2-digit", hour: "2-digit", hourCycle: "h23"
+      }).formatToParts(new Date());
+      var m = {};
+      parts.forEach(function (x) { m[x.type] = x.value; });
+      return { day: m.year + m.month + m.day, hour: m.hour };
+    } catch (e) {
+      var d = new Date();
+      function p2(n) { return (n < 10 ? "0" : "") + n; }
+      return { day: "" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()), hour: p2(d.getHours()) };
+    }
+  }
+  /* kindKey: art120-yes / weekly-kirel / survivor-shila. מחזיר false אם צוות/בוט. */
+  window.ohsVoteLog = function (kindKey) {
+    if (isTeamOrBot()) return false;
+    var s = israelStamp();
+    ["vote-" + s.day + s.hour + "-all",
+     "vote-" + s.day + s.hour + "-" + kindKey,
+     "voteday-" + s.day + "-" + kindKey].forEach(function (key) {
+      fetch("https://abacus.jasoncameron.dev/hit/" + NS + "/" + key, { keepalive: true })
+        .catch(function () {});
+    });
+    return true;
+  };
+})();
+
 /* סקר שבועי — עולם הבידור של הסלב. הצבעה פעם אחת במכשיר, תוצאות באחוזים. */
 (function () {
   "use strict";
@@ -68,6 +113,8 @@
         btns[i].addEventListener("click", function () {
           var key = this.getAttribute("data-poll-opt");
           markVoted(key);
+          var counted = window.ohsVoteLog ? window.ohsVoteLog("weekly-" + key) : true;
+          if (!counted) { load(section); return; }
           api("hit", key).then(function () { return load(section); })
             .catch(function () { render(section, [key === "kirel" ? 1 : 0, key === "ashkenazi" ? 1 : 0], key); });
         });
@@ -184,6 +231,8 @@
         btns[i].addEventListener("click", function () {
           var key = this.getAttribute("data-sv");
           try { localStorage.setItem(SV_LS, key); } catch (e) {}
+          var counted = window.ohsVoteLog ? window.ohsVoteLog("survivor-" + key) : true;
+          if (!counted) { loadSurvivor(section); return; }
           track("survivor_vote", { survivor: key });
           hit(SV_ID + "-" + key).then(function () { loadSurvivor(section); });
         });
@@ -282,6 +331,13 @@
         if (mine) return;
         mine = side;
         try { localStorage.setItem(lsKey, side); } catch (e) {}
+        var counted = window.ohsVoteLog ? window.ohsVoteLog("art" + id + "-" + side) : true;
+        if (!counted) {
+          paint();
+          Promise.all([get("article-interest-" + id + "-yes"), get("article-interest-" + id + "-no")])
+            .then(function (vals) { counts.yes = vals[0]; counts.no = vals[1]; paint(); });
+          return;
+        }
         counts[side] += 1;
         paint();
         track("article_interest", { article: id, answer: side });
