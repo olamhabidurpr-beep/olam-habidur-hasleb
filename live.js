@@ -178,7 +178,7 @@
   pill.setAttribute("dir", "rtl");
   pill.title = "לוח בקרה צפיות בזמן אמת";
   pill.style.cssText =
-    "position:fixed;top:118px;right:10px;z-index:99999;display:flex;align-items:center;gap:.45rem;" +
+    "position:fixed;bottom:18px;right:10px;z-index:99999;display:flex;align-items:center;gap:.45rem;touch-action:none;user-select:none;-webkit-user-select:none;" +
     "background:#D90429;color:#fff;font-weight:900;font-size:.85rem;line-height:1;cursor:pointer;" +
     "padding:.55rem .8rem;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.45);" +
     "border:2px solid rgba(255,255,255,.85);font-family:inherit";
@@ -198,10 +198,10 @@
   var panel = document.createElement("div");
   panel.setAttribute("dir", "rtl");
   panel.style.cssText =
-    "position:fixed;top:162px;right:10px;z-index:99999;display:none;width:min(92vw,350px);" +
+    "position:fixed;bottom:118px;right:10px;z-index:99999;display:none;width:min(92vw,350px);" +
     "background:rgba(20,3,12,.97);color:#fff;border:2px solid #F6C453;border-radius:1rem;" +
     "box-shadow:0 10px 30px rgba(0,0,0,.55);padding:.85rem .95rem;font-family:inherit;" +
-    "max-height:82vh;overflow-y:auto";
+    "max-height:72vh;overflow-y:auto";
   document.body.appendChild(panel);
 
   function getCount(key) {
@@ -456,7 +456,7 @@
   var placeBadge = document.createElement("div");
   placeBadge.setAttribute("dir", "rtl");
   placeBadge.style.cssText =
-    "position:fixed;top:162px;right:10px;z-index:99998;background:rgba(20,3,12,.94);color:#fff;" +
+    "position:fixed;bottom:66px;right:10px;z-index:99998;background:rgba(20,3,12,.94);color:#fff;" +
     "border:1.5px solid #FF008C;border-radius:999px;padding:.32rem .7rem;font-weight:800;font-size:.74rem;" +
     "box-shadow:0 4px 14px rgba(0,0,0,.45);font-family:inherit;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
   placeBadge.textContent = "👁️ בודק איפה הצופים…";
@@ -484,12 +484,71 @@
   refreshPlace();
   setInterval(refreshPlace, 15000);
 
+  /* גרירה חופשית: רוני יכול להזיז את הלוח לכל מקום, והמיקום נשמר במכשיר */
+  var POS_KEY = "ohs-board-pos";
+  function clampPos(x, y, el) {
+    var w = el.offsetWidth || 200, h = el.offsetHeight || 44;
+    return [Math.max(4, Math.min(x, window.innerWidth - w - 4)),
+            Math.max(4, Math.min(y, window.innerHeight - h - 4))];
+  }
+  function placeNear() {
+    var r = pill.getBoundingClientRect();
+    var bw = placeBadge.offsetWidth || 200;
+    var bx = Math.max(4, Math.min(r.left, window.innerWidth - bw - 4));
+    placeBadge.style.left = bx + "px"; placeBadge.style.right = "auto";
+    placeBadge.style.top = Math.max(4, r.top - 42) + "px"; placeBadge.style.bottom = "auto";
+    if (panel.style.display === "block") {
+      var pw = panel.offsetWidth || 350, ph = panel.offsetHeight || 300;
+      var px = Math.max(4, Math.min(r.left, window.innerWidth - pw - 4));
+      var py = r.top - ph - 52;
+      if (py < 4) py = Math.min(r.bottom + 8, window.innerHeight - ph - 4);
+      panel.style.left = px + "px"; panel.style.right = "auto";
+      panel.style.top = Math.max(4, py) + "px"; panel.style.bottom = "auto";
+    }
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem(POS_KEY) || "null");
+    if (saved && typeof saved.x === "number") {
+      requestAnimationFrame(function () {
+        var c = clampPos(saved.x, saved.y, pill);
+        pill.style.left = c[0] + "px"; pill.style.top = c[1] + "px";
+        pill.style.right = "auto"; pill.style.bottom = "auto"; placeNear();
+      });
+    }
+  } catch (e) {}
+  var drag = null, dragged = false;
+  pill.addEventListener("pointerdown", function (ev) {
+    var r = pill.getBoundingClientRect();
+    drag = { dx: ev.clientX - r.left, dy: ev.clientY - r.top, sx: ev.clientX, sy: ev.clientY };
+    dragged = false;
+    try { pill.setPointerCapture(ev.pointerId); } catch (e) {}
+  });
+  pill.addEventListener("pointermove", function (ev) {
+    if (!drag) return;
+    if (Math.abs(ev.clientX - drag.sx) + Math.abs(ev.clientY - drag.sy) > 8) dragged = true;
+    if (!dragged) return;
+    var c = clampPos(ev.clientX - drag.dx, ev.clientY - drag.dy, pill);
+    pill.style.left = c[0] + "px"; pill.style.top = c[1] + "px";
+    pill.style.right = "auto"; pill.style.bottom = "auto";
+    placeNear();
+  });
+  pill.addEventListener("pointerup", function () {
+    if (drag && dragged) {
+      var r = pill.getBoundingClientRect();
+      try { localStorage.setItem(POS_KEY, JSON.stringify({ x: r.left, y: r.top })); } catch (e) {}
+    }
+    drag = null;
+  });
+  window.addEventListener("resize", placeNear);
+
   var open = false, dayTimer = null;
   pill.addEventListener("click", function () {
+    if (dragged) { dragged = false; return; }
     open = !open;
     panel.style.display = open ? "block" : "none";
     if (open) {
       panel.innerHTML = '<div style="font-weight:900">📊 לוח בקרה צפיות בזמן אמת — טוען…</div>';
+      placeNear();
       refreshDay();
       dayTimer = setInterval(refreshDay, 60000);
     } else if (dayTimer) {
