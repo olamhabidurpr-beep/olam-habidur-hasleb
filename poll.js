@@ -319,7 +319,9 @@
     ".nm-track{position:relative;height:1.35rem;margin-top:.75rem;border:2px solid #F6C453;border-radius:999px;background:rgba(255,255,255,.12);overflow:visible;box-shadow:inset 0 0 12px rgba(0,0,0,.7)}" +
     ".nm-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#C40072,#FF008C 55%,#F6C453);box-shadow:0 0 18px #FF008C;transition:width .7s ease}" +
     ".nm-needle{position:absolute;top:-.45rem;width:4px;height:2.2rem;border-radius:4px;background:#fff;box-shadow:0 0 12px #fff,0 0 18px #FF008C;transition:inset-inline-start .7s ease}" +
-    ".nm-scale{display:flex;justify-content:space-between;margin-top:.55rem;color:#FFE8A3;font-size:.85rem;font-weight:800}";
+    ".nm-scale{display:flex;justify-content:space-between;margin-top:.55rem;color:#FFE8A3;font-size:.85rem;font-weight:800}" +
+    ".article-poll h2{font-size:clamp(.95rem,4.8vw,1.25rem);white-space:nowrap;line-height:1.25}" +
+    ".article-poll .poll-sub{font-size:clamp(.68rem,3.4vw,.85rem);white-space:nowrap;max-width:none;line-height:1.35;margin-top:.3rem}";
   document.head.appendChild(css);
 
   function ensureAll() { ensureSurvivor(); enhanceArticlePoll(); }
