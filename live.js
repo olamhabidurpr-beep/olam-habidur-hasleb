@@ -178,7 +178,7 @@
   pill.setAttribute("dir", "rtl");
   pill.title = "לוח בקרה צפיות בזמן אמת";
   pill.style.cssText =
-    "position:fixed;top:10px;left:10px;z-index:99999;display:flex;align-items:center;gap:.45rem;" +
+    "position:fixed;top:118px;right:10px;z-index:99999;display:flex;align-items:center;gap:.45rem;" +
     "background:#D90429;color:#fff;font-weight:900;font-size:.85rem;line-height:1;cursor:pointer;" +
     "padding:.55rem .8rem;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.45);" +
     "border:2px solid rgba(255,255,255,.85);font-family:inherit";
@@ -198,7 +198,7 @@
   var panel = document.createElement("div");
   panel.setAttribute("dir", "rtl");
   panel.style.cssText =
-    "position:fixed;top:54px;left:10px;z-index:99999;display:none;width:min(92vw,350px);" +
+    "position:fixed;top:162px;right:10px;z-index:99999;display:none;width:min(92vw,350px);" +
     "background:rgba(20,3,12,.97);color:#fff;border:2px solid #F6C453;border-radius:1rem;" +
     "box-shadow:0 10px 30px rgba(0,0,0,.55);padding:.85rem .95rem;font-family:inherit;" +
     "max-height:82vh;overflow-y:auto";
@@ -456,7 +456,7 @@
   var placeBadge = document.createElement("div");
   placeBadge.setAttribute("dir", "rtl");
   placeBadge.style.cssText =
-    "position:fixed;top:54px;left:10px;z-index:99998;background:rgba(20,3,12,.94);color:#fff;" +
+    "position:fixed;top:162px;right:10px;z-index:99998;background:rgba(20,3,12,.94);color:#fff;" +
     "border:1.5px solid #FF008C;border-radius:999px;padding:.32rem .7rem;font-weight:800;font-size:.74rem;" +
     "box-shadow:0 4px 14px rgba(0,0,0,.45);font-family:inherit;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
   placeBadge.textContent = "👁️ בודק איפה הצופים…";
