@@ -7,7 +7,8 @@ module.exports = (req, res) => {
   const m = META[id];
   const title = m ? m[0] : "עולם הבידור של הסלב | חדשות בידור וסלבס";
   const desc = m && m[1] ? m[1] : "כל החדשות החמות מעולם הבידור הישראלי: סלבס, מוזיקה, סדרות וריאליטי, קולנוע ותיאטרון, סטייל ויופי.";
-  const url = "https://olam-habidur-hasleb.vercel.app/?article=" + id;
+  const url = "https://olam-habidur-hasleb.vercel.app/articles/" + id + ".html";
+  const humanUrl = "https://olam-habidur-hasleb.vercel.app/?article=" + id;
   const image = m ? "https://olam-habidur-hasleb.vercel.app/api/og-article?id=" + id : "https://olam-habidur-hasleb.vercel.app/api/og-image";
   const html = "<!doctype html><html lang=\"he\" dir=\"rtl\"><head><meta charset=\"utf-8\">"
     + "<title>" + esc(title) + " | עולם הבידור של הסלב</title>"
@@ -25,8 +26,8 @@ module.exports = (req, res) => {
     + "<meta name=\"twitter:title\" content=\"" + esc(title) + "\">"
     + "<meta name=\"twitter:description\" content=\"" + esc(desc) + "\">"
     + "<meta name=\"twitter:image\" content=\"" + image + "\">"
-    + "<script>location.replace(\"" + url + "\")</script>"
-    + "</head><body><a href=\"" + url + "\">" + esc(title) + "</a></body></html>";
+    + "<script>location.replace(\"" + humanUrl + "\")</script>"
+    + "</head><body><a href=\"" + humanUrl + "\">" + esc(title) + "</a></body></html>";
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
   res.status(200).end(html);

@@ -4,7 +4,7 @@
       "src": "/",
       "has": [
         { "type": "query", "key": "article", "value": "(?<id>\\d+)" },
-        { "type": "header", "key": "user-agent", "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|vkShare|redditbot).*" }
+        { "type": "header", "key": "user-agent", "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|vkShare|redditbot|Googlebot|bingbot).*" }
       ],
       "dest": "/api/share?id=$id",
       "check": false
