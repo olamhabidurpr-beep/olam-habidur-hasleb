@@ -69,19 +69,33 @@
   }
 
   /* --- עמוד הבית: שלושת הלוהטים --- */
+  var homeImgs = {};
+  function harvestHomeImgs() {
+    /* ARTICLES מוגדר בתוך DOMContentLoaded ולא חשוף בחוץ, לכן לוקחים
+       את התמונות מהכרטיסים שכבר מרונדרים בעמוד הבית, לפי מספר כתבה. */
+    document.querySelectorAll('[data-article] img, a[href*="article="] img, a[href^="articles/"] img').forEach(function (im) {
+      var a = im.closest('[data-article], a');
+      var href = (a && a.getAttribute("href")) || "";
+      var m = (a && a.getAttribute("data-article") ? [null, a.getAttribute("data-article")] : null) || /article=(\d+)/.exec(href) || /articles\/(\d+)\.html/.exec(href);
+      var src = im.getAttribute("src") || "";
+      if (m && src && src.indexOf("data:image") === 0 && !homeImgs[m[1]]) homeImgs[m[1]] = src;
+    });
+  }
   function applyHome() {
     if (!ranked || !ranked.length) return;
     var list = document.querySelector(".heat-card-list");
     if (!list) return;
+    harvestHomeImgs();
     var places = ["מקום ראשון", "מקום שני", "מקום שלישי"];
     var arts = window.ARTICLES || [];
     list.innerHTML = ranked.slice(0, 3).map(function (x, i) {
       var a = arts.filter(function (y) { return y.id === x.id; })[0] || {};
-      var img = a.cardImage || a.image || "";
+      var img = a.cardImage || a.image || homeImgs[String(x.id)] || "";
       return '<li><a href="articles/' + x.id + '.html" aria-label="' + places[i] + ': ' +
         esc(nameOf(x.id)) + ', ' + x.views + ' צפיות"><span class="heat-card-photo">' +
         (img ? '<img src="' + img + '" alt="' + esc(a.imageAlt || a.title || nameOf(x.id)) +
-          '" loading="lazy" decoding="async" />' : "") +
+          '" loading="lazy" decoding="async" />'
+             : '<span aria-hidden="true" style="width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;font-weight:900;color:#FFE8A3;background:linear-gradient(145deg,#FF008C,#3A0715)">' + esc(nameOf(x.id).charAt(0)) + '</span>') +
         '<span class="heat-card-rank">' + places[i] + '</span></span>' +
         '<span class="heat-card-name">' + esc(nameOf(x.id)) + '</span>' +
         '<span class="heat-card-views">👁 ' + x.views + ' צפיות</span></a></li>';
