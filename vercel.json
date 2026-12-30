@@ -1,53 +1,23 @@
 {
-  "rewrites": {
-    "beforeFiles": [
-      {
-        "source": "/",
-        "has": [
-          {
-            "type": "query",
-            "key": "article",
-            "value": "(?<id>\\d+)"
-          },
-          {
-            "type": "header",
-            "key": "user-agent",
-            "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|vkShare|redditbot).*"
-          }
-        ],
-        "destination": "/api/share?id=:id"
-      },
-      {
-        "source": "/articles/:id(\\d+).html",
-        "has": [
-          {
-            "type": "header",
-            "key": "user-agent",
-            "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|vkShare|redditbot).*"
-          }
-        ],
-        "destination": "/api/share?id=:id"
-      }
-    ]
-  },
-  "headers": [
+  "rewrites": [
     {
       "source": "/",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache, must-revalidate"
-        }
-      ]
+      "has": [
+        { "type": "query", "key": "article", "value": "(?<id>\\d+)" },
+        { "type": "header", "key": "user-agent", "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|vkShare|redditbot).*" }
+      ],
+      "destination": "/api/share?id=:id"
     },
     {
-      "source": "/index.html",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache, must-revalidate"
-        }
-      ]
+      "source": "/articles/:id(\\d+).html",
+      "has": [
+        { "type": "header", "key": "user-agent", "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|vkShare|redditbot).*" }
+      ],
+      "destination": "/api/share?id=:id"
     }
+  ],
+  "headers": [
+    { "source": "/", "headers": [{ "key": "Cache-Control", "value": "no-cache, must-revalidate" }] },
+    { "source": "/index.html", "headers": [{ "key": "Cache-Control", "value": "no-cache, must-revalidate" }] }
   ]
 }
