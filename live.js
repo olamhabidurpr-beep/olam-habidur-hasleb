@@ -288,25 +288,34 @@
     var bars = "";
     for (i = 0; i <= curHour; i++) {
       var h = Math.max(4, Math.round((hours[i] / max) * 72));
-      var label = (i % 3 === 0 || i === curHour) ? pad2(i) : "";
+      var label = (i % 3 === 0 || i === curHour) ? pad2(i) + ":00" : "";
       bars +=
         '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0">' +
         '<span style="font-size:.62rem;font-weight:800;color:#FFE8A3">' + (hours[i] || "") + "</span>" +
         '<div style="width:72%;height:' + h + 'px;border-radius:4px 4px 0 0;' +
         "background:linear-gradient(180deg,#FF008C,#C40072);" +
         (i === peakHour && peak > 0 ? "outline:2px solid #F6C453;" : "") + '"></div>' +
-        '<span style="font-size:.6rem;opacity:.75;margin-top:2px">' + label + "</span></div>";
+        '<span dir="ltr" style="font-size:.58rem;opacity:.85;margin-top:2px;white-space:nowrap">' + label + "</span></div>";
     }
+    var liveEl = document.getElementById("ohs-live-count");
+    var liveNow = liveEl ? liveEl.textContent : "…";
     panel.innerHTML =
       '<div style="font-weight:900;font-size:1rem;color:#F6C453">📈 מהלך היום</div>' +
-      '<div style="margin-top:.45rem;font-weight:800">סך הכול היום: ' + total + " צופים אמיתיים</div>" +
+      '<div style="display:flex;gap:.5rem;margin-top:.5rem">' +
+      '<div style="flex:1;background:rgba(217,4,41,.28);border:1px solid rgba(255,255,255,.35);border-radius:.7rem;padding:.45rem;text-align:center">' +
+      '<div style="font-size:.72rem;font-weight:800">🔴 עכשיו באתר</div>' +
+      '<div style="font-size:1.35rem;font-weight:900">' + liveNow + " צופים</div></div>" +
+      '<div style="flex:1;background:rgba(246,196,83,.16);border:1px solid rgba(246,196,83,.55);border-radius:.7rem;padding:.45rem;text-align:center">' +
+      '<div style="font-size:.72rem;font-weight:800">📅 סך הכול היום</div>' +
+      '<div style="font-size:1.35rem;font-weight:900">' + total + " צופים</div></div></div>" +
       '<div style="margin-top:.2rem;font-weight:800">שיא היום: ' + peak + " צופים בשעה " + pad2(peakHour) + ":00</div>" +
       '<div style="margin-top:.2rem;font-weight:800">המגמה עכשיו: ' + trend + "</div>" +
-      '<div style="display:flex;align-items:flex-end;gap:2px;height:104px;margin-top:.6rem;' +
+      '<div style="font-weight:900;color:#F6C453;margin-top:.7rem">🕐 צופים לפי שעה</div>' +
+      '<div style="display:flex;align-items:flex-end;gap:2px;height:104px;margin-top:.35rem;' +
       'border-bottom:2px solid rgba(255,255,255,.35);padding-bottom:2px">' + bars + "</div>" +
-      '<div style="font-size:.72rem;opacity:.75;margin-top:.45rem">כל עמודה היא שעה ביום. רוני ודניאל לא נספרים.</div>' +
+      '<div style="font-size:.72rem;opacity:.85;margin-top:.45rem;line-height:1.45">בגרף: המספר <b>מעל</b> העמודה הוא מספר הצופים, והמספר <b>מתחת</b> לעמודה הוא השעה — למשל <span dir="ltr">02:00</span> זו השעה שתיים בלילה, לא עוד מונה. רוני ודניאל לא נספרים.</div>' +
       (where ? whereListHtml("👁️ איפה הם עכשיו", where.now) +
-               whereListHtml("🕐 איפה היו בשעה הזו (" + pad2(curHour) + ":00)", where.hour) +
+               whereListHtml("🕐 איפה היו בשעה הזו (<span dir=\"ltr\">" + pad2(curHour) + ":00–" + pad2(curHour) + ":59</span>)", where.hour) +
                whereListHtml("📅 איפה היו היום", where.day) : "");
   }
 
