@@ -1,33 +1,35 @@
 {
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "article",
-          "value": "(?<id>\\d+)"
-        },
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest).*"
-        }
-      ],
-      "destination": "/api/share?id=:id"
-    },
-    {
-      "source": "/articles/:id(\\d+).html",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest).*"
-        }
-      ],
-      "destination": "/api/share?id=:id"
-    }
-  ],
+  "rewrites": {
+    "beforeFiles": [
+      {
+        "source": "/",
+        "has": [
+          {
+            "type": "query",
+            "key": "article",
+            "value": "(?<id>\\d+)"
+          },
+          {
+            "type": "header",
+            "key": "user-agent",
+            "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|vkShare|redditbot).*"
+          }
+        ],
+        "destination": "/api/share?id=:id"
+      },
+      {
+        "source": "/articles/:id(\\d+).html",
+        "has": [
+          {
+            "type": "header",
+            "key": "user-agent",
+            "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|vkShare|redditbot).*"
+          }
+        ],
+        "destination": "/api/share?id=:id"
+      }
+    ]
+  },
   "headers": [
     {
       "source": "/",

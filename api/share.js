@@ -19,13 +19,13 @@ module.exports = (req, res) => {
     + "<meta property=\"og:title\" content=\"" + esc(title) + "\">"
     + "<meta property=\"og:description\" content=\"" + esc(desc) + "\">"
     + "<meta property=\"og:url\" content=\"" + url + "\">"
-    + "<meta property=\"og:image\" content=\"" + image + "\">"
+    + "<meta property=\"og:image\" content=\"" + image + "\">" + "<meta property=\"og:image:type\" content=\"image/jpeg\">"
     + "<meta property=\"og:image:alt\" content=\"" + esc(title) + "\">"
     + "<meta name=\"twitter:card\" content=\"summary_large_image\">"
     + "<meta name=\"twitter:title\" content=\"" + esc(title) + "\">"
     + "<meta name=\"twitter:description\" content=\"" + esc(desc) + "\">"
     + "<meta name=\"twitter:image\" content=\"" + image + "\">"
-    + "<meta http-equiv=\"refresh\" content=\"0;url=" + url + "\">"
+    + "<script>location.replace(\"" + url + "\")</script>"
     + "</head><body><a href=\"" + url + "\">" + esc(title) + "</a></body></html>";
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
