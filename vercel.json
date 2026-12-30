@@ -1,23 +1,24 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "/",
       "has": [
         { "type": "query", "key": "article", "value": "(?<id>\\d+)" },
         { "type": "header", "key": "user-agent", "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|vkShare|redditbot).*" }
       ],
-      "destination": "/api/share?id=:id"
+      "dest": "/api/share?id=$id",
+      "check": false
     },
     {
-      "source": "/articles/:id(\\d+).html",
+      "src": "/articles/(\\d+)\\.html",
       "has": [
         { "type": "header", "key": "user-agent", "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|vkShare|redditbot).*" }
       ],
-      "destination": "/api/share?id=:id"
-    }
-  ],
-  "headers": [
-    { "source": "/", "headers": [{ "key": "Cache-Control", "value": "no-cache, must-revalidate" }] },
-    { "source": "/index.html", "headers": [{ "key": "Cache-Control", "value": "no-cache, must-revalidate" }] }
+      "dest": "/api/share?id=$1",
+      "check": false
+    },
+    { "src": "/", "headers": { "Cache-Control": "no-cache, must-revalidate" }, "continue": true },
+    { "src": "/index.html", "headers": { "Cache-Control": "no-cache, must-revalidate" }, "continue": true },
+    { "handle": "filesystem" }
   ]
 }
