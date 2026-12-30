@@ -204,11 +204,54 @@
     "max-height:72vh;max-height:calc(100dvh - 170px);overflow-y:auto;-webkit-overflow-scrolling:touch";
   document.body.appendChild(panel);
 
+  /* תיקון תקיעת הלוח (30.12.2026): שירות המונה איטי (~שנייה לבקשה),
+     והלוח ביקש מאות מונים בבת אחת — הדפדפן נתקע והתצוגה קפצה.
+     עכשיו: מטמון קצר, איחוד בקשות זהות, תור מוגבל וזמן קצוב לכל בקשה. */
+  var countCache = {}, countFlight = {}, countQueue = [], countActive = 0;
+  function pumpCounts() {
+    while (countActive < 8 && countQueue.length) {
+      var job = countQueue.shift();
+      countActive++;
+      job();
+    }
+  }
   function getCount(key) {
-    return fetch(API + "/get/" + NS + "/" + key)
-      .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
-      .then(function (j) { return (j && typeof j.value === "number") ? j.value : 0; })
-      .catch(function () { return 0; });
+    var nowMs = Date.now();
+    var cached = countCache[key];
+    if (cached && nowMs - cached.at < 45000) return Promise.resolve(cached.value);
+    if (countFlight[key]) return countFlight[key];
+    var promise = new Promise(function (resolve) {
+      countQueue.push(function () {
+        var done = false;
+        function finish(v) {
+          if (done) return;
+          done = true;
+          countActive--;
+          delete countFlight[key];
+          countCache[key] = { value: v, at: Date.now() };
+          resolve(v);
+          pumpCounts();
+        }
+        var ctrl = null, timer = null;
+        try {
+          ctrl = new AbortController();
+          timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 7000);
+        } catch (e) {}
+        fetch(API + "/get/" + NS + "/" + key, ctrl ? { signal: ctrl.signal } : {})
+          .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
+          .then(function (j) {
+            if (timer) clearTimeout(timer);
+            finish((j && typeof j.value === "number") ? j.value : 0);
+          })
+          .catch(function () {
+            if (timer) clearTimeout(timer);
+            finish(cached ? cached.value : 0);
+          });
+      });
+      pumpCounts();
+    });
+    countFlight[key] = promise;
+    return promise;
   }
 
   function refresh() {
@@ -375,6 +418,8 @@
     return html;
   }
 
+  var lastPanelHtml = "", hasDetails = false;
+  try { lastPanelHtml = sessionStorage.getItem("ohs-board-html") || ""; } catch (e) {}
   function renderDay(total, hours, curHour, where, votes) {
     var peak = 0, peakHour = 0, i;
     for (i = 0; i <= curHour; i++) {
@@ -400,7 +445,7 @@
     }
     var liveEl = document.getElementById("ohs-live-count");
     var liveNow = liveEl ? liveEl.textContent : "…";
-    panel.innerHTML =
+    var newHtml =
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem">' +
       '<span style="font-weight:900;font-size:1rem;color:#F6C453">📊 לוח בקרה צפיות בזמן אמת</span>' +
       '<span data-ohs-close="1" style="flex:none;background:#D90429;color:#fff;font-weight:900;border-radius:999px;padding:.3rem .7rem;cursor:pointer">✕ סגור</span></div>' +
@@ -420,10 +465,21 @@
       (where ? whereListHtml("👁️ עכשיו", where.now) +
                whereListHtml("🕐 בשעה זו · <span dir=\"ltr\">" + pad2(curHour) + ":00</span>", where.hour) +
                whereListHtml("📅 היום", where.day) : "") +
-      votesHtml(votes);
+      (where ? votesHtml(votes)
+             : '<div style="font-weight:800;opacity:.85;margin-top:.6rem">⏳ טוען איפה הצופים נמצאים…</div>');
+    if (newHtml !== lastPanelHtml) {
+      var keepScroll = panel.scrollTop;
+      panel.innerHTML = newHtml;
+      panel.scrollTop = keepScroll;
+      lastPanelHtml = newHtml;
+      if (where) { hasDetails = true; try { sessionStorage.setItem("ohs-board-html", newHtml); } catch (e) {} }
+    }
   }
 
+  var dayRefreshing = false;
   function refreshDay() {
+    if (dayRefreshing) return;
+    dayRefreshing = true;
     var now = israelNow();
     var b = bucket();
     var keys = ["day-" + now.day];
@@ -448,10 +504,19 @@
     var hourP = fetchWhere(function (k) { return "ph-" + now.day + pad2(now.hour) + "-" + k; });
     var todayP = fetchWhere(function (k) { return "pd-" + now.day + "-" + k; });
     var votesP = fetchVotes(now);
+    /* קודם מציירים את הליבה (סך היום + גרף) מיד, בלי לחכות למאות
+       בדיקות המיקום — ככה הלוח לא נתקע על "טוען". */
+    var core = null, details = null;
+    dayP.then(function (vals) {
+      core = vals;
+      if (!details && !hasDetails) renderDay(vals[0], vals.slice(1), now.hour, null, null);
+    });
     Promise.all([dayP, nowP, hourP, todayP, votesP]).then(function (res) {
+      details = res;
       renderDay(res[0][0], res[0].slice(1), now.hour,
         { now: res[1], hour: res[2], day: res[3] }, res[4]);
-    });
+    }).then(function () { dayRefreshing = false; },
+            function () { dayRefreshing = false; });
   }
 
   /* תג פרטי באתר עצמו: כמה צופים אמיתיים נמצאים פיזית במקום הזה עכשיו, וכמה היו בו היום */
@@ -495,7 +560,8 @@
     open = (typeof force === "boolean") ? force : !open;
     panel.style.display = open ? "block" : "none";
     if (open) {
-      panel.innerHTML = '<div style="font-weight:900">📊 לוח בקרה צפיות בזמן אמת — טוען…</div>';
+      panel.innerHTML = lastPanelHtml ||
+        '<div style="font-weight:900">📊 לוח בקרה צפיות בזמן אמת — טוען…</div>';
       panel.scrollTop = 0;
       refreshDay();
       dayTimer = setInterval(refreshDay, 60000);
