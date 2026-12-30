@@ -243,14 +243,14 @@
       else if (r.kind === "home") atHome += r.count;
       else inCorners += r.count;
     });
-    var html = '<div style="font-weight:900;color:#F6C453;margin-top:.7rem">' + title +
+    var html = '<div style="font-weight:900;color:#F6C453;margin-top:.55rem;font-size:.92rem;white-space:nowrap">' + title +
       ' <span style="background:#D90429;color:#fff;border-radius:999px;padding:.05rem .5rem;font-size:.78rem">' +
       total + " צופים</span></div>";
     if (!rows.length) {
       return html + '<div style="opacity:.75;font-weight:700;margin-top:.2rem">אין צופים אמיתיים כרגע</div>';
     }
     html += '<div style="font-size:.74rem;font-weight:800;opacity:.92;margin-top:.25rem">' +
-      "📰 בכתבות: " + inArticles + " · 🏠 בעמוד הבית: " + atHome + " · 🎲 בפינות ובמשחקים: " + inCorners + "</div>";
+      "📰 כתבות " + inArticles + " · 🏠 בית " + atHome + " · 🎲 פינות " + inCorners + "</div>";
     rows.forEach(function (r, i) {
       html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.35rem;font-weight:700;' +
         'background:rgba(255,255,255,.06);border:1px solid rgba(246,196,83,.35);border-radius:.6rem;padding:.35rem .5rem">' +
@@ -333,9 +333,9 @@
       '<div style="display:flex;align-items:flex-end;gap:2px;height:104px;margin-top:.35rem;' +
       'border-bottom:2px solid rgba(255,255,255,.35);padding-bottom:2px">' + bars + "</div>" +
       '<div style="font-size:.72rem;opacity:.85;margin-top:.45rem;line-height:1.45">בגרף: המספר <b>מעל</b> העמודה הוא מספר הצופים, והמספר <b>מתחת</b> לעמודה הוא השעה — למשל <span dir="ltr">02:00</span> זו השעה שתיים בלילה, לא עוד מונה. רוני ודניאל לא נספרים.</div>' +
-      (where ? whereListHtml("👁️ איפה הם עכשיו", where.now) +
-               whereListHtml("🕐 איפה היו בשעה הזו (<span dir=\"ltr\">" + pad2(curHour) + ":00–" + pad2(curHour) + ":59</span>)", where.hour) +
-               whereListHtml("📅 איפה היו היום", where.day) : "");
+      (where ? whereListHtml("👁️ עכשיו", where.now) +
+               whereListHtml("🕐 בשעה זו · <span dir=\"ltr\">" + pad2(curHour) + ":00</span>", where.hour) +
+               whereListHtml("📅 היום", where.day) : "");
   }
 
   function refreshDay() {
