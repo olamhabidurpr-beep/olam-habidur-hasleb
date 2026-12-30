@@ -228,6 +228,18 @@
     root.setAttribute("data-shared", "1");
     var sub = root.querySelector(".poll-sub");
     if (sub) sub.textContent = "הצביעו בלחיצה — התוצאות של כל הקוראים מתעדכנות מיד.";
+    var h2 = root.querySelector("h2");
+    if (h2) h2.textContent = "🔥 מד העניין של עולם הבידור של הסלב";
+    if (!root.querySelector(".neon-meter")) {
+      var meter = document.createElement("div");
+      meter.className = "neon-meter";
+      meter.setAttribute("role", "img");
+      meter.innerHTML = '<div class="nm-top"><span class="nm-label">עדיין אין הצבעות</span><span class="nm-pct">0%</span></div>' +
+        '<div class="nm-track"><div class="nm-fill"></div><div class="nm-needle"></div></div>' +
+        '<div class="nm-scale"><span>קר</span><span>מתחמם</span><span>חם</span><span>לוהט 🔥</span></div>';
+      var circles = root.querySelector(".poll-circles");
+      if (circles) root.insertBefore(meter, circles); else root.appendChild(meter);
+    }
     var lsKey = "ohs-article-interest-" + id;
     var mine = "";
     try { mine = localStorage.getItem(lsKey) || ""; } catch (e) {}
@@ -250,6 +262,16 @@
       if (status) status.textContent = total
         ? "סך הכול " + total.toLocaleString("he-IL") + " הצבעות של הקוראים." + (mine ? " תודה שהצבעתם!" : "")
         : "עדיין אין הצבעות — היו הראשונים!";
+      var yesPct = total ? Math.round((counts.yes / total) * 100) : 0;
+      var label = !total ? "עדיין אין הצבעות" : yesPct >= 85 ? "לוהט 🔥" : yesPct >= 65 ? "חם" : yesPct >= 40 ? "מתחמם" : "קר";
+      var fill = root.querySelector(".nm-fill"), needle = root.querySelector(".nm-needle");
+      var nmPct = root.querySelector(".nm-pct"), nmLabel = root.querySelector(".nm-label");
+      var meterEl = root.querySelector(".neon-meter");
+      if (fill) fill.style.width = yesPct + "%";
+      if (needle) needle.style.insetInlineStart = "calc(" + yesPct + "% - 2px)";
+      if (nmPct) nmPct.textContent = yesPct + "% אמרו כן";
+      if (nmLabel) nmLabel.textContent = label;
+      if (meterEl) meterEl.setAttribute("aria-label", "מד העניין: " + yesPct + " אחוז אמרו כן, " + label);
     }
     ["yes", "no"].forEach(function (side) {
       var btn = root.querySelector('[data-poll="' + side + '"]');
@@ -290,7 +312,14 @@
     ".survivor-poll .sv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:1rem}" +
     "@media(min-width:640px){.survivor-poll .sv-grid{grid-template-columns:repeat(4,1fr)}}" +
     ".survivor-poll .sv-count{position:relative;display:block;color:#FFE8A3;font-size:.85rem;font-weight:700;margin-top:.35rem}" +
-    ".survivor-poll .wp-opt{min-height:5.2rem}";
+    ".survivor-poll .wp-opt{min-height:5.2rem}" +
+    ".neon-meter{max-width:30rem;margin:1.3rem auto .2rem;padding:1rem 1rem .8rem;border:2px solid #FF008C;border-radius:1.1rem;background:radial-gradient(120% 160% at 50% 0%,rgba(255,0,140,.35),rgba(9,3,7,.9) 65%);box-shadow:0 0 22px rgba(255,0,140,.55),inset 0 0 18px rgba(246,196,83,.25)}" +
+    ".nm-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;color:#FFE8A3;font-weight:900}" +
+    ".nm-label{font-size:1.25rem;text-shadow:0 0 12px #FF008C}.nm-pct{color:#fff;text-shadow:0 0 10px #F6C453;white-space:nowrap}" +
+    ".nm-track{position:relative;height:1.35rem;margin-top:.75rem;border:2px solid #F6C453;border-radius:999px;background:rgba(255,255,255,.12);overflow:visible;box-shadow:inset 0 0 12px rgba(0,0,0,.7)}" +
+    ".nm-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#C40072,#FF008C 55%,#F6C453);box-shadow:0 0 18px #FF008C;transition:width .7s ease}" +
+    ".nm-needle{position:absolute;top:-.45rem;width:4px;height:2.2rem;border-radius:4px;background:#fff;box-shadow:0 0 12px #fff,0 0 18px #FF008C;transition:inset-inline-start .7s ease}" +
+    ".nm-scale{display:flex;justify-content:space-between;margin-top:.55rem;color:#FFE8A3;font-size:.85rem;font-weight:800}";
   document.head.appendChild(css);
 
   function ensureAll() { ensureSurvivor(); enhanceArticlePoll(); }
