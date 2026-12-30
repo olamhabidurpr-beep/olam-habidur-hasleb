@@ -204,51 +204,57 @@
     "max-height:72vh;max-height:calc(100dvh - 170px);overflow-y:auto;-webkit-overflow-scrolling:touch";
   document.body.appendChild(panel);
 
-  /* תיקון שורש (30.12.2026 16:57): הלוח ביקש מאות מונים בנפרד
-     משירות חיצוני איטי, ולכן נתקע והמספרים נעלמו וחזרו.
-     מעכשיו כל הבקשות שיוצאות יחד מתאחדות לבקשה אחת לשרת שלנו
-     (/api/counters), עם מטמון קצר. מספר שכבר נראה לא נמחק לעולם
-     בגלל בקשה שנכשלה — נשאר האחרון הידוע. */
-  var countCache = {}, countFlight = {}, batchKeys = [], batchTimer = null;
-  function flushBatch() {
-    batchTimer = null;
-    var all = batchKeys; batchKeys = [];
-    if (!all.length) return;
-    for (var c = 0; c < all.length; c += 100) sendChunk(all.slice(c, c + 100));
+  /* תיקון שורש (30.12.2026 16:57): שירות המונה מגביל ל-30 בקשות
+     ל-10 שניות לכל כתובת. הלוח שלח מאות בבת אחת, קיבל חסימות,
+     נתקע והמספרים נעלמו וחזרו. מעכשיו: בקשות בקצב בטוח מתחת
+     למגבלה, מטמון ארוך, ומספר שכבר נראה לא נמחק בגלל כשל. */
+  var countCache = {}, countFlight = {}, paceQueue = [], paceTimer = null, lastStart = 0;
+  try {
+    var savedCounts = JSON.parse(localStorage.getItem("ohs-count-cache") || "{}");
+    Object.keys(savedCounts).forEach(function (k) { countCache[k] = savedCounts[k]; });
+  } catch (e) {}
+  function saveCounts() {
+    try { localStorage.setItem("ohs-count-cache", JSON.stringify(countCache)); } catch (e) {}
   }
-  function sendChunk(keys) {
-    var url = "/api/counters?keys=" + keys.map(encodeURIComponent).join(",");
-    fetch(url).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        var values = (j && j.values) || {};
-        keys.forEach(function (key) {
-          var v = values[key];
-          var prev = countCache[key] ? countCache[key].value : 0;
-          if (typeof v !== "number" || !isFinite(v)) v = prev;
-          countCache[key] = { value: v, at: Date.now() };
-          var waiters = countFlight[key] || [];
-          delete countFlight[key];
-          waiters.forEach(function (resolve) { resolve(v); });
-        });
-      })
-      .catch(function () {
-        keys.forEach(function (key) {
-          var prev = countCache[key] ? countCache[key].value : 0;
-          var waiters = countFlight[key] || [];
-          delete countFlight[key];
-          waiters.forEach(function (resolve) { resolve(prev); });
-        });
-      });
+  function pumpPace() {
+    if (paceTimer || !paceQueue.length) return;
+    var wait = Math.max(0, 400 - (Date.now() - lastStart));
+    paceTimer = setTimeout(function () {
+      paceTimer = null;
+      var job = paceQueue.shift();
+      if (!job) return;
+      lastStart = Date.now();
+      job();
+      pumpPace();
+    }, wait);
   }
   function getCount(key) {
     var cached = countCache[key];
-    if (cached && Date.now() - cached.at < 20000) return Promise.resolve(cached.value);
-    return new Promise(function (resolve) {
-      if (!countFlight[key]) { countFlight[key] = []; batchKeys.push(key); }
-      countFlight[key].push(resolve);
-      if (!batchTimer) batchTimer = setTimeout(flushBatch, 60);
+    if (cached && Date.now() - cached.at < 60000) return Promise.resolve(cached.value);
+    if (countFlight[key]) return countFlight[key];
+    var promise = new Promise(function (resolve) {
+      paceQueue.push(function () {
+        fetch(API + "/get/" + NS + "/" + key)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            var v = j ? Number(j.value) : NaN;
+            if (!isFinite(v)) v = cached ? cached.value : 0;
+            countCache[key] = { value: v, at: Date.now() };
+            saveCounts();
+            delete countFlight[key];
+            resolve(v);
+          })
+          .catch(function () {
+            delete countFlight[key];
+            resolve(cached ? cached.value : 0);
+          });
+      });
+      pumpPace();
     });
+    countFlight[key] = promise;
+    return promise;
   }
+  window.__ohsGetCount = getCount;
 
   function refresh() {
     var b = bucket();
@@ -311,7 +317,7 @@
           else if (vals[i] > 0) rows.push({ label: PAGE_LABELS[k], count: vals[i], kind: k });
         });
         if (!articleTotal) return rows;
-        var ids = Object.keys(ARTICLE_TITLES).map(Number);
+        var ids = Object.keys(ARTICLE_TITLES).map(Number).filter(function (id) { return id >= 100; });
         try {
           (window.ARTICLES || []).forEach(function (a) {
             if (ids.indexOf(a.id) < 0) ids.push(a.id);
@@ -356,7 +362,7 @@
       var total = totals.reduce(function (a, b) { return a + b; }, 0);
       var active = hours.filter(function (h, idx) { return totals[idx] > 0; });
       if (!active.length) return { rows: [], total: 0 };
-      var ids = Object.keys(ARTICLE_TITLES);
+      var ids = Object.keys(ARTICLE_TITLES).filter(function (id) { return Number(id) >= 100; });
       var dayKeys = [];
       ids.forEach(function (id) {
         dayKeys.push("voteday-" + now.day + "-art" + id + "-yes");
