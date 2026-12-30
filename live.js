@@ -113,7 +113,7 @@
       if (localStorage.getItem(storageKey) === counterKey) return;
       localStorage.setItem(storageKey, counterKey);
     } catch (e) {}
-    fetch(API + "/hit/" + NS + "/" + counterKey, { keepalive: true }).catch(function () {});
+    fetch("/api/counters?hit=" + counterKey, { keepalive: true }).catch(function () {});
   }
 
   function hit() {
@@ -123,7 +123,7 @@
     try {
       if (localStorage.getItem(BUCKET_KEY) !== String(b)) {
         localStorage.setItem(BUCKET_KEY, String(b));
-        fetch(API + "/hit/" + NS + "/live-" + b, { keepalive: true }).catch(function () {});
+        fetch("/api/counters?hit=live-" + b, { keepalive: true }).catch(function () {});
       }
     } catch (e) {}
     var now = israelNow();
@@ -133,7 +133,7 @@
   }
 
   function rawHit(counterKey) {
-    fetch(API + "/hit/" + NS + "/" + counterKey, { keepalive: true }).catch(function () {});
+    fetch("/api/counters?hit=" + counterKey, { keepalive: true }).catch(function () {});
   }
 
   /* רישום מיקום: עכשיו (לפי חצי דקה), בשעה הזו והיום — פעם אחת למכשיר */
@@ -228,34 +228,46 @@
       pumpPace();
     }, wait);
   }
+  var batchKeys = {}, batchTimer = null;
+  function flushBatch() {
+    batchTimer = null;
+    var keys = Object.keys(batchKeys);
+    var waiters = batchKeys;
+    batchKeys = {};
+    if (!keys.length) return;
+    fetch("/api/counters?keys=" + keys.join(","))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var vals = (j && j.values) || {};
+        keys.forEach(function (k) {
+          var v = Number(vals[k]);
+          if (!isFinite(v)) v = countCache[k] ? countCache[k].value : 0;
+          countCache[k] = { value: v, at: Date.now() };
+          delete countFlight[k];
+          waiters[k].forEach(function (res) { res(v); });
+        });
+        saveCounts();
+      })
+      .catch(function () {
+        keys.forEach(function (k) {
+          delete countFlight[k];
+          var v = countCache[k] ? countCache[k].value : 0;
+          waiters[k].forEach(function (res) { res(v); });
+        });
+      });
+  }
   function getCount(key) {
     var cached = countCache[key];
     if (cached && Date.now() - cached.at < 60000) return Promise.resolve(cached.value);
     if (countFlight[key]) return countFlight[key];
     var promise = new Promise(function (resolve) {
-      paceQueue.push(function () {
-        fetch(API + "/get/" + NS + "/" + key)
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (j) {
-            var v = j ? Number(j.value) : NaN;
-            if (!isFinite(v)) v = cached ? cached.value : 0;
-            countCache[key] = { value: v, at: Date.now() };
-            saveCounts();
-            delete countFlight[key];
-            resolve(v);
-          })
-          .catch(function () {
-            delete countFlight[key];
-            resolve(cached ? cached.value : 0);
-          });
-      });
-      pumpPace();
+      if (!batchKeys[key]) batchKeys[key] = [];
+      batchKeys[key].push(resolve);
+      if (!batchTimer) batchTimer = setTimeout(flushBatch, 60);
     });
     countFlight[key] = promise;
     return promise;
   }
-  window.__ohsGetCount = getCount;
-
   function refresh() {
     var b = bucket();
     Promise.all([getCount("live-" + b), getCount("live-" + (b - 1))]).then(function (vals) {

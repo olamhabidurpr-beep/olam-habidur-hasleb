@@ -32,9 +32,9 @@
   function fetchViews(id) {
     var key = "article-" + id + "-views";
     if (window.__ohsGetCount) return window.__ohsGetCount(key);
-    return fetch("https://abacus.jasoncameron.dev/get/olam-habidur-hasleb/" + key)
+    return fetch("/api/counters?keys=" + key)
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { var c = Number(d && d.value); return isFinite(c) ? c : null; })
+      .then(function (d) { var c = Number(d && d.values && d.values[key]); return isFinite(c) ? c : null; })
       .catch(function () { return null; });
   }
   function load() {
