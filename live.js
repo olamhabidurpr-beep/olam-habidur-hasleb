@@ -236,13 +236,27 @@
   }
 
   function whereListHtml(title, rows) {
-    var html = '<div style="font-weight:900;color:#F6C453;margin-top:.7rem">' + title + "</div>";
+    var total = 0, inArticles = 0, atHome = 0, inCorners = 0;
+    rows.forEach(function (r) {
+      total += r.count;
+      if (r.kind === "article") inArticles += r.count;
+      else if (r.kind === "home") atHome += r.count;
+      else inCorners += r.count;
+    });
+    var html = '<div style="font-weight:900;color:#F6C453;margin-top:.7rem">' + title +
+      ' <span style="background:#D90429;color:#fff;border-radius:999px;padding:.05rem .5rem;font-size:.78rem">' +
+      total + " צופים</span></div>";
     if (!rows.length) {
       return html + '<div style="opacity:.75;font-weight:700;margin-top:.2rem">אין צופים אמיתיים כרגע</div>';
     }
-    rows.forEach(function (r) {
-      html += '<div style="display:flex;justify-content:space-between;gap:.6rem;margin-top:.25rem;font-weight:700">' +
-        "<span>" + r.label + '</span><span style="color:#FFE8A3;font-weight:900">' + r.count + "</span></div>";
+    html += '<div style="font-size:.74rem;font-weight:800;opacity:.92;margin-top:.25rem">' +
+      "📰 בכתבות: " + inArticles + " · 🏠 בעמוד הבית: " + atHome + " · 🎲 בפינות ובמשחקים: " + inCorners + "</div>";
+    rows.forEach(function (r, i) {
+      html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.35rem;font-weight:700;' +
+        'background:rgba(255,255,255,.06);border:1px solid rgba(246,196,83,.35);border-radius:.6rem;padding:.35rem .5rem">' +
+        "<span>" + (i + 1) + ". " + r.label + "</span>" +
+        '<span style="flex:none;background:linear-gradient(180deg,#FF008C,#C40072);color:#fff;font-weight:900;' +
+        'border-radius:999px;padding:.12rem .55rem;font-size:.82rem">👁️ ' + r.count + " צופים</span></div>";
     });
     return html;
   }
@@ -255,7 +269,7 @@
         var rows = [], articleTotal = 0;
         keys.forEach(function (k, i) {
           if (k === "article") articleTotal = vals[i];
-          else if (vals[i] > 0) rows.push({ label: PAGE_LABELS[k], count: vals[i] });
+          else if (vals[i] > 0) rows.push({ label: PAGE_LABELS[k], count: vals[i], kind: k });
         });
         if (!articleTotal) return rows;
         var ids = Object.keys(ARTICLE_TITLES).map(Number);
@@ -268,14 +282,14 @@
           .then(function (avals) {
             var found = false;
             ids.forEach(function (id, i) {
-              if (avals[i] > 0) { rows.push({ label: articleLabel(id), count: avals[i] }); found = true; }
+              if (avals[i] > 0) { rows.push({ label: articleLabel(id), count: avals[i], kind: "article" }); found = true; }
             });
-            if (!found) rows.push({ label: PAGE_LABELS.article, count: articleTotal });
+            if (!found) rows.push({ label: PAGE_LABELS.article, count: articleTotal, kind: "article" });
             return rows;
           });
       })
       .then(function (rows) {
-        return rows.sort(function (a, b) { return b.count - a.count; }).slice(0, 8);
+        return rows.sort(function (a, b) { return b.count - a.count; });
       });
   }
 
@@ -338,12 +352,13 @@
       var merged = {};
       both.forEach(function (rows) {
         rows.forEach(function (r) {
-          merged[r.label] = Math.max(merged[r.label] || 0, r.count);
+          if (!merged[r.label] || r.count > merged[r.label].count) {
+            merged[r.label] = { label: r.label, count: r.count, kind: r.kind };
+          }
         });
       });
-      return Object.keys(merged).map(function (label) {
-        return { label: label, count: merged[label] };
-      }).sort(function (a, b2) { return b2.count - a.count; }).slice(0, 8);
+      return Object.keys(merged).map(function (label) { return merged[label]; })
+        .sort(function (a, b2) { return b2.count - a.count; });
     });
     var hourP = fetchWhere(function (k) { return "ph-" + now.day + pad2(now.hour) + "-" + k; });
     var todayP = fetchWhere(function (k) { return "pd-" + now.day + "-" + k; });
@@ -352,6 +367,38 @@
         { now: res[1], hour: res[2], day: res[3] });
     });
   }
+
+  /* תג פרטי באתר עצמו: כמה צופים אמיתיים נמצאים פיזית במקום הזה עכשיו, וכמה היו בו היום */
+  var placeBadge = document.createElement("div");
+  placeBadge.setAttribute("dir", "rtl");
+  placeBadge.style.cssText =
+    "position:fixed;top:54px;left:10px;z-index:99998;background:rgba(20,3,12,.94);color:#fff;" +
+    "border:1.5px solid #FF008C;border-radius:999px;padding:.32rem .7rem;font-weight:800;font-size:.74rem;" +
+    "box-shadow:0 4px 14px rgba(0,0,0,.45);font-family:inherit;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+  placeBadge.textContent = "👁️ בודק איפה הצופים…";
+  document.body.appendChild(placeBadge);
+
+  function placeLabel() {
+    var place = currentPlace();
+    if (place.agg === "article") return articleLabel(parseInt(place.key.slice(3), 10));
+    return PAGE_LABELS[place.key] || PAGE_LABELS.other;
+  }
+
+  function refreshPlace() {
+    var place = currentPlace();
+    var b = bucket();
+    var now = israelNow();
+    Promise.all([
+      getCount("where-" + b + "-" + place.key),
+      getCount("where-" + (b - 1) + "-" + place.key),
+      getCount("pd-" + now.day + "-" + place.key)
+    ]).then(function (vals) {
+      placeBadge.textContent = "👁️ כאן עכשיו: " + Math.max(vals[0], vals[1]) +
+        " צופים · היום כאן: " + vals[2] + " · " + placeLabel();
+    });
+  }
+  refreshPlace();
+  setInterval(refreshPlace, 15000);
 
   var open = false, dayTimer = null;
   pill.addEventListener("click", function () {
