@@ -204,54 +204,50 @@
     "max-height:72vh;max-height:calc(100dvh - 170px);overflow-y:auto;-webkit-overflow-scrolling:touch";
   document.body.appendChild(panel);
 
-  /* תיקון תקיעת הלוח (30.12.2026): שירות המונה איטי (~שנייה לבקשה),
-     והלוח ביקש מאות מונים בבת אחת — הדפדפן נתקע והתצוגה קפצה.
-     עכשיו: מטמון קצר, איחוד בקשות זהות, תור מוגבל וזמן קצוב לכל בקשה. */
-  var countCache = {}, countFlight = {}, countQueue = [], countActive = 0;
-  function pumpCounts() {
-    while (countActive < 8 && countQueue.length) {
-      var job = countQueue.shift();
-      countActive++;
-      job();
-    }
+  /* תיקון שורש (30.12.2026 16:57): הלוח ביקש מאות מונים בנפרד
+     משירות חיצוני איטי, ולכן נתקע והמספרים נעלמו וחזרו.
+     מעכשיו כל הבקשות שיוצאות יחד מתאחדות לבקשה אחת לשרת שלנו
+     (/api/counters), עם מטמון קצר. מספר שכבר נראה לא נמחק לעולם
+     בגלל בקשה שנכשלה — נשאר האחרון הידוע. */
+  var countCache = {}, countFlight = {}, batchKeys = [], batchTimer = null;
+  function flushBatch() {
+    batchTimer = null;
+    var all = batchKeys; batchKeys = [];
+    if (!all.length) return;
+    for (var c = 0; c < all.length; c += 100) sendChunk(all.slice(c, c + 100));
+  }
+  function sendChunk(keys) {
+    var url = "/api/counters?keys=" + keys.map(encodeURIComponent).join(",");
+    fetch(url).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var values = (j && j.values) || {};
+        keys.forEach(function (key) {
+          var v = values[key];
+          var prev = countCache[key] ? countCache[key].value : 0;
+          if (typeof v !== "number" || !isFinite(v)) v = prev;
+          countCache[key] = { value: v, at: Date.now() };
+          var waiters = countFlight[key] || [];
+          delete countFlight[key];
+          waiters.forEach(function (resolve) { resolve(v); });
+        });
+      })
+      .catch(function () {
+        keys.forEach(function (key) {
+          var prev = countCache[key] ? countCache[key].value : 0;
+          var waiters = countFlight[key] || [];
+          delete countFlight[key];
+          waiters.forEach(function (resolve) { resolve(prev); });
+        });
+      });
   }
   function getCount(key) {
-    var nowMs = Date.now();
     var cached = countCache[key];
-    if (cached && nowMs - cached.at < 45000) return Promise.resolve(cached.value);
-    if (countFlight[key]) return countFlight[key];
-    var promise = new Promise(function (resolve) {
-      countQueue.push(function () {
-        var done = false;
-        function finish(v) {
-          if (done) return;
-          done = true;
-          countActive--;
-          delete countFlight[key];
-          countCache[key] = { value: v, at: Date.now() };
-          resolve(v);
-          pumpCounts();
-        }
-        var ctrl = null, timer = null;
-        try {
-          ctrl = new AbortController();
-          timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 7000);
-        } catch (e) {}
-        fetch(API + "/get/" + NS + "/" + key, ctrl ? { signal: ctrl.signal } : {})
-          .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
-          .then(function (j) {
-            if (timer) clearTimeout(timer);
-            finish((j && typeof j.value === "number") ? j.value : 0);
-          })
-          .catch(function () {
-            if (timer) clearTimeout(timer);
-            finish(cached ? cached.value : 0);
-          });
-      });
-      pumpCounts();
+    if (cached && Date.now() - cached.at < 20000) return Promise.resolve(cached.value);
+    return new Promise(function (resolve) {
+      if (!countFlight[key]) { countFlight[key] = []; batchKeys.push(key); }
+      countFlight[key].push(resolve);
+      if (!batchTimer) batchTimer = setTimeout(flushBatch, 60);
     });
-    countFlight[key] = promise;
-    return promise;
   }
 
   function refresh() {

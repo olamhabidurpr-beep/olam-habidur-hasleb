@@ -29,12 +29,6 @@
         day:"2-digit", month:"2-digit", year:"numeric"}).format(new Date());
     } catch (e) { return ""; }
   }
-  function fetchViews(id) {
-    return fetch("https://abacus.jasoncameron.dev/get/olam-habidur-hasleb/article-" + id + "-views")
-      .then(function (r) { if (!r.ok) throw new Error("views"); return r.json(); })
-      .then(function (d) { var c = Number(d && (d.value != null ? d.value : d.count)); return isFinite(c) ? c : null; })
-      .catch(function () { return null; });
-  }
   function load() {
     try {
       var raw = sessionStorage.getItem(CACHE_KEY);
@@ -47,25 +41,26 @@
     } catch (e) {}
     var ids = [];
     for (var i = FIRST_ID; i <= LAST_ID; i++) ids.push(i);
-    var rows = [], idx = 0;
-    function worker() {
-      if (idx >= ids.length) return Promise.resolve();
-      var id = ids[idx++];
-      return fetchViews(id).then(function (v) {
-        if (v !== null && v > 0) rows.push({id: id, views: v});
-        return worker();
-      });
-    }
-    var workers = [];
-    for (var w = 0; w < 10; w++) workers.push(worker());
-    return Promise.all(workers).then(function () {
-      rows.sort(function (a, b) { return b.views - a.views || b.id - a.id; });
-      if (rows.length) {
-        ranked = rows;
-        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({at: Date.now(), rows: rows})); } catch (e) {}
-      }
-      return ranked;
-    });
+    /* תיקון שורש (30.12.2026): בקשה אחת מרוכזת לשרת שלנו במקום
+       71 בקשות נפרדות לשירות המונה החיצוני האיטי. */
+    var keys = ids.map(function (id) { return "article-" + id + "-views"; });
+    return fetch("/api/counters?keys=" + keys.join(","))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var values = (j && j.values) || {};
+        var rows = [];
+        ids.forEach(function (id) {
+          var v = values["article-" + id + "-views"];
+          if (typeof v === "number" && v > 0) rows.push({id: id, views: v});
+        });
+        rows.sort(function (a, b) { return b.views - a.views || b.id - a.id; });
+        if (rows.length) {
+          ranked = rows;
+          try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({at: Date.now(), rows: rows})); } catch (e) {}
+        }
+        return ranked;
+      })
+      .catch(function () { return ranked; });
   }
 
   /* --- עמוד הבית: שלושת הלוהטים --- */
