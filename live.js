@@ -356,14 +356,9 @@
   var VOTE_POLLS = [
     ["weekly-kirel", "🗳️ סקר שבועי — נועה קירל"],
     ["weekly-ashkenazi", "🗳️ סקר שבועי — עדי אשכנזי"],
-    ["survivor-shila", "🏝️ הישרדות — שילה דורפמן"],
-    ["survivor-shimon", "🏝️ הישרדות — שמעון וקנין"],
-    ["survivor-shalev", "🏝️ הישרדות — שלו לביא"],
-    ["survivor-linor", "🏝️ הישרדות — לינור סביניק"],
-    ["survivor-lir", "🏝️ הישרדות — ליר עוז"],
-    ["survivor-eden", "🏝️ הישרדות — עדן פלח"],
-    ["survivor-tal", "🏝️ הישרדות — טל צידון"],
-    ["survivor-gal", "🏝️ הישרדות — גל תמם"]
+    ["music-noa", "🎵 ממד מוזיקה — נועה קירל · תמות מפחד"],
+    ["music-eyal", "🎵 ממד מוזיקה — אייל לוי · גולולו"],
+    ["music-hatikva", "🎵 ממד מוזיקה — התקווה 6 · זה הכל בשבילך"]
   ];
   function fetchVotes(now) {
     var hours = [], i;

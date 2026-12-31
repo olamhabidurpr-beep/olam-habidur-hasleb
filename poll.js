@@ -29,7 +29,7 @@
       return { day: "" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()), hour: p2(d.getHours()) };
     }
   }
-  /* kindKey: art120-yes / weekly-kirel / survivor-shila. מחזיר false אם צוות/בוט. */
+  /* kindKey: art120-yes / weekly-kirel / music-noa. מחזיר false אם צוות/בוט. */
   window.ohsVoteLog = function (kindKey) {
     if (isTeamOrBot()) return false;
     var s = israelStamp();
@@ -163,7 +163,7 @@
 })();
 
 /* תיקון לחיצות 29.12.2026 — סקרים משותפים שכולם רואים + מדידת לחיצות.
-   סקר הישרדות (8 שורדים) בעמוד הבית, סקר עניין בכתבה משותף, וספירת לחיצות מרכזיות.
+   ממד מוזיקה — שיר השבוע בעמוד הבית (החליף את סקר הישרדות ב־31.12.2026), סקר עניין בכתבה משותף, וספירת לחיצות מרכזיות.
    הספירה משותפת לכל הגולשים (Abacus), ההצבעה אחת למכשיר (localStorage). */
 (function () {
   "use strict";
@@ -189,68 +189,67 @@
   }
   window.ohsTrack = track;
 
-  /* ---- סקר הישרדות משותף ---- */
-  var SURVIVORS = [
-    ["shila", "שילה דורפמן", "עורכת דין פלילית"],
-    ["shimon", "שמעון וקנין", "מנהל מטבח צבאי"],
-    ["shalev", "שלו לביא", "עורך דין ואיש נדל״ן"],
-    ["linor", "לינור סביניק", "משפיענית ואשת עסקים"],
-    ["lir", "ליר עוז", "יוצרת תוכן ודוגמנית"],
-    ["eden", "עדן פלח", "מנהל בחברת נדל״ן"],
-    ["tal", "טל צידון", "מאפרת כלות ואופנה"],
-    ["gal", "גל תמם", "יוצרת תוכן"]
+  /* ---- ממד מוזיקה — שיר השבוע (31.12.2026, במקום סקר הישרדות) ----
+     כל שבוע שלושה שירים: זמרת, זמר ולהקה/הרכב, ומגוונים כל פעם.
+     ההצבעות משותפות לכל הגולשים, הצבעה אחת למכשיר. */
+  var SONGS = [
+    ["noa", "נועה קירל", "תמות מפחד", "זמרת · הסינגל החדש"],
+    ["eyal", "אייל לוי", "גולולו", "זמר · עם גל ג׳ומה"],
+    ["hatikva", "התקווה 6", "זה הכל בשבילך", "להקה · עם דני סנדרסון"]
   ];
-  var SV_ID = "survivor-20261229-8";
-  var SV_LS = "ohs-" + SV_ID;
-  function svMine() { try { return localStorage.getItem(SV_LS) || ""; } catch (e) { return ""; } }
+  var MD_ID = "music-dim-w1";
+  var MD_LS = "ohs-" + MD_ID;
+  function mdMine() { try { return localStorage.getItem(MD_LS) || ""; } catch (e) { return ""; } }
 
-  function renderSurvivor(section, counts) {
-    var mine = svMine();
+  function renderMusic(section, counts) {
+    var mine = mdMine();
     var total = counts.reduce(function (a, b) { return a + b; }, 0);
+    var lead = total ? counts.indexOf(Math.max.apply(null, counts)) : -1;
     section.innerHTML =
-      '<p class="wp-kicker">🏝️ הקהל מציל — הישרדות</p>' +
-      "<h2>שמונה שורדים נשארו — את מי אתם מצילים?</h2>" +
-      '<p class="wp-sub">לחצו על השם שלכם. התוצאות של כולם מתעדכנות מיד, ורואים כמה הצביעו לכל אחד.</p>' +
-      '<div class="sv-grid">' + SURVIVORS.map(function (s, i) {
+      '<p class="wp-kicker">🎵 ממד מוזיקה — שיר השבוע</p>' +
+      "<h2>שלושה שירים, שיר שבוע אחד — למי אתם מצביעים?</h2>" +
+      '<p class="wp-sub">זמרת, זמר ולהקה ראש בראש. לחצו על השיר שלכם, והתוצאות של כולם מתעדכנות מיד.</p>' +
+      '<div class="md-grid">' + SONGS.map(function (s, i) {
         var pct = total ? Math.round((counts[i] / total) * 100) : 0;
-        return '<button type="button" class="wp-opt sv-opt' + (mine === s[0] ? " wp-mine" : "") +
-          '" data-sv="' + s[0] + '"' + (mine ? " disabled" : "") + ' aria-label="הצבעה ל' + s[1] + '">' +
+        return '<button type="button" class="wp-opt md-opt' + (mine === s[0] ? " wp-mine" : "") +
+          '" data-md="' + s[0] + '"' + (mine ? " disabled" : "") + ' aria-label="הצבעה לשיר ' + s[2] + ' של ' + s[1] + '">' +
           '<span class="wp-bar" style="width:' + pct + '%"></span>' +
-          '<span class="wp-row"><span class="wp-name">' + s[1] +
-          '<span class="wp-desc">' + s[2] + (mine === s[0] ? " · ההצבעה שלכם ✓" : "") + "</span></span>" +
+          '<span class="wp-row"><span class="wp-name">' + (i === lead && total ? "👑 " : "") + s[1] + " — " + s[2] +
+          '<span class="wp-desc">' + s[3] + (mine === s[0] ? " · ההצבעה שלכם ✓" : "") + "</span></span>" +
           '<span class="wp-pct">' + pct + "%</span></span>" +
-          '<span class="sv-count">' + counts[i].toLocaleString("he-IL") + " הצבעות</span></button>";
+          '<span class="md-count">' + counts[i].toLocaleString("he-IL") + " הצבעות</span></button>";
       }).join("") + "</div>" +
       '<p class="wp-foot">' + (total
         ? "סך הכול " + total.toLocaleString("he-IL") + " הצבעות עד עכשיו." + (mine ? " תודה שהצבעתם!" : " הצבעה אחת לכל מכשיר.")
         : "עדיין אין הצבעות — היו הראשונים! הצבעה אחת לכל מכשיר.") +
-      " סקר של עולם הבידור של הסלב, לא קשור להפקת התוכנית.</p>";
+      "</p>" +
+      '<p class="md-comments">תצביעו על איזה שיר הכי אהבתם משלושתם ותספרו לנו בתגובות באתר 💬</p>';
     if (!mine) {
-      var btns = section.querySelectorAll("[data-sv]");
+      var btns = section.querySelectorAll("[data-md]");
       for (var i = 0; i < btns.length; i++) {
         btns[i].addEventListener("click", function () {
-          var key = this.getAttribute("data-sv");
-          try { localStorage.setItem(SV_LS, key); } catch (e) {}
-          var counted = window.ohsVoteLog ? window.ohsVoteLog("survivor-" + key) : true;
-          if (!counted) { loadSurvivor(section); return; }
-          track("survivor_vote", { survivor: key });
-          hit(SV_ID + "-" + key).then(function () { loadSurvivor(section); });
+          var key = this.getAttribute("data-md");
+          try { localStorage.setItem(MD_LS, key); } catch (e) {}
+          var counted = window.ohsVoteLog ? window.ohsVoteLog("music-" + key) : true;
+          if (!counted) { loadMusic(section); return; }
+          track("music_dim_vote", { song: key });
+          hit(MD_ID + "-" + key).then(function () { loadMusic(section); });
         });
       }
     }
   }
-  function loadSurvivor(section) {
-    return Promise.all(SURVIVORS.map(function (s) { return get(SV_ID + "-" + s[0]); }))
-      .then(function (counts) { renderSurvivor(section, counts); });
+  function loadMusic(section) {
+    return Promise.all(SONGS.map(function (s) { return get(MD_ID + "-" + s[0]); }))
+      .then(function (counts) { renderMusic(section, counts); });
   }
-  function ensureSurvivor() {
+  function ensureMusic() {
     var app = document.getElementById("app");
     if (!app || !app.querySelector(".cards-grid") || app.querySelector(".article-body, .author-head")) return;
-    if (app.querySelector(".survivor-poll")) return;
+    if (app.querySelector(".music-dim")) return;
     var section = document.createElement("section");
-    section.className = "weekly-poll survivor-poll";
-    section.setAttribute("aria-label", "סקר הישרדות — הקהל מציל");
-    var weekly = app.querySelector(".weekly-poll:not(.survivor-poll)");
+    section.className = "weekly-poll music-dim";
+    section.setAttribute("aria-label", "ממד מוזיקה — הצבעה לשיר השבוע");
+    var weekly = app.querySelector(".weekly-poll:not(.music-dim)");
     if (weekly && weekly.parentNode === app) app.insertBefore(section, weekly);
     else {
       var heads = app.querySelectorAll(".section-head");
@@ -258,8 +257,8 @@
       if (anchor && anchor.parentNode === app) app.insertBefore(section, anchor);
       else app.appendChild(section);
     }
-    renderSurvivor(section, SURVIVORS.map(function () { return 0; }));
-    loadSurvivor(section);
+    renderMusic(section, SONGS.map(function () { return 0; }));
+    loadMusic(section);
   }
 
   /* ---- סקר עניין בכתבה — משותף ---- */
@@ -365,10 +364,11 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".survivor-poll .sv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:1rem}" +
-    "@media(min-width:640px){.survivor-poll .sv-grid{grid-template-columns:repeat(4,1fr)}}" +
-    ".survivor-poll .sv-count{position:relative;display:block;color:#FFE8A3;font-size:.85rem;font-weight:700;margin-top:.35rem}" +
-    ".survivor-poll .wp-opt{min-height:5.2rem}" +
+    ".music-dim .md-grid{display:grid;grid-template-columns:1fr;gap:.7rem;margin-top:1rem}" +
+    "@media(min-width:640px){.music-dim .md-grid{grid-template-columns:repeat(3,1fr)}}" +
+    ".music-dim .md-count{position:relative;display:block;color:#FFE8A3;font-size:.85rem;font-weight:700;margin-top:.35rem}" +
+    ".music-dim .wp-opt{min-height:5.2rem}" +
+    ".music-dim .md-comments{margin:.9rem 0 0;font-weight:900;color:#FFE8A3;line-height:1.6;text-align:center}" +
     ".neon-meter{max-width:30rem;margin:1.3rem auto .2rem;padding:1rem 1rem .8rem;border:2px solid #FF008C;border-radius:1.1rem;background:radial-gradient(120% 160% at 50% 0%,rgba(255,0,140,.35),rgba(9,3,7,.9) 65%);box-shadow:0 0 22px rgba(255,0,140,.55),inset 0 0 18px rgba(246,196,83,.25)}" +
     ".nm-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;color:#FFE8A3;font-weight:900}" +
     ".nm-label{font-size:1.25rem;text-shadow:0 0 12px #FF008C}.nm-pct{color:#fff;text-shadow:0 0 10px #F6C453;white-space:nowrap}" +
@@ -380,7 +380,7 @@
     ".article-poll .poll-sub{font-size:clamp(.68rem,3.4vw,.85rem);white-space:nowrap;max-width:none;line-height:1.35;margin-top:.3rem}";
   document.head.appendChild(css);
 
-  function ensureAll() { ensureSurvivor(); enhanceArticlePoll(); }
+  function ensureAll() { ensureMusic(); enhanceArticlePoll(); }
   function start() {
     ensureAll();
     var app = document.getElementById("app");
