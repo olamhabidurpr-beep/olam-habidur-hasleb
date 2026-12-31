@@ -110,7 +110,7 @@ header:not(.site){background:linear-gradient(135deg,#3A0715,#090307);border-bott
     <div class="kicker">מהשטח · עם המיקרופון של עולם הבידור של הסלב</div>
     <h2>אמילי מדואל תופסת את המיקרופון שלנו</h2>
     <p>אמילי מדואל אחזה במיקרופון של עולם הבידור של הסלב ודיברה למצלמה מהשטח. צפו בסרטון.</p>
-    <video id="emily-maduel-video" controls playsinline preload="metadata" style="display:block;width:min(320px,100%);margin:0 auto;border-radius:1rem;border:2px solid rgba(246,196,83,.5)"></video>
+    <video id="emily-maduel-video" controls playsinline preload="none" style="display:block;width:min(320px,100%);margin:0 auto;border-radius:1rem;border:2px solid rgba(246,196,83,.5);aspect-ratio:9/16;background:#000"></video>
   </article>
 
   <article class="card">
@@ -152,9 +152,9 @@ header:not(.site){background:linear-gradient(135deg,#3A0715,#090307);border-bott
   <a href="/">חזרה לעמוד הבית</a> · עולם הבידור של הסלב
 </footer>
 
-<script src="emily-maduel-vid.js"></script>
-<script>document.getElementById("emily-maduel-video").src=EMILY_MADUEL_VID;</script>
-<script defer src="live.js?v=0151"></script></body>
+
+<script></script>
+<script defer src="live.js?v=0151"></script><script>(function(){var C=[{id:"emily-maduel-video",files:["emily-maduel-vid.js"],get:function(){return window.EMILY_MADUEL_VID;}}];C.forEach(function(c){var v=c.id?document.getElementById(c.id):document.querySelectorAll('video')[c.index];if(!v)return;v.preload='none';var done=false;function load(){if(done)return;done=true;var i=0;(function next(){if(i>=c.files.length){var src=c.get();if(src){try{if(src.indexOf('data:video')===0){var b=atob(src.split(',')[1]||'');var u=new Uint8Array(b.length);for(var j=0;j<b.length;j++)u[j]=b.charCodeAt(j);src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));}}catch(e){}v.src=src;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});}return;}var sc=document.createElement('script');sc.src=c.files[i++];sc.onload=next;sc.onerror=next;document.head.appendChild(sc);})();}v.addEventListener('click',function(){if(!done)load();});v.addEventListener('play',function(){if(!done)load();});});})();</script></body>
 </html>
 
 <!-- interviews corner v2 launches-by-year -->
