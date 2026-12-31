@@ -201,7 +201,24 @@
   var MD_LS = "ohs-" + MD_ID;
   function mdMine() { try { return localStorage.getItem(MD_LS) || ""; } catch (e) { return ""; } }
 
+  /* תיבת תגובות לממד מוזיקה — אותו GraphComment של הכתבות, שרשור נפרד לשיר השבוע. */
+  function initMusicComments(box) {
+    if (!box || box.getAttribute("data-gc-init")) return;
+    box.setAttribute("data-gc-init", "1");
+    window.__semio__params = { graphcommentId: "vlm-hbydvr-shl-hslb", behaviour: { uid: "music-dim-w1" } };
+    window.__semio__onload = function () {
+      try { window.__semio__gc_graphlogin(window.__semio__params); } catch (e) {}
+    };
+    if (window.__semio__gc_graphlogin) { window.__semio__onload(); return; }
+    var gc = document.createElement("script");
+    gc.type = "text/javascript"; gc.async = true; gc.defer = true;
+    gc.onload = window.__semio__onload;
+    gc.src = "https://integration.graphcomment.com/gc_graphlogin.js?" + Date.now();
+    (document.getElementsByTagName("head")[0] || document.getElementsByTagName("body")[0]).appendChild(gc);
+  }
+
   function renderMusic(section, counts) {
+    var oldBox = section.querySelector(".md-comment-box");
     var mine = mdMine();
     var total = counts.reduce(function (a, b) { return a + b; }, 0);
     var lead = total ? counts.indexOf(Math.max.apply(null, counts)) : -1;
@@ -223,7 +240,19 @@
         ? "סך הכול " + total.toLocaleString("he-IL") + " הצבעות עד עכשיו." + (mine ? " תודה שהצבעתם!" : " הצבעה אחת לכל מכשיר.")
         : "עדיין אין הצבעות — היו הראשונים! הצבעה אחת לכל מכשיר.") +
       "</p>" +
-      '<p class="md-comments">תצביעו על איזה שיר הכי אהבתם משלושתם ותספרו לנו בתגובות באתר 💬</p>';
+      '<p class="md-comments">תצביעו על איזה שיר הכי אהבתם משלושתם ותספרו לנו בתגובות באתר 💬</p>' +
+      '<div class="md-comment-slot"></div>';
+    var slot = section.querySelector(".md-comment-slot");
+    if (slot) {
+      if (oldBox) slot.appendChild(oldBox);
+      else {
+        var box = document.createElement("div");
+        box.className = "md-comment-box";
+        box.innerHTML = '<h3>✍️ כתבו לנו כאן — איזה שיר הכי אהבתם?</h3><div id="graphcomment"></div>';
+        slot.appendChild(box);
+        initMusicComments(box);
+      }
+    }
     if (!mine) {
       var btns = section.querySelectorAll("[data-md]");
       for (var i = 0; i < btns.length; i++) {
@@ -376,6 +405,9 @@
     ".music-dim .md-count{position:relative;display:block;color:#FFE8A3;font-size:.85rem;font-weight:700;margin-top:.35rem}" +
     ".music-dim .wp-opt{min-height:5.2rem}" +
     ".music-dim .md-comments{margin:.9rem 0 0;font-weight:900;color:#FFE8A3;line-height:1.6;text-align:center}" +
+    ".music-dim .md-comment-box{margin-top:1rem;background:#fff;border:2px solid #F6C453;border-radius:1rem;padding:.8rem .7rem .4rem;text-align:right}" +
+    ".music-dim .md-comment-box h3{margin:0 0 .4rem;color:#3A0715;font-size:1.05rem;font-weight:900;line-height:1.4}" +
+    ".music-dim .md-comment-box #graphcomment{min-height:300px}" +
     ".neon-meter{max-width:30rem;margin:1.3rem auto .2rem;padding:1rem 1rem .8rem;border:2px solid #FF008C;border-radius:1.1rem;background:radial-gradient(120% 160% at 50% 0%,rgba(255,0,140,.35),rgba(9,3,7,.9) 65%);box-shadow:0 0 22px rgba(255,0,140,.55),inset 0 0 18px rgba(246,196,83,.25)}" +
     ".nm-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;color:#FFE8A3;font-weight:900}" +
     ".nm-label{font-size:1.25rem;text-shadow:0 0 12px #FF008C}.nm-pct{color:#fff;text-shadow:0 0 10px #F6C453;white-space:nowrap}" +
