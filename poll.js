@@ -245,6 +245,14 @@
   function ensureMusic() {
     var app = document.getElementById("app");
     if (!app || !app.querySelector(".cards-grid") || app.querySelector(".article-body, .author-head")) return;
+    var slot = app.querySelector("#music-dim-slot");
+    if (slot) {
+      if (slot.getAttribute("data-md-ready")) return;
+      slot.setAttribute("data-md-ready", "1");
+      renderMusic(slot, SONGS.map(function () { return 0; }));
+      loadMusic(slot);
+      return;
+    }
     if (app.querySelector(".music-dim")) return;
     var section = document.createElement("section");
     section.className = "weekly-poll music-dim";
@@ -252,9 +260,8 @@
     var weekly = app.querySelector(".weekly-poll:not(.music-dim)");
     if (weekly && weekly.parentNode === app) app.insertBefore(section, weekly);
     else {
-      var heads = app.querySelectorAll(".section-head");
-      var anchor = heads.length > 1 ? heads[1] : null;
-      if (anchor && anchor.parentNode === app) app.insertBefore(section, anchor);
+      var heatCard = app.querySelector(".heat-card");
+      if (heatCard && heatCard.parentNode) heatCard.parentNode.insertBefore(section, heatCard.nextSibling);
       else app.appendChild(section);
     }
     renderMusic(section, SONGS.map(function () { return 0; }));
