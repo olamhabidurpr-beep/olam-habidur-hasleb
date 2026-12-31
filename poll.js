@@ -207,7 +207,7 @@
     var lead = total ? counts.indexOf(Math.max.apply(null, counts)) : -1;
     section.innerHTML =
       '<p class="wp-kicker">🎵 ממד מוזיקה — שיר השבוע</p>' +
-      "<h2>שלושה שירים, שיר שבוע אחד — למי אתם מצביעים?</h2>" +
+      "<h2>שלושת השירים של השבוע הם:</h2>" +
       '<p class="wp-sub">זמרת, זמר ולהקה ראש בראש. לחצו על השיר שלכם, והתוצאות של כולם מתעדכנות מיד.</p>' +
       '<div class="md-grid">' + SONGS.map(function (s, i) {
         var pct = total ? Math.round((counts[i] / total) * 100) : 0;
