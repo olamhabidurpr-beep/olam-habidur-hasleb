@@ -766,7 +766,7 @@ var btn = e.target.closest("[data-poll]");if (!btn) return;var side = btn.getAtt
 var vids = app.querySelectorAll("video[data-vidfile]");if (!vids.length) return;function loadOne(el) {
 if (el.dataset.vidloaded) return; el.dataset.vidloaded = "1";var files = el.getAttribute("data-vidfile").split(",");(function next(i) {
 if (i >= files.length) {
-var src = window[el.getAttribute("data-vidvar")];if (src) { el.src = src; el.preload = "metadata"; }return;}var sc = document.createElement("script");sc.src = files[i];sc.onload = function () { next(i + 1); };document.head.appendChild(sc);})(0);}if ("IntersectionObserver" in window) {
+var src = window[el.getAttribute("data-vidvar")];if (src) { el.preload = "metadata"; el.src = (function(src){try{if(src.indexOf("data:video")!==0)return src;var b64=src.split(",")[1]||"";var bin=atob(b64);var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));}catch(e){return src;}})(src); el.load(); }return;}var sc = document.createElement("script");sc.src = files[i];sc.onload = function () { next(i + 1); };document.head.appendChild(sc);})(0);}if ("IntersectionObserver" in window) {
 var io = new IntersectionObserver(function (entries) {
 entries.forEach(function (e) { if (e.isIntersecting) { loadOne(e.target); io.unobserve(e.target); } });}, { rootMargin: "400px" });vids.forEach(function (el) { io.observe(el); el.addEventListener("play", function () { loadOne(el); }); });} else { vids.forEach(loadOne); }}function loadGraphComment(articleId) {
 window.__semio__params = {
