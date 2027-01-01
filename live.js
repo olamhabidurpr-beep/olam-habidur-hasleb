@@ -583,3 +583,36 @@
     if (ev.target && ev.target.getAttribute && ev.target.getAttribute("data-ohs-close")) togglePanel(false);
   });
 })();
+
+/* שעות פעילות המערכת — רוני אישר 1.1.2027: האתר פתוח 24 שעות,
+   בימים רגילים מעדכנים, בכניסת שבת וחגים לא מעלים חדש ומברכים שבת שלום. */
+(function(){
+  function ilNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jerusalem'}));}
+  function isShabbatOrHoliday(){
+    var n=ilNow(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60;
+    if(d===5&&h>=16.5)return true; /* שישי מכניסת שבת בקירוב */
+    if(d===6&&h<19)return true;    /* שבת עד צאתה בקירוב */
+    try{
+      var p=new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',timeZone:'Asia/Jerusalem'}).formatToParts(new Date());
+      var day=parseInt(p.find(function(x){return x.type==='day'}).value,10);
+      var mon=p.find(function(x){return x.type==='month'}).value;
+      var hol={'Tishri':[1,2,10,15,22],'Nisan':[15,21],'Sivan':[6]};
+      if(hol[mon]&&hol[mon].indexOf(day)>-1)return true;
+    }catch(e){}
+    return false;
+  }
+  function render(){
+    if(document.getElementById('activity-hours'))return;
+    var rest=isShabbatOrHoliday();
+    var el=document.createElement('div');
+    el.id='activity-hours';
+    el.setAttribute('dir','rtl');
+    el.style.cssText='margin:18px auto;max-width:920px;padding:12px 16px;border:1px solid #F6C453;border-radius:14px;background:#1a020d;color:#fff;text-align:center;font-size:15px;line-height:1.7';
+    el.innerHTML=rest
+      ? '<strong style="color:#F6C453">שבת שלום מעולם הבידור של הסלב</strong><br>האתר פתוח לקריאה 24 שעות. בכניסת שבת וחגים המערכת לא מעלה כתבות חדשות — חוזרים לעדכן בצאת השבת והחג.'
+      : '<strong style="color:#F6C453">שעות פעילות המערכת</strong><br>האתר פתוח לקריאה 24 שעות. בימים רגילים המערכת מעדכנת כתבות ומהדורות במהלך היום. בכניסת שבת וחגים לא עולות כתבות חדשות — האתר נשאר פתוח עם ברכת שבת שלום.';
+    var f=document.querySelector('footer');
+    if(f&&f.parentNode){f.parentNode.insertBefore(el,f);}else{document.body.appendChild(el);}
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',render);}else{render();}
+})();
