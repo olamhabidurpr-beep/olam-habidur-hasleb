@@ -289,7 +289,7 @@
       } catch (e) {}
     }
     if (!t) return "📰 כתבה " + id;
-    return "📰 כתבה " + id + " — " + t;
+    return "📰 " + t;
   }
 
   function whereListHtml(title, rows) {
@@ -311,7 +311,7 @@
     rows.forEach(function (r, i) {
       html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.35rem;font-weight:700;' +
         'background:rgba(255,255,255,.06);border:1px solid rgba(246,196,83,.35);border-radius:.6rem;padding:.35rem .5rem">' +
-        "<span style=\"line-height:1.35\">" + (i + 1) + ". <b>" + r.label + "</b></span>" +
+        "<span style=\"line-height:1.35;min-width:0;overflow-wrap:anywhere\">" + (i + 1) + ". <b>" + r.label + "</b></span>" +
         '<span style="flex:none;background:linear-gradient(180deg,#FF008C,#C40072);color:#fff;font-weight:900;' +
         'border-radius:999px;padding:.12rem .55rem;font-size:.82rem">👁️ ' + r.count + " צופים</span></div>";
     });
@@ -329,7 +329,7 @@
           else if (vals[i] > 0) rows.push({ label: PAGE_LABELS[k], count: vals[i], kind: k });
         });
         if (!articleTotal) return rows;
-        var ids = Object.keys(ARTICLE_TITLES).map(Number).filter(function (id) { return id >= 100; });
+        var ids = Object.keys(ARTICLE_TITLES).map(Number);
         try {
           (window.ARTICLES || []).forEach(function (a) {
             if (ids.indexOf(a.id) < 0) ids.push(a.id);
@@ -369,7 +369,7 @@
       var total = totals.reduce(function (a, b) { return a + b; }, 0);
       var active = hours.filter(function (h, idx) { return totals[idx] > 0; });
       if (!active.length) return { rows: [], total: 0 };
-      var ids = Object.keys(ARTICLE_TITLES).filter(function (id) { return Number(id) >= 100; });
+      var ids = Object.keys(ARTICLE_TITLES);
       var dayKeys = [];
       ids.forEach(function (id) {
         dayKeys.push("voteday-" + now.day + "-art" + id + "-yes");
