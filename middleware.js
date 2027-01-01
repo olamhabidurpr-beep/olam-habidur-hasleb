@@ -10,7 +10,7 @@ const token=btoa(user+':'+pass);
 if(cookie.indexOf('admin_auth='+token)>=0)return;
 const err=url.searchParams.get('error')?'<p style="color:red">שם משתמש או סיסמה שגויים</p>':'';
 const html='<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>כניסת ניהול</title></head><body style="font-family:Arial;background:#111;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0"><form method="POST" action="/api/admin-login" style="background:#222;padding:32px;border-radius:16px;width:min(360px,90vw)"><h1>כניסת ניהול</h1>'+err+'<label>שם משתמש<br><input name="username" autocomplete="username" required style="width:100%;padding:12px;margin:8px 0 16px"></label><label>סיסמה<br><input name="password" type="password" autocomplete="current-password" required style="width:100%;padding:12px;margin:8px 0 16px"></label><button type="submit" style="width:100%;padding:14px;background:#e91e63;color:#fff;border:0;border-radius:10px;font-size:18px">כניסה</button></form></body></html>';
-return new Response(html,{status:401,headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}});
+return new Response(html,{status:200,headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}});
 }
 const ua=request.headers.get('user-agent')||'';
 if(!BOT.test(ua)){
