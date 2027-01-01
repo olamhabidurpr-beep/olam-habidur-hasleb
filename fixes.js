@@ -1,1 +1,91 @@
-(function(){var/**/st=document.createElement('style');st.textContent='section[aria-label="תגובות לכתבה"] iframe~iframe{display:none!important}.vid-play{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,.65);color:#fff;font-size:38px;cursor:pointer;z-index:5}';document.head.appendChild(st);function/**/loadFiles(files,i,done){if(i>=files.length)return/**/done();var/**/s=document.createElement('script');s.src=files[i].trim();s.onload=function(){loadFiles(files,i+1,done)};s.onerror=function(){done(true)};document.head.appendChild(s)}function/**/fix(){document.querySelectorAll('button,a').forEach(function(el){if(el.children.length===0)if(/^\s*1\.\s/.test(el.textContent))el.textContent=el.textContent.replace(/^\s*1\.\s*/,'')});if(!document.querySelector('a[href*="whatsapp.com/channel"]')){var/**/t=document.querySelectorAll('a[href*="tiktok.com"]');var/**/last=t[t.length-1];if(last)last.insertAdjacentHTML('afterend','<a href="https://whatsapp.com/channel/0029VbA2UCo1XquSwawSai1w" target="_blank" rel="noopener">ערוץ הוואטסאפ</a><a href="https://www.youtube.com/results?search_query=olam+habidur" target="_blank" rel="noopener">יוטיוב</a>')}document.querySelectorAll('section[aria-label="תגובות לכתבה"]').forEach(function(sec){var/**/f=sec.querySelectorAll('iframe');for(var/**/i=1;i<f.length;i++)f[i].remove()});document.querySelectorAll('video[data-vidfile]:not([data-fix])').forEach(function(v){v.setAttribute('data-fix','1');v.removeAttribute('poster');v.style.background='#000';v.style.minHeight='220px';var/**/fig=v.closest('figure')||v.parentElement;fig.style.position='relative';var/**/b=document.createElement('button');b.type='button';b.className='vid-play';b.textContent='▶';fig.appendChild(b);b.onclick=function(){b.textContent='…';var/**/files=(v.getAttribute('data-vidfile')||'').split(',');var/**/varName=v.getAttribute('data-vidvar');loadFiles(files,0,function(err){var/**/src=window[varName]||window['__'+varName];if(!src){b.textContent='↻';return}if(src.indexOf('data:')!==0)if(src.indexOf('http')!==0)src='data:video/mp4;base64,'+src;fetch(src).then(function(r){return/**/r.blob()}).then(function(blob){v.src=URL.createObjectURL(blob);v.load();var/**/p=v.play();if(p)if(p.catch)p.catch(function(){});b.remove()}).catch(function(){v.src=src;v.load();v.play();b.remove()})})}})}document.addEventListener('DOMContentLoaded',fix);var/**/n=0;var/**/iv=setInterval(function(){fix();n++;if(n>20)clearInterval(iv)},1000);new/**/MutationObserver(function(){fix()}).observe(document.documentElement,{childList:true,subtree:true})})();
+(function(){
+var st=document.createElement('style');
+st.textContent='section[aria-label="תגובות לכתבה"] iframe:nth-of-type(n+2){display:none!important}';
+document.head.appendChild(st);
+function trimComments(){
+var secs=document.querySelectorAll('section[aria-label="תגובות לכתבה"]');
+secs.forEach(function(s){var f=s.querySelectorAll('iframe');for(var i=1;i<f.length;i++)f[i].remove();});
+}
+function footerLinks(){
+var links=document.querySelectorAll('a');
+var last=null;
+links.forEach(function(a){if((a.textContent||'').trim()==='טיקטוק')last=a;});
+if(!last||document.querySelector('a[href*="whatsapp.com/channel"]'))return;
+function add(href,text,after){
+var a=document.createElement('a');a.href=href;a.textContent=text;a.target='_blank';a.rel='noopener';a.className=after.className;
+after.parentNode.insertBefore(a,after.nextSibling);return a;
+}
+var w=add('https://whatsapp.com/channel/0029VbA2UCo1XquSwawSai1w','ערוץ הוואטסאפ',last);
+add('https://www.youtube.com/results?search_query='+encodeURIComponent('עולם הבידור של הסלב'),'יוטיוב',w);
+}
+function cleanSearch(){
+document.querySelectorAll('a,button').forEach(function(el){
+if(el.children.length===0){var t=(el.textContent||'').trim();if(/^1\.\s+/.test(t))el.textContent=t.replace(/^1\.\s+/,'');}
+var al=el.getAttribute&&el.getAttribute('aria-label');
+if(al&&/^1\.\s+/.test(al))el.setAttribute('aria-label',al.replace(/^1\.\s+/,''));
+});
+}
+function loadScript(src){
+return new Promise(function(res,rej){
+var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);
+});
+}
+function dataToBlob(data){
+var comma=data.indexOf(',');
+var head=data.slice(0,comma);
+var mime=(head.match(/data:([^;]+)/)||[])[1]||'video/mp4';
+var b64=data.slice(comma+1).replace(/\s/g,'');
+var bin=atob(b64);
+var len=bin.length;
+var bytes=new Uint8Array(len);
+for(var i=0;i<len;i++)bytes[i]=bin.charCodeAt(i);
+return new Blob([bytes],{type:mime});
+}
+function loadVid(v,btn){
+var file=v.getAttribute('data-vidfile');
+var varName=v.getAttribute('data-vidvar');
+if(!file)return;
+btn.textContent='⏳';
+var parts=file.split(',');
+var chain=Promise.resolve();
+parts.forEach(function(p){chain=chain.then(function(){return loadScript('/'+p.trim());});});
+chain.then(function(){
+var data=window[varName]||window['__'+varName];
+if(!data){btn.textContent='▶';return;}
+try{
+var blob=dataToBlob(data);
+var url=URL.createObjectURL(blob);
+v.querySelectorAll('source').forEach(function(s){s.remove();});
+v.removeAttribute('poster');
+v.preload='auto';
+v.src=url;
+v.load();
+var pr=v.play();
+if(pr)pr.catch(function(){v.muted=true;v.play();});
+btn.remove();
+}catch(e){
+v.src=data;v.load();v.play();btn.remove();
+}
+}).catch(function(){btn.textContent='▶';});
+}
+function playButtons(){
+document.querySelectorAll('video[data-vidfile]').forEach(function(v){
+if(v.dataset.fixbtn)return;
+v.dataset.fixbtn='1';
+v.removeAttribute('poster');
+v.style.background='#000';
+var wrap=v.parentElement;
+if(!wrap)return;
+if(getComputedStyle(wrap).position==='static')wrap.style.position='relative';
+var btn=document.createElement('button');
+btn.type='button';btn.textContent='▶';btn.setAttribute('aria-label','נגן סרטון');
+btn.style.cssText='position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(233,30,99,.92);color:#fff;font-size:38px;cursor:pointer;z-index:5';
+btn.onclick=function(ev){ev.preventDefault();ev.stopPropagation();loadVid(v,btn);};
+wrap.appendChild(btn);
+v.addEventListener('playing',function(){if(btn.parentNode)btn.remove();});
+});
+}
+function run(){trimComments();footerLinks();cleanSearch();playButtons();}
+run();
+setInterval(run,1500);
+})();
