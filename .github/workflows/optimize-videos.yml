@@ -1,0 +1,22 @@
+name: optimize-videos
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transcode light faststart videos
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ffmpeg -y -i browser-download-*232733*.mp4 -vf "scale='min(720,iw)':-2" -c:v libx264 -profile:v main -pix_fmt yuv420p -crf 28 -preset medium -maxrate 1200k -bufsize 2400k -c:a aac -b:a 96k -movflags +faststart shalom140-light.mp4
+          ffmpeg -y -i browser-download-*232813*.mp4 -vf "scale='min(720,iw)':-2" -c:v libx264 -profile:v main -pix_fmt yuv420p -crf 28 -preset medium -maxrate 1000k -bufsize 2000k -c:a aac -b:a 96k -movflags +faststart yael138-light.mp4
+          ls -lh shalom140-light.mp4 yael138-light.mp4
+      - name: Commit light videos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shalom140-light.mp4 yael138-light.mp4
+          git commit -m "Add light faststart videos for articles 140 and 138" || echo "no changes"
+          git push
