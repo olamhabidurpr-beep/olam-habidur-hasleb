@@ -19,7 +19,8 @@
     },
     { "src": "/", "headers": { "Cache-Control": "no-cache, must-revalidate" }, "continue": true },
     { "src": "/index.html", "headers": { "Cache-Control": "no-cache, must-revalidate" }, "continue": true },
-    { "src": "/(.*\\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|mp4|webm|woff2))", "headers": { "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400" }, "continue": true },
+    { "src": "/(.*\\.(?:js|css))", "headers": { "Cache-Control": "no-cache, must-revalidate" }, "continue": true },
+    { "src": "/(.*\\.(?:jpg|jpeg|png|webp|gif|svg|ico|mp4|webm|woff2))", "headers": { "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400" }, "continue": true },
     { "handle": "filesystem" }
   ]
 }
