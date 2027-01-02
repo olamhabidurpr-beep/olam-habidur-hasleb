@@ -24,7 +24,7 @@ if(!BOT.test(ua)){
 if((url.pathname==='/'||url.pathname==='/index.html')&&!request.headers.get('x-fix')){
 const res=await fetch(new URL('/index.html',url.origin),{headers:{'x-fix':'1'}});
 let html=await res.text();
-html=html.replace('</body>','<script src="/fixes.js?v=10"></script></body>');
+html=html.replace('</body>','<script src="/fixes.js?v=11"></script></body>');
 return new Response(html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-cache'}});
 }
 return;
